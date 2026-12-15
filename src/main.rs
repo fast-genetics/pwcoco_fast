@@ -211,5 +211,6 @@ fn main() {
             }
         }
     };
+    pwcoco_fast::stages::report();
     std::process::exit(code);
 }

@@ -288,6 +288,7 @@ fn part_name(path: &[u8]) -> B { msg!(path, ".part") }
 /// Write a file of job `i` (see `Parts`). A `.cojo` file that cannot be created is warned about as
 /// a two-file run warns; other files are silently not written, as `std::ofstream` does.
 fn emit(parts: &Parts, i: usize, path: B, bytes: &[u8]) {
+    let _t = crate::stages::t(crate::stages::St::Write);
     let h = hash(bytes);
     {
         let mut m = parts.lock().unwrap();
@@ -461,6 +462,7 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
     let read_data = |d: usize| -> Res<Arc<Pheno>> {
         data[d].get(|| {
             let k = &dkeys[d];
+            let _t = crate::stages::t(crate::stages::St::Read);
             let p = init_pheno(&k.file, &k.name, f64::from_bits(k.n), f64::from_bits(k.nc), f64::from_bits(k.pve), &k.pve_file)?;
             if p.failed {
                 let code = if fix::on(Fix::Errors) { crate::util::EXIT_INPUT } else { 1 };
@@ -478,6 +480,7 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
                 names.extend(crate::pheno::candidate_names(&dkeys[d].file));
             }
             let names: Vec<B> = names.into_iter().collect();
+            let _t = crate::stages::t(crate::stages::St::Panel);
             load_panel(o, &pkeys[p].bfile, pkeys[p].chr, &names)
         })
     };
@@ -488,9 +491,18 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
             let mut po = o.clone();
             po.out = B::new();
             let mut p = Prepared::new(f64::from_bits(k.p_cutoff), &po, ph, k.cs, k.v);
-            p.an.init_conditional(ph, r)?;
-            p.an.find_independent_snps(&mut p.cdat, r)?;
-            let res = p.condition_all(r)?;
+            {
+                let _t = crate::stages::t(crate::stages::St::Match);
+                p.an.init_conditional(ph, r)?;
+            }
+            {
+                let _t = crate::stages::t(crate::stages::St::Select);
+                p.an.find_independent_snps(&mut p.cdat, r)?;
+            }
+            let res = {
+                let _t = crate::stages::t(crate::stages::St::Cond);
+                p.condition_all(r)?
+            };
             Ok(Prep { p, res })
         })
     };
@@ -499,6 +511,7 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
     let cload = |p: usize| -> Res<Arc<cojo_fast::run::PanelBase>> {
         cpanels[p].get(|| {
             let files: Vec<&[u8]> = panel_data[p].iter().map(|&d| dkeys[d].file.as_slice()).collect();
+            let _t = crate::stages::t(crate::stages::St::Panel);
             crate::combined::load_panel(&pkeys[p].bfile, &crate::combined::names_of(&files))
         })
     };
@@ -772,6 +785,7 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
         }
         out::replay(&held);
         let j = &jobs[i];
+        let _t = crate::stages::t(crate::stages::St::Write);
         let c = colocs.get_mut(&j.out).unwrap();
         for row in &po.rows {
             c.add(row);

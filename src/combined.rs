@@ -29,7 +29,7 @@ use crate::run::Opts;
 use crate::util::{fail, B, EXIT_INPUT, EXIT_NO_ANALYSIS, EXIT_NUMERIC, EXIT_PANEL, R};
 use cojo_fast::cojo::{Engine, Params};
 use cojo_fast::run::{cond_output, read_and_match, Log as CojoLog, Opts as CojoOpts, Panel, PanelBase};
-use coloc_fast::abf::{coloc_abf_ordered, Dataset};
+use coloc_fast::abf::{adjust_prior, checked_pair, finish, merge_rows, prepare as coloc_prepare, Dataset};
 use fast_base::Value;
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -117,9 +117,26 @@ fn intersect(a: &Side, b: &Side) -> (Side, Side) {
 
 /// coloc_fast's `coloc.abf` on the two sides: (nsnps, H0, ..., H4).
 fn coloc(a: &Side, b: &Side, o: &Opts) -> Result<[f64; 6], String> {
+    let tin = crate::stages::t(crate::stages::St::ColocIn);
     let (a, b) = intersect(a, b);
+    let (da, db) = (a.dataset(), b.dataset());
+    drop(tin);
     let mut w = Vec::new();
-    let v = coloc_abf_ordered(&a.dataset(), &b.dataset(), None, o.p1, o.p2, o.p3, false, &mut w)?;
+    // coloc_fast's coloc_abf_ordered(&da, &db, None, p1, p2, p12, false, w), step by step (its
+    // public steps, in its order), so that each step can be timed
+    let tp = crate::stages::t(crate::stages::St::ColocPrepare);
+    let (d1, d2) = (da.clone(), db.clone());
+    let (c1, c2) = (coloc_prepare(&d1, "1"), coloc_prepare(&d2, "2"));
+    drop(tp);
+    let (df1, df2) = checked_pair(&c1, &c2, &mut w)?;
+    let p1 = adjust_prior(o.p1, df1.nrow(), "1", &mut w);
+    let p2 = adjust_prior(o.p2, df2.nrow(), "2", &mut w);
+    let tm = crate::stages::t(crate::stages::St::ColocMerge);
+    let (i1, i2, by) = merge_rows(df1, df2, false)?;
+    drop(tm);
+    let tf = crate::stages::t(crate::stages::St::ColocFinish);
+    let v = finish(df1, df2, &i1, &i2, &by, p1, p2, o.p3, &mut w)?;
+    drop(tf);
     for m in w {
         if !m.starts_with("estimating sdY") && !m.starts_with("minimum p value") {
             info(msg!("coloc_fast: ", m.as_str()));
@@ -157,8 +174,10 @@ pub enum Init {
 
 /// The initial (unconditioned) colocalisation; its row goes to `rows`.
 pub fn initial(ph1: &Pheno, ph2: &Pheno, o: &Opts, rows: &mut Vec<B>) -> R<Init> {
+    let tin = crate::stages::t(crate::stages::St::ColocIn);
     let (a, da) = side_of_pheno(ph1);
     let (b, db) = side_of_pheno(ph2);
+    drop(tin);
     for (ph, d) in [(ph1, da), (ph2, db)] {
         if d > 0 {
             info(msg!("[", &ph.name, "] ", d, " rows left out of the colocalisations (a frequency not strictly between 0 and 1, or a name given before): coloc refuses them."));
@@ -270,6 +289,7 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
             }
         }
     };
+    let tmatch = crate::stages::t(crate::stages::St::Match);
     let panel = match Panel::new(base, &co, &mut log) {
         Ok(p) => p,
         Err(e) => {
@@ -304,6 +324,7 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
             d.nd[j] = (d.vp - d.msx[j] * d.beta[j] * d.beta[j]) / (d.msx[j] * d.se[j] * d.se[j]) + 1.0;
         }
     }
+    drop(tmatch);
     let bim = &base.bim;
     let d = &mt.data;
     let vname = |j: usize| -> B { bim.name.get(mt.idx[j] as usize).to_vec() };
@@ -318,7 +339,9 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
     let mut eng = Engine::new(d, par());
     eng.compute_cma = false;
     eng.rank_by_chisq = true;
+    let tsel = crate::stages::t(crate::stages::St::Select);
     let sel = eng.stepwise_slct(0, top);
+    drop(tsel);
     for l in eng.log.drain(..) {
         log.say(l);
     }
@@ -342,6 +365,7 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
     for (i, n) in ph.snp_name.iter().enumerate() {
         first.entry(n.as_slice()).or_insert(i);
     }
+    let _tcond = crate::stages::t(crate::stages::St::Cond);
     for i in 0..k {
         let (given, rem): (Vec<usize>, Vec<usize>) = if k == 1 {
             (sel.slct.clone(), sel.remain.clone())
@@ -388,8 +412,10 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
 /// Every colocalisation of a pair past the initial one, in PWCoCo's order (each signal of data set 1
 /// and "unconditioned", each of data set 2 and "unconditioned", without the first row again).
 pub fn pair_rows(ph1: &Pheno, ph2: &Pheno, p1: &CPrep, p2: &CPrep, o: &Opts) -> Vec<B> {
+    let tin = crate::stages::t(crate::stages::St::ColocIn);
     let (u1, _) = side_of_pheno(ph1);
     let (u2, _) = side_of_pheno(ph2);
+    drop(tin);
     let (ne, no) = (p1.n(), p2.n());
     info(msg!("There are ", ne, " selected SNPs in the exposure dataset and ", no, " in the outcome dataset."));
     let mut rows = Vec::new();
@@ -423,6 +449,7 @@ pub fn names_of(files: &[&[u8]]) -> HashSet<B> {
 }
 
 fn append(out: &[u8], rows: &[B]) {
+    let _t = crate::stages::t(crate::stages::St::Write);
     for r in rows {
         crate::coloc::append_row(out, r);
     }
@@ -433,8 +460,10 @@ pub fn run_two_file(o: &Opts, begin: std::time::Instant) -> R<i32> {
     let _ = COLOC_HEADER;
     init_threads(o.threads);
     info(msg!("Engine: combined (cojo_fast for matching, selection and conditioning; coloc_fast for colocalisation)."));
+    let tr = crate::stages::t(crate::stages::St::Read);
     let ph1 = crate::pheno::init_pheno(&o.phen1_file, &crate::util::filename(&o.phen1_file), o.n1, o.n1_case, o.pve1, &o.pve_file1)?;
     let ph2 = crate::pheno::init_pheno(&o.phen2_file, &crate::util::filename(&o.phen2_file), o.n2, o.n2_case, o.pve2, &o.pve_file2)?;
+    drop(tr);
     if ph1.failed || ph2.failed {
         return fail(EXIT_INPUT, "a summary-statistics file could not be read (see the log)");
     }
@@ -447,12 +476,15 @@ pub fn run_two_file(o: &Opts, begin: std::time::Instant) -> R<i32> {
         Init::NoCommon => return fail(EXIT_NO_ANALYSIS, "no variant common to both data sets"),
         Init::Go => {}
     }
+    let tp = crate::stages::t(crate::stages::St::Panel);
     let base = load_panel(&o.bfile, &names_of(&[&o.phen1_file, &o.phen2_file]))?;
+    drop(tp);
     append(&o.out, &rows);
     let p1 = prepare(&ph1, &base, o, o.p_cutoff1)?;
     let p2 = prepare(&ph2, &base, o, o.p_cutoff2)?;
     for p in [&p1, &p2] {
         for (suffix, bytes) in p.files(o.out_cond, o.verbose) {
+            let _t = crate::stages::t(crate::stages::St::Write);
             crate::cond::write_file_or_warn(&msg!(&o.out, &suffix), &bytes);
         }
     }

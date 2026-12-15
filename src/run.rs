@@ -752,7 +752,10 @@ pub enum Initial {
 
 /// `initial_coloc` (`options.cpp:540-560`). The unconditioned row (if any) goes to `rows`.
 pub fn initial_coloc(exposure: &Pheno, outcome: &Pheno, o: &Opts, init_h4: f64, rows: &mut Vec<B>) -> R<Initial> {
+    let tin = crate::stages::t(crate::stages::St::ColocIn);
     let (md, m1, m2) = MData::from_phenos(exposure, outcome);
+    drop(tin);
+    let _tc = crate::stages::t(crate::stages::St::Coloc);
     let mut c = Coloc::new(md, &o.out, o.p1, o.p2, o.p3);
     if c.num_snps() == 0 {
         info(msg!(spell("Stopping algorithm as no SNPs included in initial colocalisation analysis.", "Stopping algorthim as no SNPs included in initial colocalisation analysis.")));
@@ -862,7 +865,10 @@ pub fn badfreq_ref<'a>(an: &CondAnalysis, r: &'a Reference, ref_a_after: &'a [B]
 /// Function (b) for the two-file and folder runs: the matching, its writes into the panel's `ref_A`,
 /// the `.badfreq` and `.included` files, then the stepwise selection.
 fn prepare_classic(p: &mut Prepared, ph: &Pheno, r: &mut Reference) -> R<()> {
-    p.an.init_conditional(ph, r)?;
+    {
+        let _t = crate::stages::t(crate::stages::St::Match);
+        p.an.init_conditional(ph, r)?;
+    }
     for (t, a) in &p.an.ref_writes {
         r.ref_a[*t] = a.clone();
     }
@@ -879,6 +885,7 @@ fn prepare_classic(p: &mut Prepared, ph: &Pheno, r: &mut Reference) -> R<()> {
     if let Some(inc) = &p.an.included {
         write_file(&p.an.included_name(), inc);
     }
+    let _t = crate::stages::t(crate::stages::St::Select);
     p.an.find_independent_snps(&mut p.cdat, r)
 }
 
@@ -899,8 +906,10 @@ pub fn pwcoco_sub(exposure: &Pheno, outcome: &Pheno, m1: &[usize], m2: &[usize],
     }
     info(msg!("There are ", ne, " selected SNPs in the exposure dataset and ", no, " in the outcome dataset."));
     info(msg!("Performing ", (if ne == 0 { 1 } else { ne }) * (if no == 0 { 1 } else { no }), " conditional and colocalisation analyses."));
+    let tc = crate::stages::t(crate::stages::St::Cond);
     let exp_res = exp.condition_all(r)?;
     let out_res = out.condition_all(r)?;
+    drop(tc);
     let exp_refs = cojo_refs(&exp.an, &|t| r.ref_a[t].clone());
     let out_refs = cojo_refs(&out.an, &|t| r.ref_a[t].clone());
     if o.out_cond {
@@ -908,7 +917,10 @@ pub fn pwcoco_sub(exposure: &Pheno, outcome: &Pheno, m1: &[usize], m2: &[usize],
     }
     let mut sink = |w: Write| match w {
         Write::Cojo(name, bytes) => write_cojo(&name, &bytes),
-        Write::Row(row) => append_row(&o.out, &row),
+        Write::Row(row) => {
+            let _t = crate::stages::t(crate::stages::St::Write);
+            append_row(&o.out, &row)
+        }
     };
     pair_work(exposure, outcome, m1, m2, r, o, &exp, &exp_res, &exp_refs, &out, &out_res, &out_refs, &mut sink)?;
     Ok(false)
@@ -978,6 +990,7 @@ pub fn pair_work(
             if exp_snp_name == b"unconditioned" && out_snp_name == b"unconditioned" {
                 continue;
             }
+            let tin = crate::stages::t(crate::stages::St::ColocIn);
             let md = if exp_snp_name == b"unconditioned" {
                 // QUIRK(bug 4, options.cpp:640): data set 2 goes first, so H1 and H2 of this row
                 // belong to the other data set than the names say
@@ -993,8 +1006,12 @@ pub fn pair_work(
             } else {
                 MData::from_conds(&res1[i], p1.ctype(), &res2[j], p2.ctype())
             };
+            drop(tin);
+            let tco = crate::stages::t(crate::stages::St::Coloc);
             let mut c = Coloc::new(md, &o.out, o.p1, o.p2, o.p3);
-            if let Some(row) = c.init_conditioned(&exp_snp_name, &out_snp_name, &p1.an.cname, &p2.an.cname) {
+            let made = c.init_conditioned(&exp_snp_name, &out_snp_name, &p1.an.cname, &p2.an.cname);
+            drop(tco);
+            if let Some(row) = made {
                 sink(Write::Row(row));
                 rows += 1;
             }
@@ -1158,8 +1175,10 @@ pub fn run(o: &Opts, members_of_pair: &dyn Fn(usize) -> Members, exact: bool) ->
         }
     } else {
         let mem = members_of_pair(0);
+        let tr = crate::stages::t(crate::stages::St::Read);
         let exposure = init_pheno(&o.phen1_file, &filename(&o.phen1_file), o.n1, o.n1_case, o.pve1, &o.pve_file1)?;
         let outcome = init_pheno(&o.phen2_file, &filename(&o.phen2_file), o.n2, o.n2_case, o.pve2, &o.pve_file2)?;
+        drop(tr);
         if exposure.failed || outcome.failed {
             critical(msg!("Reading of either summary statistic files has failed; have these been moved or altered?"));
             return if errors { fix::fail(Fix::Errors, EXIT_INPUT, "a summary-statistics file could not be read (see the log)") } else { Ok(1) };
@@ -1179,6 +1198,7 @@ pub fn run(o: &Opts, members_of_pair: &dyn Fn(usize) -> Members, exact: bool) ->
         if !errors {
             flush_rows(o, &mut rows);
         }
+        let tp = crate::stages::t(crate::stages::St::Panel);
         if !r.read_bimfile(&o.bim_file)? {
             return if errors { fix::fail(Fix::Errors, EXIT_PANEL, format!("{}: cannot be opened", String::from_utf8_lossy(&o.bim_file))) } else { Ok(0) };
         }
@@ -1194,6 +1214,7 @@ pub fn run(o: &Opts, members_of_pair: &dyn Fn(usize) -> Members, exact: bool) ->
         if o.maf > 0.0 && !r.filter_snp_maf(o.maf) {
             return if errors { fix::fail(Fix::Errors, EXIT_NO_ANALYSIS, "no variant of the panel is left after the MAF filter") } else { Ok(0) };
         }
+        drop(tp);
         if pwcoco_sub(&exposure, &outcome, &m1, &m2, &mut r, o, mem)? {
             return Ok(0);
         }
