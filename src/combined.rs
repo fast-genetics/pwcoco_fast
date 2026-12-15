@@ -312,13 +312,50 @@ pub fn load_panel(bfile: &[u8], names: &HashSet<B>) -> R<PanelBase> {
         }
     }
     if let Some(line) = p.bim.stopped_at_line {
-        fix::method_note(
-            "panel chromosomes",
-            msg!(
-                s(bfile), ".bim: the variants from line ", line,
-                " on are not read: its chromosome is not an integer (X, Y, XY, MT and the like), and cojo_fast reads only integer chromosome codes, as GCTA does; 0.1.0's default mode read X, Y, XY and MT as 23 to 26, and --exact skips them as PWCoCo does. To use them, recode the panel with integer codes (plink --output-chr 26)"
-            ),
-        );
+        // cojo_fast (as GCTA) reads no further than the first line whose chromosome is not an
+        // integer. When nothing after it is a variant the data sets name or an integer-coded
+        // variant, nothing is lost (PWCoCo, and so --exact, skips X, Y, XY and MT too); otherwise
+        // the run stops, naming the cause and the remedy.
+        let (mut code, mut n_named, mut n_int) = (String::new(), 0usize, 0usize);
+        if let Ok(f) = std::fs::File::open(crate::util::path_of(&vf)) {
+            for (k, l) in std::io::BufRead::split(std::io::BufReader::new(f), b'\n').enumerate() {
+                let l = match l {
+                    Ok(l) => l,
+                    Err(_) => break,
+                };
+                if k + 1 < line {
+                    continue;
+                }
+                let mut it = l.split(|c| *c == b' ' || *c == b'\t' || *c == b'\r').filter(|x| !x.is_empty());
+                let (c, nm) = (it.next().unwrap_or(b""), it.next().unwrap_or(b""));
+                if k + 1 == line {
+                    code = String::from_utf8_lossy(c).into_owned();
+                }
+                if names.contains(&nm.to_vec()) {
+                    n_named += 1;
+                } else if !c.is_empty() && c.iter().all(|x| x.is_ascii_digit()) {
+                    n_int += 1;
+                }
+            }
+        }
+        if n_named > 0 || n_int > 0 {
+            fix::method_note(
+                "panel chromosomes",
+                msg!(
+                    s(&vf), ": chromosome code '", code, "' at line ", line,
+                    " is not an integer; GCTA-COJO's method (cojo_fast) reads integer chromosome codes only and stops reading there, which would lose ",
+                    n_named, " variants the data sets name and ", n_int, " other variants after that line, so the run ends with the error that follows; 0.1.0's default mode read X, Y, XY and MT as 23 to 26, and --exact skips them as PWCoCo does"
+                ),
+            );
+            return crate::util::fail(
+                EXIT_PANEL,
+                s(&msg!(
+                    s(&vf), " has the chromosome code '", code, "' at line ", line,
+                    ", which the default mode cannot read (integer chromosome codes only, as GCTA). Recode the panel with integer codes (plink --bfile ",
+                    s(bfile), " --make-bed --output-chr 26 --out <new prefix>), or run with --exact (which skips X, Y, XY and MT, as PWCoCo does)"
+                )),
+            );
+        }
     }
     if p.bim.n_renamed > 0 {
         fix::method_note(

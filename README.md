@@ -1,6 +1,6 @@
 <h1 align="center">pwcoco_fast</h1>
 
-<p align="center"><b>Pair-wise conditional and colocalisation analysis (PWCoCo) of two sets of summary statistics.<br>GCTA-COJO's and coloc's methods by default; PWCoCo 1.1.1's output files byte for byte with <code>--exact</code>, at 695× less CPU time for one GWAS region against 60 traits in a batch.</b></p>
+<p align="center"><b>Pair-wise conditional and colocalisation analysis (PWCoCo) of two sets of summary statistics.<br>GCTA-COJO's and coloc's methods by default; PWCoCo 1.1.1's output files byte for byte with <code>--exact</code>; 653× less CPU time (<code>--exact</code>) and 606× (default mode) for one GWAS region against 60 traits in a batch.</b></p>
 
 <p align="center">
   <a href="https://github.com/fast-genetics/pwcoco_fast/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/fast-genetics/pwcoco_fast?color=2a78d6"></a>
@@ -9,9 +9,9 @@
   <a href="docs/VALIDATION.md"><img alt="validated" src="https://img.shields.io/badge/validated-1%2C663%20runs%20identical-1baf7a"></a>
 </p>
 
-| 695× | 0 of 1,663 | 1 file |
+| 653× | 0 of 1,663 | 1 file |
 |:---:|:---:|:---:|
-| less CPU time than PWCoCo built as its README builds it, for 10 regions of 60 traits each in batch calls (a trait is a gene of one of 3 GTEx tissues, or another GWAS) | runs differ from PWCoCo 1.1.1 on public data | no dependencies, Linux, macOS, Windows |
+| less CPU time than PWCoCo built as its README builds it, for 10 regions of 60 traits each in batch calls (`--exact`; 606× in the default mode) (a trait is a gene of one of 3 GTEx tissues, or another GWAS) | runs differ from PWCoCo 1.1.1 on public data | no dependencies, Linux, macOS, Windows |
 
 pwcoco_fast is a rewrite of [PWCoCo](https://github.com/jwr-git/pwcoco) 1.1.1 in Rust: GCTA-COJO's
 stepwise selection of signals in each of two sets of summary statistics, then coloc's approximate
@@ -49,20 +49,21 @@ It covers PWCoCo's analysis from start to end, not its Python interface:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/speedup-dark.svg">
-  <img alt="CPU time of PWCoCo 1.1.1 (README build) against pwcoco_fast, one thread: one region against 60 traits in batch calls, total over 10 regions 6.0 h against 31 s with --exact, 695 times less, and 36 s in the default mode, 606 times less; 1,063 separate comparisons, total 30.0 h against 8 min with --exact, 239 times less, and 5 min in the default mode, 334 times less; typical single comparison (median) 9.0 s against 0.18 s with --exact, 50 times less, and 0.16 s in the default mode, 56 times less; hard cases, total over 5 pairs 81 min against 8.1 s with --exact, 598 times less" src="docs/img/speedup-light.svg" width="760">
+  <img alt="CPU time of PWCoCo 1.1.1 (README build) against pwcoco_fast, one thread: one region against 60 traits in batch calls, total over 10 regions 6.0 h against 33 s with --exact, 653 times less, and 36 s in the default mode, 606 times less; 1,063 separate comparisons, total 30.0 h against 8 min with --exact, 233 times less, and 5 min in the default mode, 334 times less; typical single comparison (median) 9.0 s against 0.18 s with --exact, 50 times less, and 0.16 s in the default mode, 56 times less; hard cases, total over 5 pairs (measured on 0.1.0, --exact only) 81 min against 8.1 s with --exact, 598 times less" src="docs/img/speedup-light.svg" width="760">
 </picture>
 
-<sub>Every bar is CPU time (user plus system) on one thread, on the same kind of machine; the grey bar is PWCoCo 1.1.1 built as its README builds it, the blue bars pwcoco_fast with `--exact` and in the default mode. The reference panel is 633 people (the Europeans of 1000 Genomes), cut to each 1 Mb region, except for two hard cases. <b>One region against 60 traits, total</b>: the ten regions of the public campaign, 600 pairs; each trait is a gene of one of 3 GTEx tissues (57 files a region) or another GWAS (3 files a region); PWCoCo ran once per trait (600 runs), pwcoco_fast made ten batch calls. <b>1,063 comparisons, total</b>: 1,063 separate comparisons of two traits in one region, each run on its own by both programs; the bars are the total CPU time. <b>Typical single comparison (median)</b>: the one of these 1,063 whose time with PWCoCo is the median. <b>Hard cases, total</b>: five pairs (the region with 42 signals, the pair with 13 and 7 signals, the MHC with 23 and 3 signals on the 1 Mb panel, and two on whole-chromosome panels of the same 633 people), one run each; `--exact` only. Every number and its source: <a href="docs/BENCHMARKS.md">docs/BENCHMARKS.md</a>.</sub>
+<sub>Every bar is CPU time (user plus system) on one thread, on the same kind of machine; the grey bar is PWCoCo 1.1.1 built as its README builds it, the blue bars pwcoco_fast with `--exact` and in the default mode, both run in the same containers with 0.2.0. The reference panel is 633 people (the Europeans of 1000 Genomes), cut to each 1 Mb region, except for two hard cases. <b>One region against 60 traits, total</b>: the ten regions of the public campaign, 600 pairs; each trait is a gene of one of 3 GTEx tissues (57 files a region) or another GWAS (3 files a region); PWCoCo ran once per trait (600 runs), pwcoco_fast made ten batch calls. <b>1,063 comparisons, total</b>: 1,063 separate comparisons of two traits in one region, each run on its own by both programs; the bars are the total CPU time. <b>Typical single comparison (median)</b>: the one of these 1,063 whose time with PWCoCo is the median. <b>Hard cases, total (0.1.0 round)</b>: measured on 0.1.0, `--exact` only; five pairs (the region with 42 signals, the pair with 13 and 7 signals, the MHC with 23 and 3 signals on the 1 Mb panel, and two on whole-chromosome panels of the same 633 people), one run each; `--exact` only. Every number and its source: <a href="docs/BENCHMARKS.md">docs/BENCHMARKS.md</a>.</sub>
 
-The numbers, each from [docs/BENCHMARKS.md](docs/BENCHMARKS.md#three-numbers-for-the-readme), CPU time on one thread, all measured, panel of 633 people:
+The numbers, each from [docs/BENCHMARKS.md](docs/BENCHMARKS.md#three-numbers-for-the-readme), CPU time on one thread, all measured, panel of 633 people.
+pwcoco_fast's two modes were run in the same containers (0.2.0); the original's times are the campaign's:
 
-* **695×, total over 10 regions** of 60 traits each (57 genes of 3 GTEx tissues and 3 other GWAS), in batch calls: 600 pairs,
-  31 s with `--exact` (36 s in the default mode) against 21,755 s of PWCoCo built as its README builds it.
-* **239×, total over 1,063 comparisons** of two traits in one region, each run on its own: 452 s with `--exact`
-  (323 s in the default mode, 334×) against 107,974 s.
+* **653×, total over 10 regions** of 60 traits each (57 genes of 3 GTEx tissues and 3 other GWAS), in batch calls: 600 pairs,
+  33 s with `--exact` and 36 s in the default mode (606×) against 21,755 s of PWCoCo built as its README builds it.
+* **233×, total over 1,063 comparisons** of two traits in one region, each run on its own: 463 s with `--exact`
+  and 323 s in the default mode (334×) against 107,974 s.
 * **Typical single comparison (median)**: 9.04 s with PWCoCo, 0.18 s with `--exact`
   (50×) and 0.16 s in the default mode (56×).
-* **598×, total over the five hard cases**: 8 s with `--exact` against 4,858 s.
+* **598×, total over the five hard cases** (measured on 0.1.0; `--exact`, unchanged since): 8 s against 4,858 s.
 
 A batch releases a trait after its last job: one region against 60 traits needs 41 MB, against 500 43 MB.
 Twenty regions of 60 in one job table (1,200 pairs): 82 s of CPU time at one thread, 22 s of wall time at 8.
@@ -152,8 +153,8 @@ summary statistics and the eQTL Catalogue, and can be repeated with the scripts 
 [`validation/`](validation). The bundled cases need only this repository (`cargo test --release`).
 Details and commands: [docs/VALIDATION.md](docs/VALIDATION.md).
 
-The default mode was compared with `--exact` on the 818 cases: 51 give the same files, and every
-difference in the other 767 is named by a Note (below). On the public campaign the two modes
+The default mode was compared with `--exact` on the 818 cases: 50 give the same files, and every
+difference in the other 768 is named by a Note (below). On the public campaign the two modes
 select the same signals in all 1,063 pairs and reach the same conclusions at H4 >= 0.8 and
 H3 >= 0.8; the first row differs in 106 pairs, all with 10,000 variants or more, where coloc lowers
 a prior ([the comparison](docs/VALIDATION.md#the-default-mode-on-the-public-campaign)).
@@ -177,18 +178,21 @@ The methods differ in a few places:
 - **Rows coloc refuses** (a frequency of 0 or 1, a name given twice) are left out; rows with
   b = 0 are kept, as coloc keeps them.
 - **`--p_cutoff` above 1e-3** follows GCTA-COJO's rule.
+- **Panels with X, Y, XY or MT chromosome codes** stop the run with an error that names the code,
+  its line and the remedy (recode the panel with integer codes, or use `--exact`); 0.1.0 read them
+  as 23 to 26.
 
 In the 818 cases of the key that `--exact` reproduces, the corrections that changed a result most
 often:
 
 - **H1 and H2 swapped** (correction 4). In the rows of `.coloc` with `unconditioned` for data set 1
   and a conditioned signal of data set 2, PWCoCo passes the data sets in the other order, so H1 is
-  data set 2's and H2 is data set 1's. Changed 547 cases.
+  data set 2's and H2 is data set 1's. Changed 543 cases.
 - **Values of exactly 1 dropped** (correction 7). PWCoCo drops a row whose b or se is exactly 1,
   meant as a test for a missing value, and reads `NA`, `.` and empty fields as -1 and keeps the
   row. The default mode keeps 1 as a value and drops rows with a missing value. Changed 59 cases.
 - **Failures** (correction 11). Crashes, out-of-bounds reads and exit status 0 after a fatal error
-  become a message and a documented exit status. Changed 134 cases.
+  become a message and a documented exit status. Changed 131 cases.
 - **Option ranges** (correction 16) and **header** (correction 8): a value outside the range that
   PWCoCo clamps silently is clamped as before and said; the header is the first line only.
 
@@ -313,8 +317,10 @@ written by `validation/synthetic/simulate.py` with the command given there.
 <details>
 <summary><b>Limitations</b></summary>
 
-* Panels as PLINK 1 binary filesets, as for PWCoCo. In the default mode the panel's chromosome
-  codes must be integers, as GCTA requires (recode X, Y, XY and MT with `plink --output-chr 26`). Linux x86-64 is the platform of the release
+* Panels as PLINK 1 binary filesets, as for PWCoCo. **The default mode stops on a panel with the
+  chromosome codes X, Y, XY or MT** (or any other code that is not an integer) when variants it needs
+  come after them, with a message that says so; 0.1.0 read them as 23 to 26. Recode the panel with
+  integer codes (`plink --bfile P --make-bed --output-chr 26 --out P26`), or use `--exact`. Linux x86-64 is the platform of the release
   binary and of the comparison with the original; on the other three systems the code is only
   checked to compile (above).
 * Out of scope: the Python interface of the original and the original's Windows builds.

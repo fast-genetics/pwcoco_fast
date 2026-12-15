@@ -721,7 +721,13 @@ fn same_result(ex: &Outputs, de: &Outputs) -> Result<BTreeSet<String>, String> {
         if de_ != "0" && err.contains("the error that follows") {
             // an error exit that a Note names: correction 11 (the original goes on, or crashes) or a
             // stop of cojo_fast's method
-            used.insert(if mnotes.contains("stops") { "stops".to_string() } else { "11".to_string() });
+            used.insert(if mnotes.contains("stops") {
+                "stops".to_string()
+            } else if mnotes.contains("panel chromosomes") {
+                "panel chromosomes".to_string()
+            } else {
+                "11".to_string()
+            });
             return Ok(used);
         }
         return Err(format!("exit {} against {}", xe, de_));

@@ -16,8 +16,7 @@ fast_libm = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.0
 # the default mode's methods (src/combined.rs): cojo_fast's library and coloc_fast, by their release
 # tags; both pin fast_core v0.14.0, so two copies of the shared crates are built (fast_base and
 # fast_libm of v0.14.0 are named here for the values coloc_fast returns and computes with)
-# UNTIL cojo_fast 2.3.0 IS RELEASED: a clone of its branch in deps/cojo_fast (not in this repository)
-cojo_fast = { path = "deps/cojo_fast" }
+cojo_fast = { git = "https://github.com/fast-genetics/cojo_fast", tag = "v2.3.0" }
 coloc_fast = { git = "https://github.com/fast-genetics/coloc_fast", tag = "v0.1.3" }
 fast_base = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.14.0" }
 coloc_libm = { package = "fast_libm", git = "https://github.com/fast-genetics/fast_core", tag = "v0.14.0" }

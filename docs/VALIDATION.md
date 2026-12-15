@@ -206,17 +206,17 @@ modes. A difference passes only when the Notes of the default run explain it: a 
 (`--no-fix`), removes the difference; or a difference of the default method whose Note names the rows or files that
 differ (what is compared: [CORRECTIONS.md](CORRECTIONS.md), "What the tests compare").
 
-* **51 of the 818 cases** give the same files in both modes;
-* **767** differ, every difference named by a Note; **0** are unexplained
+* **50 of the 818 cases** give the same files in both modes;
+* **768** differ, every difference named by a Note; **0** are unexplained
   ([`default_vs_exact.tsv`](results/default_vs_exact.tsv), one row per case with what explains it; counts by reason and
   by combination in [`default_vs_exact_summary.tsv`](results/default_vs_exact_summary.tsv));
 * in the other **136** cases `--exact` stops (the original crashes or reads undefined memory).
 
 | What explains a difference | Cases |
 |---|---:|
-| correction 4, H1 and H2 of the rows with `unconditioned` in data set 1 | 547 |
-| correction 11, failures reported with a message and a status | 134 |
-| default method: `.cojo` files are cojo_fast's | 83 |
+| correction 4, H1 and H2 of the rows with `unconditioned` in data set 1 | 543 |
+| correction 11, failures reported with a message and a status | 131 |
+| default method: `.cojo` files are cojo_fast's | 82 |
 | correction 7, values of exactly 1 kept as values | 59 |
 | default method: `.badfreq` files are cojo_fast's `.badsnps` | 34 |
 | both modes stop (with different messages or statuses) | 29 |
@@ -224,6 +224,7 @@ differ (what is compared: [CORRECTIONS.md](CORRECTIONS.md), "What the tests comp
 | default method: rows coloc refuses | 18 |
 | the last digits of a posterior (relative difference below 1e-5) | 11 |
 | conditional estimates (rows conditioned on a signal; GCTA-COJO's and PWCoCo's sums) | 9 |
+| default method: a panel with X, Y, XY or MT stops the run (`panel chromosomes`) | 8 |
 | default method: non-finite values | 6 |
 | default method: b = 0 kept | 4 |
 | default method: coloc's prior rule | 4 |
@@ -233,7 +234,7 @@ differ (what is compared: [CORRECTIONS.md](CORRECTIONS.md), "What the tests comp
 | default method: panel columns | 1 |
 
 One case can have several reasons. **Each correction and each default method on its own:**
-[`tests/default_cases.tsv`](../tests/default_cases.tsv) has 56 cases: for each correction one in which it changes a
+[`tests/default_cases.tsv`](../tests/default_cases.tsv) has 57 cases: for each correction one in which it changes a
 result and one in which it does not, and for each difference of the default method a case in which it acts (`m_*`),
 against files that were reviewed by hand (`tests/expected_default/`; `PWCOCO_DEFAULT_BLESS=1` rewrites them, to be
 reviewed again). `tests/default.rs` also checks which files differ from `--exact` and which Notes are written.
@@ -264,8 +265,10 @@ summary statistics), run in both modes with this release's binary, one thread, e
 
 * **Every pair whose first row differs has 10,000 variants or more** in its colocalisation: coloc's prior rule lowers
   p1 and p2 there (`Note: default method (prior rule)`), PWCoCo does not. With fewer variants the first rows are the same.
-* **The one pair whose number of variants differs** (`GCST90239664_6_30802341_QTD000266_ENSG00000204528`, 11,455 against
-  11,454 in the first row) is in the MHC; the cause was not examined (open).
+* **The one pair whose number of variants differs** (`GCST90239664_6_30802341_QTD000266_ENSG00000204528`, in the MHC: 11,455
+  in the default mode against 11,454 with `--exact` in the first row): the eQTL file has the variant `chr6:31380423:A:G` with
+  b = 1 exactly. PWCoCo drops a row whose b is exactly 1, meant as a test for a missing value (`data.cpp:194-196`); the
+  default mode keeps it as a value (correction 7, "missing values", with its Note). H4 of that row is below 1e-13 in both modes.
 * **Rows conditioned on a signal** differ where the conditional estimates of GCTA-COJO's method and of PWCoCo's code
   differ in the last digits, and where the prior rule applies.
 * **The 10 regions as batch calls** (one call per region, one thread): 10,531 rows in both modes,

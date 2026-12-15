@@ -35,10 +35,10 @@ The default mode (not `--exact`) does its selection, conditioning and colocalisa
 other tools of this organisation, used as Rust libraries and built into the program
 (`src/combined.rs` is the glue):
 
-* [cojo_fast](https://github.com/fast-genetics/cojo_fast) 2.3.0, a rewrite of the COJO module of
+* [cojo_fast](https://github.com/fast-genetics/cojo_fast) 2.3.0 (tag `v2.3.0`, pinned in `Cargo.toml`), a rewrite of the COJO module of
   GCTA 1.95.4 (GPL-3.0, Jian Yang and colleagues): matching to the panel, allele and frequency
   checks, the stepwise selection and the conditional estimates. Licence: GPL-3.0-or-later.
-* [coloc_fast](https://github.com/fast-genetics/coloc_fast) 0.1.3, a rewrite of `coloc.abf` of
+* [coloc_fast](https://github.com/fast-genetics/coloc_fast) 0.1.3 (tag `v0.1.3`), a rewrite of `coloc.abf` of
   the coloc R package 5.2.3 (GPL-3.0-or-later, Chris Wallace and colleagues), including its rule
   for priors. Licence: GPL-3.0-or-later.
 

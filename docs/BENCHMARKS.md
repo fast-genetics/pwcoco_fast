@@ -408,12 +408,15 @@ Each ratio below is labelled: "total over" a set of runs, or "typical single com
 
 1. **695 times less, total over 10 regions**, than PWCoCo built as its README builds it, for one GWAS region against 60 traits (ten regions of the
    campaign, 600 pairs): 21,755 s of the README build (totals, sets, "original, README build") against 31.3 s for ten batch calls (row
-   "port batch exact, 1 thread"). For the one region of the ladder, 60 traits: 915 s against 2.35 s (389 times).
+   "port batch exact, 1 thread"). For the one region of the ladder, 60 traits: 915 s against 2.35 s (389 times). In the 0.2.0 round
+   (both modes in the same containers): 33.3 s with `--exact` (653 times) and 35.9 s in the default mode (606 times); the README
+   chart shows this round.
 2. **239 times less, total over 1,063 comparisons** of two traits in one region, each run on its own: 107,974 s of the README build
-   (measured on every pair) against 452 s (row "port, one run per pair, exact"). The default mode of 0.2.0: 323 s in the
-   same containers as an `--exact` run of 463 s.
+   (measured on every pair) against 452 s (row "port, one run per pair, exact"; 0.1.0 round). In the 0.2.0 round (both modes in
+   the same containers): 462.8 s with `--exact` (233 times) and 323.0 s in the default mode (334 times); the README chart shows this round.
 3. **Typical single comparison (median)**: 9.04 s against 0.18 s (`--exact`) and 0.16 s (default mode).
-4. **598 times less, total over the five hard cases** of the table "Hard cases by name", 4,858 s against 8.1 s (`--exact`).
+4. **598 times less, total over the five hard cases** of the table "Hard cases by name", 4,858 s against 8.1 s (`--exact`, 0.1.0 round;
+   the default mode was not run on them).
 
 ## If the original is built with -O2
 

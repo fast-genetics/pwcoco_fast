@@ -1,2 +1,0 @@
-Dataset1	Dataset2	SNP1	SNP2	nsnps	H0	H1	H2	H3	H4	log_abf_all
-gwas_t3a.txt	gwas_t3b.txt	unconditioned	unconditioned	240	1.1483e-56	1.66581e-26	6.89332e-31	0.999996	3.78377e-06	128.806

@@ -121,7 +121,7 @@ BAR_THEME = {"light": dict(bg="#ffffff", text="#1f2328", sub="#59636e", stock="#
 
 
 def campaign_default(key):
-    """the default mode of 0.2.0 on the campaign (campaign_default.tsv: written from validation/default_mode/compare.py)"""
+    """0.2.0 on the campaign, both modes in the same containers (campaign_default.tsv: from validation/default_mode/compare.py)"""
     for r in read("campaign_default.tsv"):
         if r["key"] == key:
             return float(r["cpu_s"])
@@ -133,16 +133,16 @@ def speedup_rows():
     h = read("hard_cases.tsv")[0]
     return [dict(name="One region against 60 traits, total", short="one region against 60 traits in batch calls, total over 10 regions",
                  what="10 regions, 633 people: 600 runs against 10 batch calls",
-                 stock=totals("sets", "original, README build (build A)"), fast=totals("sets", "port batch exact, 1 thread"),
+                 stock=totals("sets", "original, README build (build A)"), fast=campaign_default("sets_batch_1t_exact"),
                  dflt=campaign_default("sets_batch_1t")),
             dict(name="1,063 comparisons, total", short="1,063 separate comparisons, total",
                  what="two traits in one region, each on its own; 633 people",
-                 stock=totals("pairs", "original, README build (build A)"), fast=totals("pairs", "port, one run per pair, exact"),
+                 stock=totals("pairs", "original, README build (build A)"), fast=campaign_default("pairs_total_exact"),
                  dflt=campaign_default("pairs_total")),
             dict(name="Typical single comparison (median)", short="typical single comparison (median)",
                  what="the median pair by PWCoCo's time; 633 people",
                  stock=campaign_default("median_original"), fast=campaign_default("median_exact"), dflt=campaign_default("median_default")),
-            dict(name="Hard cases, total", short="hard cases, total over 5 pairs",
+            dict(name="Hard cases, total (0.1.0 round)", short="hard cases, total over 5 pairs (measured on 0.1.0, --exact only)",
                  what=f"{h['runs']} pairs with many signals; 633 people, 2 on whole chromosomes",
                  stock=float(h["orig_readme_cpu"]), fast=float(h["port_exact_cpu"]), dflt=None)]
 

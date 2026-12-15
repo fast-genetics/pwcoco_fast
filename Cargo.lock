@@ -32,6 +32,7 @@ checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 [[package]]
 name = "cojo_fast"
 version = "2.3.0"
+source = "git+https://github.com/fast-genetics/cojo_fast?tag=v2.3.0#6c5c9510aa123eac59f35d1ffcaf7e1e4df61fda"
 dependencies = [
  "fast_dcdflib 0.14.0",
  "fast_tabix",

@@ -614,13 +614,13 @@ panel_chr2_chr23	differs	11
 panel_chr2_chr24	differs	11
 panel_chr2_pair	differs	.cojo files,4
 panel_chr2_pair_small_sig	differs	4
-panel_chrx_chr1	differs	4
-panel_chrx_chr1_maf	differs	4
-panel_chrx_chr2	differs	11
-panel_chrx_chr23	differs	11
-panel_chrx_chr24	differs	11
-panel_chrx_pair	differs	.cojo files,4
-panel_chrx_pair_small_sig	differs	4
+panel_chrx_chr1	differs	panel chromosomes
+panel_chrx_chr1_maf	differs	panel chromosomes
+panel_chrx_chr2	differs	panel chromosomes
+panel_chrx_chr23	differs	panel chromosomes
+panel_chrx_chr24	differs	panel chromosomes
+panel_chrx_pair	differs	panel chromosomes
+panel_chrx_pair_small_sig	differs	panel chromosomes
 panel_crlf_pair	differs	.cojo files,4
 panel_crlf_pair_small_sig	differs	4
 panel_dupnames_pair	differs	.cojo files,4
@@ -665,7 +665,7 @@ panelbad_nothere_default_h4	identical
 panelbad_trunc	differs	11
 panelbad_trunc_default_h4	identical	
 rv_pan_bim7	differs	panel columns
-rv_pan_chr_prefix	identical	
+rv_pan_chr_prefix	differs	panel chromosomes
 rv_pan_complement	differs	.cojo files,4
 rv_pan_indel	differs	.cojo files,4
 rv_pan_lower	differs	.cojo files,4
