@@ -31,11 +31,17 @@ pub enum St {
     ColocFinish,
     /// writing files and rows
     Write,
+    /// combined: a data set made into the `.ma` text cojo_fast reads
+    MatchText,
+    /// combined: cojo_fast's conditional estimates (`Engine::new`, `massoc_cond`)
+    CondTool,
+    /// combined: a signal's conditioned data set made into coloc's input
+    CondGlue,
 }
 
-const NAMES: [&str; 11] = ["read", "panel", "match", "select", "cond", "coloc_inputs", "coloc", "coloc_fast_prepare", "coloc_fast_merge", "coloc_fast_finish", "write"];
-static NS: [AtomicU64; 11] = [const { AtomicU64::new(0) }; 11];
-static CNT: [AtomicU64; 11] = [const { AtomicU64::new(0) }; 11];
+const NAMES: [&str; 14] = ["read", "panel", "match", "select", "cond", "coloc_inputs", "coloc", "coloc_fast_prepare", "coloc_fast_merge", "coloc_fast_finish", "write", "match_text", "cond_cojo_fast", "cond_glue"];
+static NS: [AtomicU64; 14] = [const { AtomicU64::new(0) }; 14];
+static CNT: [AtomicU64; 14] = [const { AtomicU64::new(0) }; 14];
 
 pub fn on() -> bool {
     static ON: OnceLock<bool> = OnceLock::new();

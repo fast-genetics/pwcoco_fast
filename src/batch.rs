@@ -237,6 +237,7 @@ impl Live {
 static LIVE_DATA: Live = Live::new();
 static LIVE_PANEL: Live = Live::new();
 static LIVE_PREP: Live = Live::new();
+static LIVE_SIDE: Live = Live::new();
 
 /// Something the jobs share (a data set's reading, a panel, a preparation): made by the first job
 /// that needs it (the others wait), dropped when the last job that uses it is done. Errors are
@@ -438,11 +439,13 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
     }
     let cpanels: Vec<Slot<cojo_fast::run::PanelBase>> = pkeys.iter().map(|_| Slot::new(&LIVE_PANEL)).collect();
     let cpreps: Vec<Slot<crate::combined::CPrep>> = qkeys.iter().map(|_| Slot::new(&LIVE_PREP)).collect();
+    let csides: Vec<Slot<crate::combined::Side>> = dkeys.iter().map(|_| Slot::new(&LIVE_SIDE)).collect();
     let distinct = |a: usize, b: usize| if a == b { vec![a] } else { vec![a, b] };
     let mut panel_data: Vec<Vec<usize>> = vec![Vec::new(); pkeys.len()];
     for i in 0..jobs.len() {
         for d in distinct(job_data[i].0, job_data[i].1) {
             data[d].left.fetch_add(1, Ordering::Relaxed);
+            csides[d].left.fetch_add(1, Ordering::Relaxed);
             if !panel_data[job_panel[i]].contains(&d) {
                 panel_data[job_panel[i]].push(d);
             }
@@ -531,7 +534,12 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
             po.status = e.code;
             po.message = err_text(e);
         };
-        match crate::combined::initial(pha, phb, jo, &mut po.rows) {
+        let side = |d: usize, ph: &Pheno| csides[d].get(|| Ok(crate::combined::uncond(ph)));
+        let (ua, ub) = match (side(job_data[i].0, pha), side(job_data[i].1, phb)) {
+            (Ok(a), Ok(b)) => (a, b),
+            (Err(e), _) | (_, Err(e)) => return fail_with(po, &e),
+        };
+        match crate::combined::initial(pha, phb, &ua, &ub, jo, &mut po.rows) {
             Err(e) => {
                 po.rows.clear();
                 fail_with(po, &e);
@@ -575,7 +583,7 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
             po.message = "no signal in either data set".into();
             return;
         }
-        po.rows.extend(crate::combined::pair_rows(pha, phb, &pa, &pb, jo));
+        po.rows.extend(crate::combined::pair_rows(pha, phb, &ua, &ub, &pa, &pb, jo));
     };
 
     let exact_refs = !fix::on(Fix::OwnAlleles);
@@ -589,6 +597,7 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
         preps: &'a [Slot<Prep>],
         cpanels: &'a [Slot<cojo_fast::run::PanelBase>],
         cpreps: &'a [Slot<crate::combined::CPrep>],
+        csides: &'a [Slot<crate::combined::Side>],
         d: Vec<usize>,
         p: usize,
         q: Vec<usize>,
@@ -598,6 +607,9 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
             for &q in &self.q {
                 self.preps[q].release();
                 self.cpreps[q].release();
+            }
+            for &d in &self.d {
+                self.csides[d].release();
             }
             self.panels[self.p].release();
             self.cpanels[self.p].release();
@@ -752,7 +764,7 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
     };
     let work = |i: usize| -> PairOut {
         let t0 = Instant::now();
-        let _done = Done { data: &data, panels: &panels, preps: &preps, cpanels: &cpanels, cpreps: &cpreps, d: distinct(job_data[i].0, job_data[i].1), p: job_panel[i], q: distinct(job_prep[i].0, job_prep[i].1) };
+        let _done = Done { data: &data, panels: &panels, preps: &preps, cpanels: &cpanels, cpreps: &cpreps, csides: &csides, d: distinct(job_data[i].0, job_data[i].1), p: job_panel[i], q: distinct(job_prep[i].0, job_prep[i].1) };
         let mut po = pair(i);
         po.seconds = t0.elapsed().as_secs_f64();
         po

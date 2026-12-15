@@ -29,7 +29,8 @@ use crate::run::Opts;
 use crate::util::{fail, B, EXIT_INPUT, EXIT_NO_ANALYSIS, EXIT_NUMERIC, EXIT_PANEL, R};
 use cojo_fast::cojo::{Engine, Params};
 use cojo_fast::run::{cond_output, read_and_match, Log as CojoLog, Opts as CojoOpts, Panel, PanelBase};
-use coloc_fast::abf::{adjust_prior, checked_pair, finish, merge_rows, prepare as coloc_prepare, Dataset};
+use coloc_fast::abf::{adjust_prior, checked_pair, prepare as coloc_prepare, prepare_numeric, summary_of, Dataset, Numeric, Prepared};
+use fast_base::Frame;
 use fast_base::Value;
 use std::collections::{HashMap, HashSet};
 use std::sync::atomic::{AtomicBool, Ordering};
@@ -45,7 +46,8 @@ pub fn init_threads(n: i32) { let _ = rayon::ThreadPoolBuilder::new().num_thread
 
 fn s(b: &[u8]) -> String { String::from_utf8_lossy(b).into_owned() }
 
-/// One data set as coloc takes it (`beta`, `varbeta`, `MAF`, `N`, `type`).
+/// One data set as coloc takes it (`beta`, `varbeta`, `MAF`, `N`, `type`), with the row of each
+/// name. Made once per data set (once per batch for a data set as read) and only read afterwards.
 #[derive(Clone, Default)]
 pub struct Side {
     pub snp: Vec<B>,
@@ -54,106 +56,118 @@ pub struct Side {
     pub maf: Vec<f64>,
     pub n: Vec<f64>,
     pub cc: bool,
+    index: HashMap<B, usize>,
 }
 
 impl Side {
-    fn push(&mut self, snp: &[u8], beta: f64, varbeta: f64, maf: f64, n: f64) {
+    /// Adds a row coloc can take (a frequency strictly between 0 and 1, finite numbers, a name not
+    /// seen before); false if it is left out.
+    fn add(&mut self, snp: &[u8], beta: f64, varbeta: f64, maf: f64, n: f64) -> bool {
+        if !(maf > 0.0 && maf < 1.0 && beta.is_finite() && varbeta.is_finite() && varbeta > 0.0 && !n.is_nan()) || self.index.contains_key(snp) {
+            return false;
+        }
+        self.index.insert(snp.to_vec(), self.snp.len());
         self.snp.push(snp.to_vec());
         self.beta.push(beta);
         self.varbeta.push(varbeta);
         self.maf.push(maf);
         self.n.push(n);
+        true
     }
 
-    fn take(&self, keep: &[usize]) -> Side {
-        let mut o = Side { cc: self.cc, ..Default::default() };
-        for &i in keep {
-            o.push(&self.snp[i], self.beta[i], self.varbeta[i], self.maf[i], self.n[i]);
+    /// coloc_fast's `check_dataset` and `process.dataset` on the rows `rows` (in that order). With
+    /// one N for all of them: `prepare_numeric`, its entry point for numbers without names (the
+    /// same checks, messages and numbers); otherwise `prepare` on the named dataset.
+    fn prepare(&self, rows: &[usize], k: &str) -> Prepared {
+        let tg = crate::stages::t(crate::stages::St::ColocIn);
+        let take = |v: &[f64]| -> Vec<f64> { rows.iter().map(|&i| v[i]).collect() };
+        let (beta, varbeta, maf) = (take(&self.beta), take(&self.varbeta), take(&self.maf));
+        let n0 = rows.first().map(|&i| self.n[i]).unwrap_or(f64::NAN);
+        let one_n = !rows.is_empty() && rows.iter().all(|&i| self.n[i] == n0);
+        drop(tg);
+        let _tp = crate::stages::t(crate::stages::St::ColocPrepare);
+        if one_n {
+            return prepare_numeric(&Numeric { beta: &beta, varbeta: &varbeta, maf: &maf, n: n0, quant: !self.cc }, k);
         }
-        o
-    }
-
-    fn dataset(&self) -> Dataset {
         let mut d = Dataset::default();
-        d.set("snp", Value::str(self.snp.iter().map(|x| s(x)).collect::<Vec<String>>()));
-        d.set("beta", Value::dbl(self.beta.clone()));
-        d.set("varbeta", Value::dbl(self.varbeta.clone()));
-        d.set("MAF", Value::dbl(self.maf.clone()));
-        d.set("N", Value::dbl(self.n.clone()));
+        d.set("snp", Value::str(rows.iter().map(|&i| s(&self.snp[i])).collect::<Vec<String>>()));
+        d.set("beta", Value::dbl(beta));
+        d.set("varbeta", Value::dbl(varbeta));
+        d.set("MAF", Value::dbl(maf));
+        d.set("N", Value::dbl(take(&self.n)));
         d.set("type", Value::str(vec![if self.cc { "cc" } else { "quant" }]));
-        d
+        coloc_prepare(&d, k)
     }
-}
-
-/// A row coloc can take: a frequency strictly between 0 and 1, finite numbers, a name not seen.
-fn usable(seen: &mut HashSet<B>, name: &[u8], b: f64, v: f64, f: f64, n: f64) -> bool {
-    f > 0.0 && f < 1.0 && b.is_finite() && v.is_finite() && v > 0.0 && !n.is_nan() && seen.insert(name.to_vec())
 }
 
 /// The data set as read, for coloc; the number of rows left out.
 pub fn side_of_pheno(ph: &Pheno) -> (Side, usize) {
+    let _t = crate::stages::t(crate::stages::St::ColocIn);
     let mut o = Side { cc: ph.ctype == CType::Cc, ..Default::default() };
-    let mut seen = HashSet::new();
     let mut dropped = 0;
     for i in 0..ph.snp_name.len() {
-        let v = ph.se[i] * ph.se[i];
-        if usable(&mut seen, &ph.snp_name[i], ph.beta[i], v, ph.freq[i], ph.n[i]) {
-            o.push(&ph.snp_name[i], ph.beta[i], v, ph.freq[i], ph.n[i]);
-        } else {
+        if !o.add(&ph.snp_name[i], ph.beta[i], ph.se[i] * ph.se[i], ph.freq[i], ph.n[i]) {
             dropped += 1;
         }
     }
     (o, dropped)
 }
 
-/// From each side, the variants both sides have (each in its own order).
-fn intersect(a: &Side, b: &Side) -> (Side, Side) {
-    let na: HashSet<&[u8]> = a.snp.iter().map(|x| x.as_slice()).collect();
-    let nb: HashSet<&[u8]> = b.snp.iter().map(|x| x.as_slice()).collect();
-    let ka: Vec<usize> = (0..a.snp.len()).filter(|&i| nb.contains(a.snp[i].as_slice())).collect();
-    let kb: Vec<usize> = (0..b.snp.len()).filter(|&i| na.contains(b.snp[i].as_slice())).collect();
-    (a.take(&ka), b.take(&kb))
+/// The data set as read, for coloc, with the rows coloc refuses counted in the log.
+pub fn uncond(ph: &Pheno) -> Side {
+    let (side, d) = side_of_pheno(ph);
+    if d > 0 {
+        info(msg!("[", &ph.name, "] ", d, " rows left out of the colocalisations (a frequency not strictly between 0 and 1, or a name given before): coloc refuses them."));
+    }
+    side
 }
 
-/// coloc_fast's `coloc.abf` on the two sides: (nsnps, H0, ..., H4).
+fn labf(df: &Frame, name: &str) -> Result<Vec<f64>, String> {
+    match df.get(name) {
+        Some(Value::Dbl(v, _)) => Ok(v.clone()),
+        _ => Err(format!("coloc_fast returned no {name}")),
+    }
+}
+
+/// coloc_fast's `coloc.abf` on the variants both sides have: (nsnps, H0, ..., H4). The steps of its
+/// `coloc_abf_ordered` (without `--exact`'s order), from its public parts: each dataset checked and
+/// processed on its own rows (in its own order), the priors adjusted, the joined rows in the order
+/// of dataset 1, the posteriors (`summary_of`). The rows are joined here by the index of names, so
+/// no table of names is made or merged.
 fn coloc(a: &Side, b: &Side, o: &Opts) -> Result<[f64; 6], String> {
     let tin = crate::stages::t(crate::stages::St::ColocIn);
-    let (a, b) = intersect(a, b);
-    let (da, db) = (a.dataset(), b.dataset());
+    let mut ka = Vec::new();
+    let mut jb = Vec::new();
+    for (i, nm) in a.snp.iter().enumerate() {
+        if let Some(&j) = b.index.get(nm.as_slice()) {
+            ka.push(i);
+            jb.push(j);
+        }
+    }
+    let mut kb = jb.clone();
+    kb.sort_unstable();
+    let at: Vec<usize> = jb.iter().map(|j| kb.binary_search(j).unwrap()).collect();
     drop(tin);
+    if ka.is_empty() {
+        return Err("no variant in common".into());
+    }
+    let (c1, c2) = (a.prepare(&ka, "1"), b.prepare(&kb, "2"));
     let mut w = Vec::new();
-    // coloc_fast's coloc_abf_ordered(&da, &db, None, p1, p2, p12, false, w), step by step (its
-    // public steps, in its order), so that each step can be timed
-    let tp = crate::stages::t(crate::stages::St::ColocPrepare);
-    let (d1, d2) = (da.clone(), db.clone());
-    let (c1, c2) = (coloc_prepare(&d1, "1"), coloc_prepare(&d2, "2"));
-    drop(tp);
-    let (df1, df2) = checked_pair(&c1, &c2, &mut w)?;
-    let p1 = adjust_prior(o.p1, df1.nrow(), "1", &mut w);
-    let p2 = adjust_prior(o.p2, df2.nrow(), "2", &mut w);
-    let tm = crate::stages::t(crate::stages::St::ColocMerge);
-    let (i1, i2, by) = merge_rows(df1, df2, false)?;
-    drop(tm);
     let tf = crate::stages::t(crate::stages::St::ColocFinish);
-    let v = finish(df1, df2, &i1, &i2, &by, p1, p2, o.p3, &mut w)?;
+    let (df1, df2) = checked_pair(&c1, &c2, &mut w)?;
+    let p1 = adjust_prior(o.p1, ka.len(), "1", &mut w);
+    let p2 = adjust_prior(o.p2, kb.len(), "2", &mut w);
+    let l1 = labf(df1, "lABF.df1")?;
+    let l2all = labf(df2, "lABF.df2")?;
+    let l2: Vec<f64> = at.iter().map(|&j| l2all[j]).collect();
+    let (r, _) = summary_of(&l1, &l2, p1, p2, o.p3, &mut w)?;
     drop(tf);
     for m in w {
         if !m.starts_with("estimating sdY") && !m.starts_with("minimum p value") {
             info(msg!("coloc_fast: ", m.as_str()));
         }
     }
-    if let Value::List(items) = v {
-        for (k, x) in items {
-            if k == "summary" {
-                if let Value::Dbl(v, _) = x {
-                    if v.len() == 6 {
-                        return Ok([v[0], v[1], v[2], v[3], v[4], v[5]]);
-                    }
-                }
-            }
-        }
-    }
-    Err("coloc_fast returned no summary".into())
+    Ok(r)
 }
 
 /// A row of `<out>.coloc`. coloc returns no `log_abf_all` (the log of the normalising sum): NA.
@@ -173,22 +187,12 @@ pub enum Init {
 }
 
 /// The initial (unconditioned) colocalisation; its row goes to `rows`.
-pub fn initial(ph1: &Pheno, ph2: &Pheno, o: &Opts, rows: &mut Vec<B>) -> R<Init> {
-    let tin = crate::stages::t(crate::stages::St::ColocIn);
-    let (a, da) = side_of_pheno(ph1);
-    let (b, db) = side_of_pheno(ph2);
-    drop(tin);
-    for (ph, d) in [(ph1, da), (ph2, db)] {
-        if d > 0 {
-            info(msg!("[", &ph.name, "] ", d, " rows left out of the colocalisations (a frequency not strictly between 0 and 1, or a name given before): coloc refuses them."));
-        }
-    }
-    let (a, b) = intersect(&a, &b);
-    if a.snp.is_empty() || b.snp.is_empty() {
+pub fn initial(ph1: &Pheno, ph2: &Pheno, a: &Side, b: &Side, o: &Opts, rows: &mut Vec<B>) -> R<Init> {
+    if !a.snp.iter().any(|n| b.index.contains_key(n)) {
         info(msg!("Stopping algorithm as no SNPs included in initial colocalisation analysis."));
         return Ok(Init::NoCommon);
     }
-    let r = match coloc(&a, &b, o) {
+    let r = match coloc(a, b, o) {
         Ok(r) => r,
         Err(e) => return fail(EXIT_NO_ANALYSIS, format!("the initial colocalisation failed (coloc_fast: {})", e.replace('\n', " "))),
     };
@@ -297,7 +301,9 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
             return fail(EXIT_PANEL, format!("cojo_fast: {}", e));
         }
     };
+    let tt = crate::stages::t(crate::stages::St::MatchText);
     let ma = ma_text(ph);
+    drop(tt);
     let mut mt = match read_and_match(&panel, &co, &ma, &s(&ph.name), &mut log) {
         Ok(m) => m,
         Err(e) => {
@@ -325,6 +331,7 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
         }
     }
     drop(tmatch);
+    let tw = crate::stages::t(crate::stages::St::Write);
     let bim = &base.bim;
     let d = &mt.data;
     let vname = |j: usize| -> B { bim.name.get(mt.idx[j] as usize).to_vec() };
@@ -334,6 +341,7 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
         inc.extend(msg!(vname(j), "\t", d.bp[j], "\t", G(d.chisq[j]), "\t", G(d.beta[j]), "\t", G(d.se[j]), "\t", G(d.pval[j]), "\t", G(d.freq[j]), "\n"));
     }
     prep.included = Some(inc);
+    drop(tw);
     let top: u64 = if o.top_snp >= 1e10 || !(o.top_snp > 0.0) { 10_000_000_000 } else { o.top_snp as u64 };
     let par = || Params { wind: o.ld_window as i32, p_cutoff, collinear: o.collinear };
     let mut eng = Engine::new(d, par());
@@ -365,7 +373,6 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
     for (i, n) in ph.snp_name.iter().enumerate() {
         first.entry(n.as_slice()).or_insert(i);
     }
-    let _tcond = crate::stages::t(crate::stages::St::Cond);
     for i in 0..k {
         let (given, rem): (Vec<usize>, Vec<usize>) = if k == 1 {
             (sel.slct.clone(), sel.remain.clone())
@@ -374,14 +381,16 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
             r.push(sel.slct[i]);
             (sel.slct.iter().copied().filter(|&x| x != sel.slct[i]).collect(), r)
         };
+        let tc = crate::stages::t(crate::stages::St::CondTool);
         let mut e = Engine::new(d, par());
         e.compute_cma = false;
         let vals = match e.massoc_cond(&given, &rem) {
             Ok(v) => v,
             Err(m) => return fail(EXIT_NUMERIC, format!("[{}] cojo_fast's conditional analysis stops: {}", s(&ph.name), m.replace('\n', " "))),
         };
+        drop(tc);
+        let tg = crate::stages::t(crate::stages::St::CondGlue);
         let mut side = Side { cc: ph.ctype == CType::Cc, ..Default::default() };
-        let mut seen = HashSet::new();
         for (t, &j) in rem.iter().enumerate() {
             let (bc, se, pc) = (vals.0[t], vals.1[t], vals.2[t]);
             if pc > 1.5 {
@@ -390,11 +399,11 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
             let nm = vname(j);
             let n = if o.cond_ssize { d.nd[j] } else { first.get(nm.as_slice()).map(|&r| ph.n[r]).unwrap_or(f64::NAN) };
             let maf = 0.5 * d.mu[j];
-            if usable(&mut seen, &nm, bc, se * se, maf, n) {
-                side.push(&nm, bc, se * se, maf, n);
-            }
+            side.add(&nm, bc, se * se, maf, n);
         }
+        drop(tg);
         let sig = vname(sel.slct[i]);
+        let _tw = crate::stages::t(crate::stages::St::Write);
         if o.out_cond && k > 1 {
             let text = cond_output(bim, &mt, &rem, &vals, -1.0, 6);
             prep.cojo.push((msg!(".", &ph.name, ".", &sig, ".cojo"), text.into_bytes()));
@@ -411,11 +420,7 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
 
 /// Every colocalisation of a pair past the initial one, in PWCoCo's order (each signal of data set 1
 /// and "unconditioned", each of data set 2 and "unconditioned", without the first row again).
-pub fn pair_rows(ph1: &Pheno, ph2: &Pheno, p1: &CPrep, p2: &CPrep, o: &Opts) -> Vec<B> {
-    let tin = crate::stages::t(crate::stages::St::ColocIn);
-    let (u1, _) = side_of_pheno(ph1);
-    let (u2, _) = side_of_pheno(ph2);
-    drop(tin);
+pub fn pair_rows(ph1: &Pheno, ph2: &Pheno, u1: &Side, u2: &Side, p1: &CPrep, p2: &CPrep, o: &Opts) -> Vec<B> {
     let (ne, no) = (p1.n(), p2.n());
     info(msg!("There are ", ne, " selected SNPs in the exposure dataset and ", no, " in the outcome dataset."));
     let mut rows = Vec::new();
@@ -424,8 +429,8 @@ pub fn pair_rows(ph1: &Pheno, ph2: &Pheno, p1: &CPrep, p2: &CPrep, o: &Opts) -> 
             if i == ne && j == no {
                 continue;
             }
-            let (a, s1): (&Side, &[u8]) = if i < ne { (&p1.cond[i], &p1.signals[i]) } else { (&u1, b"unconditioned") };
-            let (b, s2): (&Side, &[u8]) = if j < no { (&p2.cond[j], &p2.signals[j]) } else { (&u2, b"unconditioned") };
+            let (a, s1): (&Side, &[u8]) = if i < ne { (&p1.cond[i], &p1.signals[i]) } else { (u1, b"unconditioned") };
+            let (b, s2): (&Side, &[u8]) = if j < no { (&p2.cond[j], &p2.signals[j]) } else { (u2, b"unconditioned") };
             match coloc(a, b, o) {
                 Ok(r) => {
                     info(msg!("Conditioned results for SNP1: ", s1, ", SNP2: ", s2));
@@ -467,8 +472,9 @@ pub fn run_two_file(o: &Opts, begin: std::time::Instant) -> R<i32> {
     if ph1.failed || ph2.failed {
         return fail(EXIT_INPUT, "a summary-statistics file could not be read (see the log)");
     }
+    let (u1, u2) = (uncond(&ph1), uncond(&ph2));
     let mut rows = Vec::new();
-    match initial(&ph1, &ph2, o, &mut rows)? {
+    match initial(&ph1, &ph2, &u1, &u2, o, &mut rows)? {
         Init::Stop => {
             append(&o.out, &rows);
             return Ok(0);
@@ -492,7 +498,7 @@ pub fn run_two_file(o: &Opts, begin: std::time::Instant) -> R<i32> {
         warn(msg!("Both conditional analyses failed to run or find any conditionally independent signals, and so no colocalisation will be run."));
         return Ok(0);
     }
-    let rows = pair_rows(&ph1, &ph2, &p1, &p2, o);
+    let rows = pair_rows(&ph1, &ph2, &u1, &u2, &p1, &p2, o);
     append(&o.out, &rows);
     let secs = begin.elapsed().as_micros() as f64 / 1000000.0;
     info(msg!("Analysis finished. Computational time: ", crate::out::D(secs), " secs"));
