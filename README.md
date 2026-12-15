@@ -1,6 +1,6 @@
 <h1 align="center">pwcoco_fast</h1>
 
-<p align="center"><b>Pair-wise conditional and colocalisation analysis (PWCoCo) of two sets of summary statistics.<br>PWCoCo 1.1.1's output files, byte for byte, at 63× less CPU time for one region against many data sets.</b></p>
+<p align="center"><b>Pair-wise conditional and colocalisation analysis (PWCoCo) of two sets of summary statistics.<br>PWCoCo 1.1.1's output files, byte for byte, at 695× less CPU time for one region against many data sets.</b></p>
 
 <p align="center">
   <a href="https://github.com/fast-genetics/pwcoco_fast/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/fast-genetics/pwcoco_fast?color=2a78d6"></a>
@@ -9,19 +9,20 @@
   <a href="docs/VALIDATION.md"><img alt="validated" src="https://img.shields.io/badge/validated-1%2C663%20runs%20identical-1baf7a"></a>
 </p>
 
-| 63× | 0 of 1,663 | 1 file |
+| 695× | 0 of 1,663 | 1 file |
 |:---:|:---:|:---:|
-| less CPU time than PWCoCo built with `-O2`, for 10 regions of 60 data sets each in batch calls | runs differ from PWCoCo 1.1.1 on public data | no dependencies, Linux, macOS, Windows |
+| less CPU time than PWCoCo built as its README builds it, for 10 regions of 60 traits each in batch calls (a trait is a gene of one of 3 GTEx tissues, or another GWAS) | runs differ from PWCoCo 1.1.1 on public data | no dependencies, Linux, macOS, Windows |
 
 pwcoco_fast is a rewrite of [PWCoCo](https://github.com/jwr-git/pwcoco) 1.1.1 in Rust: GCTA-COJO's
 stepwise selection of signals in each of two sets of summary statistics, then coloc's approximate
 Bayes factors for every pair of conditioned signals. It does not change the method. It repeats
 PWCoCo's arithmetic step for step, so with `--exact` it writes the files PWCoCo writes.
 
-**The batch mode is what the tool is for.** One GWAS region against 40 or 500 data sets, or many
-regions, in one call: the panel is read once, the data sets are prepared once, and each pair's files
-are those of its two-file run. For one pair, or a handful, PWCoCo built with `-O2` is fine
-([when the original is the better choice](docs/BENCHMARKS.md#where-the-original-is-the-better-choice-or-as-good)).
+**The batch mode is what the tool is for.** One GWAS region against 40 or 500 traits (genes of eQTL tissues, other GWAS), or many
+regions, in one call: the panel is read once, the files are prepared once, and each pair's files
+are those of its run per pair (one call with one `--sum_stats1` and one `--sum_stats2` file). For one pair, or a handful, with few
+signals, PWCoCo itself is good enough
+([when the original is good enough](docs/BENCHMARKS.md#when-the-original-is-good-enough)).
 
 **A README build of PWCoCo mostly gives another output than `--exact`.** PWCoCo's constructor
 leaves two members unset (`conditional.cpp:18-19`), so a program built as its README says
@@ -36,21 +37,20 @@ It covers PWCoCo's analysis from start to end, not its Python interface:
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/speedup-dark.svg">
-  <img alt="CPU time for one region against 60 data sets: PWCoCo README build 972 seconds (estimate), PWCoCo built with -O2 104 seconds, pwcoco_fast two-file runs 16 seconds, pwcoco_fast in one batch call 2.4 seconds" src="docs/img/speedup-light.svg" width="760">
+  <img alt="CPU time of PWCoCo 1.1.1 (README build) against pwcoco_fast: one region against 60 traits in batch calls 6.0 h against 31 s, 695 times less; one run per pair 30.0 h against 8 min, 239 times less; hard cases 81 min against 8 s, 598 times less" src="docs/img/speedup-light.svg" width="760">
 </picture>
 
-<sub>Every bar is the CPU time (user plus system) of one thread for one GWAS region of 1 Mb against 60 data sets, 633 people in the panel, on the same machine. <b>PWCoCo, README build</b>: the original as its README builds it, 60 runs one after the other (an estimate beyond the first 20 data sets, from the ratio of the two builds). <b>PWCoCo, -O2</b>: the same 60 runs with an optimised build. <b>pwcoco_fast, two-file runs</b>: 60 runs of pwcoco_fast. <b>pwcoco_fast, batch</b>: one call with 60 data sets. Every number and its source: <a href="docs/BENCHMARKS.md">docs/BENCHMARKS.md</a>.</sub>
+<sub>Every bar is CPU time (user plus system) on one thread, on the same kind of machine; the grey bar is PWCoCo 1.1.1 built as its README builds it, the blue bar pwcoco_fast (`--exact`). <b>One region against 60 traits</b>: the ten regions of the public campaign, 600 pairs; each trait is a gene of one of 3 GTEx tissues (57 files a region) or another GWAS (3 files a region); PWCoCo ran once per trait (600 runs), pwcoco_fast made ten batch calls. <b>One run per pair</b>: the 1,063 pairs of the campaign, each run as one call with one `--sum_stats1` and one `--sum_stats2` file, by both programs. <b>Hard cases</b>: five pairs (the region with 42 signals, the pair with 13 and 7 signals, the MHC with 23 and 3 signals, and the last two on whole-chromosome panels), one run each. Every number and its source: <a href="docs/BENCHMARKS.md">docs/BENCHMARKS.md</a>.</sub>
 
-The three numbers, each from [docs/BENCHMARKS.md](docs/BENCHMARKS.md#three-numbers-for-the-readme), CPU time on one thread:
+The three numbers, each from [docs/BENCHMARKS.md](docs/BENCHMARKS.md#three-numbers-for-the-readme), CPU time on one thread, all measured:
 
-* **63× against PWCoCo built with `-O2`** (measured): ten regions of the public campaign, 60 data
-  sets each, in batch calls, 32 s against 1,987 s. **747× against the README build** for the same
-  600 pairs: an estimate (the README build was timed on a sample of 48 pairs, 11.9 times the `-O2`
-  time).
-* **15× against `-O2` and 239× against the README build** for 1,063 pairs run one at a time, not
-  in a batch (measured on every pair): 452 s in `--exact` against 6,799 s and 107,974 s.
-* A batch releases a data set after its last job: one region against 60 data sets needs 41 MB, against 500 43 MB.
-  Twenty regions of 60 in one job table (1,200 pairs): 83 s of CPU time at one thread, 22 s of wall time at 8.
+* **695×** for one region against 60 traits (57 genes of 3 GTEx tissues and 3 other GWAS), in batch calls: ten regions of the public campaign,
+  600 pairs, 31 s against 21,755 s of PWCoCo built as its README builds it.
+* **239×** for 1,063 pairs run one pair per run, not in a batch: 452 s against 107,974 s.
+* **598×** for the five hard cases: 8 s against 4,858 s.
+
+A batch releases a trait after its last job: one region against 60 traits needs 41 MB, against 500 43 MB.
+Twenty regions of 60 in one job table (1,200 pairs): 82 s of CPU time at one thread, 22 s of wall time at 8.
 
 ## Install
 
@@ -100,14 +100,14 @@ case-control data) and the outputs `res.coloc` (one row per pair of signals, wit
 `.included` files and `log.txt`. A small run with its expected output is in
 [`examples/`](examples).
 
-One data set against many, in one call:
+One data set against many files, in one call:
 
 ```bash
 pwcoco_fast --bfile panel --sum_stats1 gwas.txt --sum_stats2_list datasets.txt --out res --threads 8
 pwcoco_fast --bfile panel --batch jobs.tsv --out res        # many regions: one row per job
 ```
 
-Each pair's rows in `res.coloc` are those of its two-file run, in the order of the jobs, whatever
+Each pair's rows in `res.coloc` are those of its run per pair (one call with one `--sum_stats1` and one `--sum_stats2` file), in the order of the jobs, whatever
 `--threads` is; `res.batch.tsv` says what each pair did. See [AGENTS.md](AGENTS.md).
 
 By default pwcoco_fast runs with the corrections listed under
@@ -122,10 +122,10 @@ exactly, errors included, for reproducing an existing analysis.
 | Per-object cases of the two unset members (`--exact-members`), against the original's stored files | 693 | **0** |
 | The same, settings of build A's flags, against the port's run of that setting | 27 | **0** |
 | Public campaign: pairs of a GWAS window and a gene, run one at a time | 1,063 | **0** |
-| Public campaign: 10 regions against 60 data sets each, as pairs | 600 | **0** |
+| Public campaign: 10 regions against 60 traits each, as pairs | 600 | **0** |
 | The same 600 pairs as 10 batches, at 1 and 8 threads | 600 | **0** |
 | Runs of the original as its README builds it, each against the 16 member settings | 328 | all 328 match one setting |
-| Batch against the two-file runs of its pairs, both modes, 1, 2 and 8 threads | 186 | **0** |
+| Batch against the runs per pair of its pairs, both modes, 1, 2 and 8 threads | 186 | **0** |
 
 In another 136 bundled cases the original crashes (116) or reads memory it never wrote (20).
 `--exact` stops there with a message that names the cause and the source line (exit status 3);
@@ -197,7 +197,7 @@ PWCoCo 1.1.1 and pwcoco_fast `--exact` were run on the same inputs and every out
 and both output streams were compared by SHA-256: 954 synthetic cases (818 identical, 136 where
 `--exact` stops), 720 per-object cases (693 against the original's stored files, 27 of build A's
 flag settings against the port's own run of that setting, counted apart), then on public data 1,063 pairs and 10 regions against 60
-data sets each (1,663 runs, all identical), the 600 pairs of the regions also as batches. The
+traits each (1,663 runs, all identical), the 600 pairs of the regions also as batches. The
 comparison needs an original whose output is defined, which the README build is not: the answer
 key is "build A", the README build with the two unset members set as the options say, and for
 `--exact-members` a build that sets them per data set. The original was also run against itself
@@ -225,7 +225,7 @@ All times are CPU seconds on one thread; wall time, memory and every single run 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/scaling_datasets-dark.svg">
-  <img alt="CPU time against the number of data sets for one region, 1 to 500: PWCoCo README build, PWCoCo -O2, pwcoco_fast two-file runs and pwcoco_fast batch" src="docs/img/scaling_datasets-light.svg" width="760">
+  <img alt="CPU time against the number of traits for one region, 1 to 500: PWCoCo README build, pwcoco_fast one run per pair and pwcoco_fast batch" src="docs/img/scaling_datasets-light.svg" width="760">
 </picture>
 
 <picture>
@@ -235,26 +235,25 @@ All times are CPU seconds on one thread; wall time, memory and every single run 
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/img/scaling_memory-dark.svg">
-  <img alt="Peak memory of one batch call against the number of data sets" src="docs/img/scaling_memory-light.svg" width="760">
+  <img alt="Peak memory of one batch call against the number of traits" src="docs/img/scaling_memory-light.svg" width="760">
 </picture>
 
-One region against N data sets (first chart; positions 260 to 500 are copies of earlier data sets
+One region against N traits (gene-level files of the same 3 tissues and other GWAS; first chart; positions 260 to 500 are copies of earlier traits
 under new names):
 
-| Data sets | PWCoCo -O2 | pwcoco_fast, two-file runs | pwcoco_fast, batch | Batch peak memory |
+| Traits | PWCoCo, README build | pwcoco_fast, one run per pair | pwcoco_fast, batch | Batch peak memory |
 |---:|---:|---:|---:|---:|
-| 1 | 1.1 s | 0.23 s | 0.20 s | 21 MB |
-| 5 | 7.1 s | 1.3 s | 0.31 s | 25 MB |
-| 60 | 104 s | 15.7 s | 2.4 s | 41 MB |
-| 500 | 801 s | 131 s | 16.8 s | 43 MB |
+| 1 | 11.1 s | 0.23 s | 0.20 s | 21 MB |
+| 5 | 66 s | 1.3 s | 0.31 s | 25 MB |
+| 60 | 915 s | 15.7 s | 2.4 s | 41 MB |
+| 500 | 7,344 s | 131 s | 16.8 s | 43 MB |
 
-Hard cases, 633 people, one pair: the region with 42 signals in the GWAS takes the `-O2` build 28.5 s and
-pwcoco_fast 1.14 s; the MHC with 23 and 3 signals 26.8 s and 1.01 s; the pair with 13 and 7
-signals 151 s and 2.75 s. The gain over the `-O2` build for one pair is 2.4 times at the least
-(median 6.6, most 55) over the 1,012 pairs of the campaign with a signal count, and it is larger
-with more signals; against the README build the median is 63 times. On a simulated panel of
-50,000 people with 2,000 variants the gain over `-O2` is 2.5 times. A batch of one data set costs
-as much as a two-file run (0.20 s against 0.23 s). Threads shorten the wall time of a batch of 60
+Hard cases, 633 people, one pair: the region with 42 signals in the GWAS takes PWCoCo 499 s and
+pwcoco_fast 1.14 s; the MHC with 23 and 3 signals 495 s and 1.01 s; the pair with 13 and 7
+signals 2,417 s and 2.75 s. The gain for one pair is 20 times at the least
+(median 63, most 879) over the 1,012 pairs of the campaign with a signal count, and it is larger
+with more signals. On a simulated panel of 50,000 people with 2,000 variants the gain is 56 times.
+A batch of one trait costs as much as a run per pair (0.20 s against 0.23 s). Threads shorten the wall time of a batch of 60
 from 2.45 s to 0.65 s at 16 threads at the same CPU time. Numbers marked "simulated" in
 [docs/BENCHMARKS.md](docs/BENCHMARKS.md#people-in-the-reference-panel) come from simulated cohorts,
 written by `validation/synthetic/simulate.py` with the command given there.
@@ -271,11 +270,12 @@ written by `validation/synthetic/simulate.py` with the command given there.
   makes what does not depend on the partner once per data set.
 * The sparse inverse (Eigen's `SimplicialLDLT` with its minimum-degree ordering) is ported
   operation for operation, and the sums are in Eigen's order, so the bits are the original's.
-* In batch mode the panel is read once for all data sets of a region, each data set is read,
+* In batch mode the panel is read once for all files of a region, each file is read,
   matched and conditioned once, and jobs run in parallel; memory follows the jobs in progress, not
   the size of the batch.
-* The original is built without optimisation by its README (6 to 19 times slower than `-O2`).
-  That alone is not the gain: against the `-O2` build the figures above are the ones to read.
+* PWCoCo's README builds it without an optimisation flag. That is not where the gain comes from: with the original built
+  at `-O2` the gain is still 15 times and 63 times
+  ([the numbers](docs/BENCHMARKS.md#if-the-original-is-built-with--o2)).
 
 </details>
 
@@ -289,7 +289,7 @@ written by `validation/synthetic/simulate.py` with the command given there.
 * `--exact` stops where the original crashes or reads undefined memory (exit status 3), and
   reproduces only the output the options ask for unless `--exact-members` names the setting of the
   unset members. In folder mode `--exact` stops at the second pair that reaches the panel.
-* A batch holds the panel and the data sets of the region it is working on (41 MB for 60 data sets on a region panel, 258 MB
+* A batch holds the panel and the files of the region it is working on (41 MB for 60 traits on a region panel, 258 MB
   with a whole-chromosome panel).
 * The answer key is the original built with g++ 13.3.0 on glibc 2.39. Another compiler or C
   library can give other bits in the last digit.

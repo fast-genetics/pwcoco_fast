@@ -40,7 +40,7 @@ of the original whose output is defined:
 | Per-object member cases, `--exact-members` against build P's stored output | 693 | 693 | 0 |
 | Per-object member cases whose setting is that of build A (`1100`, `0011`), against the port's run of that setting | 27 | 27 | 0 | [golden_exact.tsv](results/golden_exact.tsv) |
 | Public campaign, one pair per run: 1,063 pairs | 1,063 | 1,063 | 0 | [campaign_pairs.tsv](results/campaign_pairs.tsv) |
-| Public campaign, 10 regions against 60 data sets each, as 600 pairs | 600 | 600 | 0 | [campaign_sets.tsv](results/campaign_sets.tsv) |
+| Public campaign, 10 regions against 60 traits each, as 600 pairs | 600 | 600 | 0 | [campaign_sets.tsv](results/campaign_sets.tsv) |
 | The same 10 regions as batches (`--exact`, 1 and 8 threads) | 600 pairs | 600 | 0 | [campaign_sets_batch.tsv](results/campaign_sets_batch.tsv) |
 | Runs of the original as its README builds it, each against the 16 member settings | 328 | 328 match a setting | 0 | [`readme_members.tsv`](../validation/public/campaign/readme_members.tsv) |
 | The same 328 runs against `--exact --exact-members` with the first setting they match | 328 | 328 | 0 | [campaign_readme_members.tsv](results/campaign_readme_members.tsv) (110), [campaign_readme_earlier.tsv](results/campaign_readme_earlier.tsv) (218) |
@@ -154,8 +154,11 @@ Inputs, all public:
 `validation/public/select_pairs.py` chooses by a seeded rule 1,063 pairs of a GWAS window and a
 gene (windows of 1 Mb around lead variants, in and outside the MHC, with 0 to 42 signals);
 `make_sets.py` chooses 10 regions of the GWAS windows with at least 3 signals and fills each with
-60 data sets (the other GWAS of the same window and genes of the three tissues with at least 300
-rows in it), 600 pairs. The tables are in `validation/public/campaign/` (`pairs.tsv`, `sets.tsv`).
+60 traits (the other GWAS of the same window and genes of the three tissues with at least 300
+rows in it), 600 pairs. Each set has 3 other GWAS and 57 genes of the three tissues; over the ten sets there are 30 GWAS files and
+570 gene files (206 of QTD000116, 194 of QTD000266, 170 of QTD000356). A trait is one such file, a gene of one tissue or a GWAS: "60 traits"
+is not 60 tissues or 60 studies. The campaign has three eQTL tissues and no splicing or chromatin QTLs; a run against many different
+QTL studies is not measured yet. The tables are in `validation/public/campaign/` (`pairs.tsv`, `sets.tsv`).
 
 * **Pairs.** `run_campaign.py` runs build A on each (the reference), build A at `-O2`, and the README
   build on a seeded sample of 60; the SHA-256 of every file of the reference run is in
@@ -164,7 +167,7 @@ rows in it), 600 pairs. The tables are in `validation/public/campaign/` (`pairs.
 * **Sets.** The same for the 600 pairs of the ten regions (`manifest_sets.tsv`): 600 of 600.
 * **Sets as batches.** `batch_sets.py` runs each region as one batch call in `--exact`, at 1 and at
   8 threads. Each pair's files (its rows of `res.coloc` after the header, its `.included` files)
-  are compared with the original's manifest of the two-file run, and the 8-thread files with the
+  are compared with the original's manifest of the two-file run (one call with one `--sum_stats1` and one `--sum_stats2` file, that is one pair), and the 8-thread files with the
   1-thread files: 600 of 600 identical. The default mode is run as a batch too, and compared
   with its own 60 two-file runs: 600 of 600 identical at 1 and at 8 threads
   ([`campaign_sets_batch.tsv`](results/campaign_sets_batch.tsv): pair, mode, threads).
