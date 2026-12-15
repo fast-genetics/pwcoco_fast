@@ -341,6 +341,217 @@ subset, through two sums. That would remove most of the 12.8 s.
 * **Combined uses slightly more CPU than wall time at `--threads 1`** (313 s against 298 s over the 1,063 pairs): rayon's
   one worker runs beside the main thread for short spells. CPU time is what is compared.
 
+## People in the reference panel
+
+How time and memory grow with the number of people in the LD reference panel, for the original, `own`, `combined` and
+`--exact`. Two series of panels:
+
+* **Simulated (the main series).** Cohorts made by `validation/synthetic/simulate.py` with `--ld` and `--traits`; the
+  cohort is the panel (the traits are simulated on the same people). One population, a 1 Mb region of 10,000 variants
+  in LD (`--ld 0.98`), each causal variant given a chi-square of about 150. The ladder is 633 (to compare with the real
+  panel), 1,000, 2,000, 5,000, 10,000 and 20,000 people. At 10,000 people the settings that change the cost are varied
+  one at a time: variants in the region, causal variants per trait, strength of LD. The command, numpy's version and the
+  SHA-256 of every cohort are in `validation/synthetic/ladder_cohorts.tsv`; `validation/synthetic/make_ladder_cohorts.py`
+  makes them again. **Every number of this series is simulated.**
+* **Mosaic of the 633 Europeans (not real people), the second series.** The real panels of the campaign's regions,
+  enlarged with `validation/combined/mosaic_panel.py`: each new haplotype is a mosaic of the 2 x 633 phased haplotypes
+  of the 1000 Genomes high-coverage release (a new random donor at break points falling at 5e-6 per base pair, a mean
+  segment of 200 kb, about five segments in 1 Mb; seed 20261215); two make a person. No two people are the same, the
+  variants and their frequencies are kept (correlation 0.9994 or more with the 633), and so is LD between neighbours
+  (mean r2 and the share above 0.8 equal to the second decimal); LD falls faster with distance than in the real panel,
+  to a quarter to two fifths of its mean r2 at 50–200 kb, because each break joins two unrelated haplotypes. This series gives the cost of a panel of
+  that many people with the variants of a real region; it adds no LD information. What each panel keeps and loses, and
+  the SHA-256 of its files, are in `docs/results/combined_mosaic_panels.tsv`.
+
+The cases: a typical pair (1–2 signals per data set), a hard pair, one region against 60 data sets in one batch call
+(1 and 8 threads; the original runs the 60 pairs one by one and its time is their sum), and the typical pair on a
+whole-chromosome panel. In the simulated series the typical pair is trait 1 against trait 2 of cohort L, the batch is
+trait 1 against traits 2–61, and the hard pair is trait 1 against trait 2 of cohort H (20 causal variants per trait).
+In the mosaic series they are the campaign's pair of the chr12 window, its 13/7 pair in the MHC, the batch region of
+`docs/BENCHMARKS.md` (chr6, 60 data sets) and the chr12 pair on the whole chromosome 12 (633 and 10,000 people).
+
+Every run: AMD Zen 3 (family 25 model 1), one core per run (eight for the 8-thread batch), inputs on local disk, CPU
+time (user + system) and peak memory of the program alone; the ports twice (the faster kept), the original once,
+built as its README builds it (build A of `container/original/pwcoco_1.1.1.def`; no -O2 build). A run of the original
+is not made when the straight line through its last two rungs passes two hours; that figure is then an estimate,
+marked "(est.)". All rows, with the time per stage, are in `docs/results/combined_panel_ladder.tsv`.
+
+**Simulated: typical pair (one thread)**
+
+| people | original, CPU s | own, CPU s | combined, CPU s | exact, CPU s | own peak MB | combined peak MB | exact peak MB |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 633 | 16.5 | 0.40 | 0.13 | 0.38 | 32.4 | 24.6 | 32.2 |
+| 1,000 | 24.3 | 0.50 | 0.20 | 0.51 | 34.2 | 25.8 | 34.1 |
+| 2,000 | 40.0 | 0.84 | 0.21 | 0.85 | 38.7 | 30.5 | 38.9 |
+| 5,000 | 73.0 | 1.86 | 0.25 | 1.87 | 54.0 | 41.3 | 53.6 |
+| 10,000 | 166 | 3.60 | 0.31 | 3.61 | 78.3 | 54.2 | 78.1 |
+| 20,000 | 294 | 7.51 | 0.38 | 7.03 | 127 | 78.9 | 127 |
+
+**Simulated: hard pair, 20 causal variants per trait (one thread)**
+
+| people | original, CPU s | own, CPU s | combined, CPU s | exact, CPU s | own peak MB | combined peak MB | exact peak MB |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 633 | 569 | 1.34 | 0.58 | 1.20 | 73.8 | 57.4 | 71.3 |
+| 1,000 | 1,444 | 2.02 | 0.82 | 2.14 | 78.7 | 66.4 | 80.2 |
+| 2,000 | 6,374 | 5.01 | 1.55 | 5.02 | 106 | 90.0 | 104 |
+| 5,000 | 21,166 (est.) | 12.8 | 4.46 | 13.9 | 150 | 109 | 143 |
+| 10,000 | 45,818 (est.) | 25.0 | 8.22 | 22.9 | 181 | 115 | 182 |
+| 20,000 | 95,124 (est.) | 45.1 | 10.4 | 50.4 | 228 | 137 | 233 |
+
+**Simulated: one region against 60 data sets, one batch call, 1 thread** (the original: 60 runs)
+
+| people | original, CPU s | own, CPU s | combined, CPU s | exact, CPU s | own peak MB | combined peak MB | exact peak MB |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 633 | 1,198 | 9.77 | 4.84 | 9.54 | 38.8 | 33.2 | 39.3 |
+| 1,000 | 1,560 | 15.2 | 5.35 | 12.3 | 41.4 | 35.3 | 40.4 |
+| 2,000 | 2,613 | 24.8 | 4.73 | 24.8 | 46.4 | 41.3 | 44.9 |
+| 5,000 | 5,914 | 63.2 | 6.84 | 52.6 | 60.0 | 50.4 | 60.6 |
+| 10,000 | 10,703 | 112 | 9.97 | 111 | 86.8 | 74.3 | 84.9 |
+| 20,000 | 22,428 | 224 | 15.4 | 249 | 136 | 119 | 133 |
+
+**Simulated: the same batch, 8 threads** (CPU of all threads)
+
+| people | original, CPU s | own, CPU s | combined, CPU s | exact, CPU s | own peak MB | combined peak MB | exact peak MB |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 633 | 1,198 | 9.77 | 5.34 | 9.66 | 161 | 160 | 155 |
+| 1,000 | 1,560 | 13.6 | 6.70 | 13.5 | 165 | 176 | 157 |
+| 2,000 | 2,613 | 27.4 | 7.09 | 26.6 | 169 | 224 | 159 |
+| 5,000 | 5,914 | 60.7 | 9.91 | 57.5 | 187 | 304 | 177 |
+| 10,000 | 10,703 | 111 | 11.6 | 128 | 211 | 488 | 209 |
+| 20,000 | 22,428 | 245 | 16.8 | 206 | 259 | 940 | 259 |
+
+**Simulated: time per stage, one thread, batch of 60** (seconds; the rest is reading the summary statistics and writing)
+
+| people | engine | reading the panel | matching | selection and conditioning | colocalisation | CPU s |
+|---:|---|---:|---:|---:|---:|---:|
+| 633 | own | 0.10 | 3.54 | 4.47 | 0.62 | 9.77 |
+| 633 | combined | 0.17 | 1.57 | 0.75 | 0.96 | 4.84 |
+| 2,000 | own | 0.17 | 9.39 | 13.9 | 0.61 | 24.8 |
+| 2,000 | combined | 0.14 | 1.62 | 0.99 | 0.87 | 4.73 |
+| 10,000 | own | 0.56 | 44.3 | 68.3 | 0.60 | 112 |
+| 10,000 | combined | 0.17 | 3.98 | 3.73 | 0.95 | 9.97 |
+| 20,000 | own | 1.05 | 86.8 | 138 | 0.60 | 224 |
+| 20,000 | combined | 0.19 | 6.08 | 7.25 | 0.98 | 15.4 |
+
+**Simulated: time per stage, typical pair**
+
+| people | engine | reading the panel | matching | selection and conditioning | colocalisation | CPU s |
+|---:|---|---:|---:|---:|---:|---:|
+| 633 | own | 0.11 | 0.13 | 0.11 | 0.01 | 0.40 |
+| 633 | combined | 0.01 | 0.05 | 0.01 | 0.02 | 0.13 |
+| 2,000 | own | 0.19 | 0.31 | 0.30 | 0.01 | 0.84 |
+| 2,000 | combined | 0.01 | 0.07 | 0.03 | 0.02 | 0.21 |
+| 10,000 | own | 0.64 | 1.46 | 1.48 | 0.01 | 3.60 |
+| 10,000 | combined | 0.02 | 0.14 | 0.08 | 0.02 | 0.31 |
+| 20,000 | own | 1.40 | 3.06 | 3.14 | 0.01 | 7.51 |
+| 20,000 | combined | 0.02 | 0.18 | 0.14 | 0.02 | 0.38 |
+
+What grows, and how:
+
+* **The original grows linearly in people** (typical pair 16.5 s at 633, 294 s at 20,000; batch of 60: 1,198 s to
+  22,428 s), and much faster than linearly in signals: its hard pair needs 569 s at 633 people and 6,374 s at
+  2,000 (the larger cohort also reaches more of the 20 causal variants); from 5,000 people it is an estimate.
+* **`own` and `--exact` grow linearly too**, at 0.37 ms per person for the typical pair and 11 ms per person for the
+  batch of 60. The three stages that read genotypes grow with the people: reading the panel (a frequency per variant,
+  computed person by person), matching, and selection with conditioning, where every variant's genotypes are turned
+  into a vector of doubles (`makex`) for each step. At 20,000 people the typical pair spends 1.4 + 3.1 + 3.1 s in them.
+* **`combined` grows by little**: 0.13 s at 633 and 0.38 s at 20,000 for the typical pair, 4.8 s and 15.4 s for the
+  batch. cojo_fast keeps the genotypes as 2-bit codes, sums over people with a lookup table per code in AVX2, and
+  computes only the LD that the stepwise selection asks for; reading the panel and matching stay near 0.2 s. What
+  grows is selection with conditioning, with the signals.
+* **The engines part ways from the start and the gap widens with the panel**: `combined` takes 33 % of `own`'s time at
+  633 people (typical pair), 25 % at 2,000, 9 % at 10,000 and 5 % at 20,000; for the batch of 60, 50 %, 19 %, 9 % and 7 %.
+  The same holds at 10,000 people when the variants, the signals or the LD change (table below): `own` costs 1.1 s for
+  2,000 variants and 14.3 s for 20,000, `combined` 0.10 and 0.81 s.
+* **Memory** grows linearly for every program and stays small in one thread: at 10,000 / 20,000 people the batch of
+  60 needs 87 / 136 MB (`own`), 74 / 119 MB (`combined`), 85 / 133 MB (`--exact`); the original needs 84 / 135 MB
+  (60 runs one by one, the largest). With 8 threads `combined` needs 488 / 940 MB against 211 / 259 MB for `own`: its memory with threads
+  grows with the people, `own`'s hardly (why was not measured).
+
+**Simulated: what else changes the cost, at 10,000 people** (typical pair unless named)
+
+| cohort (10,000 people) | original, CPU s | own, CPU s | combined, CPU s | exact, CPU s | own peak MB | combined peak MB |
+|---|---:|---:|---:|---:|---:|---:|
+| 2,000 variants | 96.6 | 1.13 | 0.10 | 1.07 | 21.3 | 18.5 |
+| 10,000 variants (the ladder) | 166 | 3.60 | 0.31 | 3.61 | 78.3 | 54.2 |
+| 20,000 variants | 1,637 | 14.3 | 0.81 | 14.0 | 174 | 102 |
+| 1 causal variant per trait | 150 | 3.75 | 0.28 | 3.93 | 78.3 | 54.3 |
+| 2 causal (the ladder) | 166 | 3.60 | 0.31 | 3.61 | 78.3 | 54.2 |
+| 5 causal | 716 | 7.35 | 0.66 | 7.41 | 87.2 | 63.6 |
+| 20 causal (the hard pair) | 45,818 (est.) | 25.0 | 8.22 | 22.9 | 181 | 115 |
+| LD 0.95 | 813 | 7.66 | 0.42 | 7.88 | 89.0 | 58.6 |
+| LD 0.98 (the ladder) | 166 | 3.60 | 0.31 | 3.61 | 78.3 | 54.2 |
+| LD 0.995 | 853 | 7.56 | 0.55 | 8.15 | 89.6 | 58.4 |
+
+The mosaic series shows the same growth: the original and `own` linear in people, `combined` nearly flat
+(typical pair 0.13 to 0.25 s from 633 to 20,000 people, batch of 60 2.6 to 6.5 s, against 0.17 to 2.6 s and 2.5 to
+42 s for `own`).
+
+**Mosaic (not real people): typical pair**
+
+| people | original, CPU s | own, CPU s | combined, CPU s | exact, CPU s | own peak MB | combined peak MB | exact peak MB |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 633 | 8.44 | 0.17 | 0.13 | 0.20 | 17.8 | 22.0 | 16.9 |
+| 1,000 | 13.8 | 0.23 | 0.15 | 0.20 | 18.6 | 22.4 | 17.7 |
+| 2,000 | 21.6 | 0.29 | 0.14 | 0.35 | 20.8 | 25.4 | 19.7 |
+| 5,000 | 37.7 | 0.76 | 0.16 | 0.72 | 27.4 | 30.1 | 26.6 |
+| 10,000 | 90.3 | 1.21 | 0.18 | 1.09 | 38.5 | 40.8 | 37.7 |
+| 20,000 | 158 | 2.56 | 0.25 | 2.11 | 60.6 | 57.9 | 59.6 |
+
+**Mosaic: the 13/7 pair in the MHC**
+
+| people | original, CPU s | own, CPU s | combined, CPU s | exact, CPU s | own peak MB | combined peak MB | exact peak MB |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 633 | 1,993 | 2.70 | 2.00 | 2.78 | 119 | 123 | 113 |
+| 1,000 | 5,297 | 5.06 | 3.21 | 5.65 | 143 | 150 | 137 |
+| 2,000 | 14,299 (est.) | 8.10 | 5.09 | 8.86 | 157 | 163 | 154 |
+| 5,000 | 41,307 (est.) | 20.5 | 6.65 | 19.3 | 178 | 153 | 175 |
+| 10,000 | 86,319 (est.) | 46.7 | 21.4 | 46.9 | 248 | 187 | 242 |
+| 20,000 | 176,344 (est.) | 88.0 | 34.2 | 90.4 | 343 | 229 | 336 |
+
+**Mosaic: one region against 60 data sets, 1 thread**
+
+| people | original, CPU s | own, CPU s | combined, CPU s | exact, CPU s | own peak MB | combined peak MB | exact peak MB |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 633 | 923 | 2.48 | 2.58 | 2.40 | 41.5 | 41.6 | 40.7 |
+| 1,000 | 1,488 | 3.79 | 2.70 | 3.54 | 43.9 | 44.2 | 44.7 |
+| 2,000 | 2,160 | 5.60 | 2.75 | 5.28 | 48.1 | 45.9 | 48.4 |
+| 5,000 | 4,778 | 12.2 | 3.29 | 11.5 | 58.8 | 56.4 | 58.9 |
+| 10,000 | 8,714 | 22.0 | 4.61 | 21.7 | 78.5 | 68.1 | 76.8 |
+| 20,000 | 16,280 | 42.4 | 6.46 | 48.4 | 113 | 89.8 | 114 |
+
+**Mosaic: the same batch, 8 threads**
+
+| people | original, CPU s | own, CPU s | combined, CPU s | exact, CPU s | own peak MB | combined peak MB | exact peak MB |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 633 | 923 | 2.43 | 3.34 | 2.55 | 101 | 124 | 92.9 |
+| 1,000 | 1,488 | 4.24 | 4.07 | 3.60 | 103 | 136 | 101 |
+| 2,000 | 2,160 | 5.71 | 5.06 | 5.83 | 97.0 | 154 | 103 |
+| 5,000 | 4,778 | 12.8 | 5.22 | 11.6 | 121 | 206 | 115 |
+| 10,000 | 8,714 | 23.4 | 6.12 | 23.0 | 139 | 300 | 135 |
+| 20,000 | 16,280 | 47.1 | 8.86 | 38.5 | 177 | 458 | 173 |
+
+**Typical pair on the whole chromosome 12** (633: the real panel; 10,000: mosaic)
+
+| people | original, CPU s | own, CPU s | combined, CPU s | exact, CPU s | own peak MB | combined peak MB | exact peak MB |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 633 | 109 | 0.52 | 0.19 | 0.53 | 191 | 62.7 | 190 |
+| 10,000 | 212 | 1.55 | 0.28 | 1.64 | 195 | 63.6 | 188 |
+
+**Results.** At every size and in both series, `own` and `--exact` write the original's rows exactly, wherever the
+original ran. `combined` writes the same rows (data sets and signals); its H4 differ from the original's by less than
+1e-8 except where a data set has 10,000 variants or more, where coloc's prior adjustment (see Results) changes H4 by up
+to 0.13 (the batch region) and 0.001 (the hard pair). Against the real panel of 633 people, the larger mosaic panels
+change the results in the same way for every program: the typical pair keeps its 3 signals at every size and its H4
+change by at most 0.0074 (at 20,000); the hard pair's signals change (20 at 633, 25 to 33 at 1,000 to 20,000); in the
+batch of 60, about half of the 256 signals are lost or replaced and H4 change by up to 0.91. A larger panel of the same people's haplotypes moves
+the conditional estimates of the regions with many signals, and the mosaic's weaker long-range LD adds to that; the
+four programs move together. The simulated rungs are separate cohorts, so their results are not compared across sizes.
+
+**Estimated rungs.** The original's hard pair from 5,000 people (simulated; 21,166 s at 5,000 by the straight line
+through 1,000 and 2,000) and from 2,000 people (mosaic; 14,299 s at 2,000) are estimates; one run would pass two hours.
+Every other number in this section is measured.
+
 ## Code and upkeep
 
 * **Glue added:** about 520 lines of Rust code (above), plus the wrapper's `Cargo.toml` and the stage timers. It also adds the dependency on a clone of
@@ -404,11 +615,22 @@ After the glue fixes, speed no longer separates them in a clear direction:
 * at 8 threads combined uses more CPU but less wall time;
 * combined needs a third of the memory on whole-chromosome panels.
 
-What still separates them is upkeep. `--exact` must keep this crate's own engine, so switching deletes about 150 lines
+With more people in the panel, speed does separate them (see "People in the reference panel"): `own` grows linearly
+in people and `combined` by little, so at 10,000 people `combined` takes 9 % of `own`'s CPU for the typical pair and
+for the batch of 60 (simulated), and 21 % for the batch on the mosaic panel. With 8 threads `combined` needs more
+memory as the panel grows (940 MB against 259 MB at 20,000 people, simulated).
+
+The same saving is open to `own` without the second engine: its default mode could keep the genotypes as 2-bit codes,
+sum over people with a lookup table per code, and compute only the LD the selection asks for, as cojo_fast does.
+
+Apart from speed on large panels, what separates them is upkeep. `--exact` must keep this crate's own engine, so switching deletes about 150 lines
 and adds about 520 lines of glue, plus a dependency on cojo_fast that cannot yet be declared normally. It would also
-change posteriors above 10,000 variants and two output layouts. I would keep `own` as the default for now, and offer
-combined as an option once cojo_fast has a library target. Whether to adopt coloc's prior adjustment is a separate
-decision.
+change posteriors above 10,000 variants and two output layouts. The panel ladder changes my recommendation in part:
+before a release that is meant for panels of thousands of people, the default mode should lose its linear cost in
+people, either by making `combined` the default once cojo_fast has a library target, or by giving `own` cojo_fast's
+way of summing over genotypes (one engine to keep, but code that duplicates cojo_fast's). For panels of the 1000
+Genomes size the two engines cost about the same, and I would keep `own` as the default until that choice is made.
+Whether to adopt coloc's prior adjustment is a separate decision.
 
 A release of combined would need:
 
@@ -427,3 +649,7 @@ A release of combined would need:
 * Convention 3 and non-integer chromosomes were not met.
 * The split of coloc_fast's `prepare_numeric` time among its steps, and the extra CPU with 8 threads, were not measured
   (no `perf` in the containers).
+* Why `combined`'s memory with 8 threads grows with the people in the panel (940 MB at 20,000) was not measured.
+* The panel ladder ran each size once per program (the ports twice); the original's hard pair is an estimate from
+  2,000 people (simulated) and 1,000 people (mosaic) upwards. The mosaic panels keep the real variants and local LD
+  but not LD beyond a segment; a panel of 20,000 real people was not available.
