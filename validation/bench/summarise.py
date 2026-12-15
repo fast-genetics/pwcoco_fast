@@ -6,7 +6,9 @@
 Reads RESULTS_DIR/*.tsv (what bench_run.py wrote, one file per container) and the original's timings recorded in the
 campaign (../public/campaign/times_*.tsv). Writes OUT_DIR/*.tsv (the data the charts are made from, plot.py) and
 OUT_DIR/tables.md (the tables of the page). CPU time is user plus system seconds. Of repeated runs the one with the least
-CPU time counts. A number that is an estimate carries the word "estimate" in the tables and "estimate" = 1 in the data.
+CPU time counts. The original is the README build (build A: the README build with the two constructor lines corrected); the -O2 build
+appears only in the campaign totals that the page's one -O2 section quotes. A number that is an estimate carries the word "estimate" in the
+tables and "estimate" = 1 in the data; with the second round of runs (jobs_readme/) only the whole-chromosome ladder beyond 60 traits is one.
 """
 import csv
 import glob
@@ -122,32 +124,33 @@ pa, po = rp["pwcoco_A"], rp["pwcoco_A_O2"]
 ids = [c["case"] for c in pairs_c]
 miss = [i for i in ids if i not in pa or i not in po]
 addtot("pairs", "original, README build (build A)", len(ids) - len(miss), sum(pa[i][0] for i in ids if i in pa), sum(pa[i][1] for i in ids if i in pa), None)
-addtot("pairs", "original -O2 (build A)", len(ids) - len(miss), sum(po[i][0] for i in ids if i in po), sum(po[i][1] for i in ids if i in po), None)
 rd = rp["pwcoco"]
 samp = [i for i in rd if i in pa]
 ratio_readme_A = sum(rd[i][0] for i in samp) / sum(pa[i][0] for i in samp) if samp else None
 for mode in ("exact", "default"):
     rr = [r for r in sel("totals_pairs", "port", mode)]
-    addtot("pairs", f"port two-file {mode}", len(rr), sum(map(cpu, rr)), sum(f(r["wall_s"]) for r in rr), max([f(r["peak_mb"]) for r in rr] or [0]))
+    addtot("pairs", f"port, one run per pair, {mode}", len(rr), sum(map(cpu, rr)), sum(f(r["wall_s"]) for r in rr), max([f(r["peak_mb"]) for r in rr] or [0]))
 
-# ---- the 600 set pairs
+# ---- the 600 set pairs: build A, the campaign's recorded runs (a sample of 48) and the runs of the second round
 so = rs["pwcoco_A_O2"]
 sid = [c["case"] for c in sets_c]
 O2_total = sum(so[i][0] for i in sid if i in so)
 O2_wall = sum(so[i][1] for i in sid if i in so)
 n_o2 = sum(1 for i in sid if i in so)
-sa, sr = rs["pwcoco_A"], rs["pwcoco"]
-sampA = [i for i in sa if i in so]
-rA = sum(sa[i][0] for i in sampA) / sum(so[i][0] for i in sampA) if sampA else None
-sampR = [i for i in sr if i in so]
-rR = sum(sr[i][0] for i in sampR) / sum(so[i][0] for i in sampR) if sampR else None
-addtot("sets", "original -O2 (build A)", n_o2, O2_total, O2_wall, None)
-if rA:
-    addtot("sets", "original, README build (build A)", len(sid), O2_total * rA, O2_wall * sum(sa[i][1] for i in sampA) / sum(so[i][1] for i in sampA), None, "estimate",
-           f"-O2 total times {rA:.2f}, the ratio build A / -O2 of {len(sampA)} sampled pairs")
+sa, sr = dict(rs["pwcoco_A"]), rs["pwcoco"]
+for r in sel("totals_sets_readme"):
+    if r["exit"] == "0":
+        sa[r["_name"]] = (cpu(r), f(r["wall_s"]), f(r["peak_mb"]))
+missA = [i for i in sid if i not in sa]
+if missA:
+    print("WARNING: build A has no time for", len(missA), "set pairs", file=sys.stderr)
+A_sets = sum(sa[i][0] for i in sid if i in sa)
+addtot("sets", "original, README build (build A)", len(sid) - len(missA), A_sets, sum(sa[i][1] for i in sid if i in sa), None)
+addtot("o2", "original -O2 (build A), 10 sets", n_o2, O2_total, O2_wall, None)
+addtot("o2", "original -O2 (build A), 1,063 pairs", len(ids) - len(miss), sum(po[i][0] for i in ids if i in po), sum(po[i][1] for i in ids if i in po), None)
 for mode in ("exact", "default"):
     rr = sel("totals_sets", "port", mode)
-    addtot("sets", f"port two-file {mode}", len(rr), sum(map(cpu, rr)), sum(f(r["wall_s"]) for r in rr), max([f(r["peak_mb"]) for r in rr] or [0]))
+    addtot("sets", f"port, one run per pair, {mode}", len(rr), sum(map(cpu, rr)), sum(f(r["wall_s"]) for r in rr), max([f(r["peak_mb"]) for r in rr] or [0]))
 for T in (1, 8):
     for mode in ("exact", "default"):
         rr = [r for r in sel("totals_sets_batch", "port", mode, "batch", T)]
@@ -172,34 +175,35 @@ if ratio_readme_A:
     md.append(f"README build against build A on the {len(samp)} sampled pairs: CPU time ratio {ratio_readme_A:.3f}.\n")
 write("totals.tsv", ["scope", "label", "runs", "cpu_s", "wall_s", "peak_mb", "kind"], [[t["scope"], t["label"], t["runs"], t["cpu"], t["wall"], t["mem"], t["kind"]] for t in tot.values()])
 
-# ---------------------------------------------------------------- one region against N data sets
+# ---------------------------------------------------------------- one region against N traits
 order = read(os.path.join(HERE, "jobs", "region_order.tsv"))
 files = [o["file"] for o in order]
 kinds = [o["kind"] for o in order]
 case_of = {c["sum_stats2"]: c["case"] for c in sets_c}
-o2 = {}                                                    # data set position (1-based) -> CPU of the -O2 run
-for i, fl in enumerate(files, 1):
-    if fl in case_of and case_of[fl] in so:
-        o2[i] = (so[case_of[fl]][0], so[case_of[fl]][1], "recorded")
-for r in sel("region_pair", "orig_A_O2"):
-    i = int(r["_name"].split("_")[0][1:])
-    o2.setdefault(i, (cpu(r), f(r["wall_s"]), "measured"))
 inter = {}
 for r in sel("region_pair"):
     nm = r["_name"]
     i = int(nm.split("_")[0][1:])
     tag = nm.split("_", 1)[1]
     inter.setdefault(tag, {})[i] = r
-aA = {i: r for i, r in inter.get("A", {}).items()}
-ratioA = None
-if aA:
-    ratioA = sum(cpu(aA[i]) for i in aA) / sum(cpu(inter["A_O2"][i]) for i in aA)
-rdme = inter.get("readme", {})
-ratioR = sum(cpu(rdme[i]) for i in rdme) / sum(cpu(inter["A"][i]) for i in rdme) if rdme else None
+# build A, CPU time per position of the region's order: the run made for the ladder where there is one (positions 1 to 20 and 61 to 500),
+# else the time of the same pair in the ten sets (positions 21 to 60 are campaign traits of this region)
+aA = {i: (cpu(r), f(r["wall_s"]), f(r["peak_mb"])) for i, r in inter.get("A", {}).items() if r["exit"] == "0"}
+for i, fl in enumerate(files, 1):
+    if i not in aA and fl in case_of and case_of[fl] in sa:
+        aA[i] = (sa[case_of[fl]][0], sa[case_of[fl]][1], 0.0)
+# the same pairs timed twice: positions 1 to 20 were run for the ladder (first round) and are also pairs of the ten sets (second round)
+sets_new = {r["_name"]: cpu(r) for r in sel("totals_sets_readme") if r["exit"] == "0"}
+both = [(cpu(inter["A"][i]), sets_new[case_of[files[i - 1]]]) for i in inter.get("A", {}) if files[i - 1] in case_of and case_of[files[i - 1]] in sets_new]
+if both:
+    md.append(f"The same {len(both)} pairs timed twice with build A, in two runs on two containers: {sum(a for a, _ in both):.0f} s and {sum(b for _, b in both):.0f} s of CPU time "
+              f"(ratio {sum(b for _, b in both) / sum(a for a, _ in both):.3f}).\n")
 port_pair = {"exact": {}, "default": {}}
 for mode in ("exact", "default"):
     for r in sel("region_pair", "port", mode):
         port_pair[mode][int(r["_name"].split("_")[0][1:])] = r
+rdme = inter.get("readme", {})
+ratioR = sum(cpu(rdme[i]) for i in rdme) / sum(inter["A"][i] and cpu(inter["A"][i]) for i in rdme) if rdme and "A" in inter else None
 
 
 def prefix(d, N, k=0, default=None):
@@ -218,35 +222,36 @@ def batch(series, mode, T, N):
     return None
 
 
-def panel_series(series_b, label, oN, aN, pN):
-    """rows for the N ladder: original -O2, README build, port two-file exact/default, batch 1 and 8 threads"""
+def chrom_idx(r):
+    return int(r["_name"].split("_")[0][1:])
+
+
+def panel_series(series_b, label):
+    """rows for the N ladder: the original's README build (build A), the port's runs one per pair (exact, default), the batch at 1 and 8 threads"""
     rows, data = [], []
+    ok = lambda r: r["exit"] == "0"
+    if label == "region":
+        a_ = aA
+        pe, pd_ = port_pair["exact"], port_pair["default"]
+    else:
+        a_ = {chrom_idx(r): (cpu(r), f(r["wall_s"]), f(r["peak_mb"])) for r in sel("chrom_pair", "orig_A") if ok(r)}
+        pe = {chrom_idx(r): r for r in sel("chrom_pair", "port", "exact") if ok(r)}
+        pd_ = {chrom_idx(r): r for r in sel("chrom_pair", "port", "default") if ok(r)}
+
+    def ladder(d, N, k=0):
+        """sum of the first N runs; if some are not measured, the mean of the measured ones times N, marked as an estimate"""
+        got = [i for i in range(1, N + 1) if i in d]
+        val = lambda i: d[i][k] if isinstance(d[i], tuple) else cpu(d[i])
+        if len(got) == N:
+            return sum(val(i) for i in got), 0
+        if not got:
+            return None, 1
+        return sum(val(i) for i in got) / len(got) * N, 1
     for N in NL:
         row = dict(N=N)
-        # -O2: the sum of N separate runs; measured where the runs exist
-        if label == "region":
-            v = prefix(o2, N, 0)
-            row["o2"], row["o2_est"] = v, 0
-            row["a"], row["a_est"] = (prefix({i: (cpu(r),) for i, r in aA.items()}, N, 0) if N <= max(aA or [0]) else ((v * ratioA) if (v and ratioA) else None)), int(N > max(aA or [0]))
-            row["pe"] = prefix(port_pair["exact"], N, 0)
-            row["pd"] = prefix(port_pair["default"], N, 0)
-        else:
-            o = {int(r["_name"].split("_")[0][1:]): r for r in sel("chrom_pair", "orig_A_O2")}
-            a_ = {int(r["_name"].split("_")[0][1:]): r for r in sel("chrom_pair", "orig_A")}
-            pe = {int(r["_name"].split("_")[0][1:]): r for r in sel("chrom_pair", "port", "exact")}
-            pd_ = {int(r["_name"].split("_")[0][1:]): r for r in sel("chrom_pair", "port", "default")}
-            if o:
-                mo = sum(cpu(r) for r in o.values() if r["exit"] == "0") / max(1, sum(1 for r in o.values() if r["exit"] == "0"))
-                row["o2"] = sum(cpu(o[i]) for i in range(1, N + 1)) if N <= len(o) and all(i in o and o[i]["exit"] == "0" for i in range(1, N + 1)) else mo * N
-                row["o2_est"] = int(not (N <= len(o) and all(i in o and o[i]["exit"] == "0" for i in range(1, N + 1))))
-                rr = (sum(cpu(a_[i]) for i in a_ if a_[i]["exit"] == "0") / sum(cpu(o[i]) for i in a_ if a_[i]["exit"] == "0")) if a_ and any(a_[i]["exit"] == "0" for i in a_) else None
-                row["a"] = row["o2"] * rr if rr else None
-                row["a_est"] = 1
-            for nm, d in (("pe", pe), ("pd", pd_)):
-                if d:
-                    mean = sum(cpu(r) for r in d.values()) / len(d)
-                    row[nm] = sum(cpu(d[i]) for i in range(1, N + 1)) if all(i in d for i in range(1, N + 1)) else mean * N
-                    row[nm + "_est"] = int(not all(i in d for i in range(1, N + 1)))
+        row["a"], row["a_est"] = ladder(a_, N)
+        row["pe"], row["pe_est"] = ladder(pe, N)
+        row["pd"], row["pd_est"] = ladder(pd_, N)
         for nm, mode, T in (("b1", "default", 1), ("b1x", "exact", 1), ("b8", "default", 8)):
             r = batch(series_b, mode, T, N)
             row[nm] = cpu(r) if r else None
@@ -256,30 +261,32 @@ def panel_series(series_b, label, oN, aN, pN):
     return data
 
 
-reg = panel_series("region_batch", "region", None, None, None)
-chr_ = panel_series("chrom_batch", "chrom", None, None, None)
+reg = panel_series("region_batch", "region")
+chr_ = panel_series("chrom_batch", "chrom")
 for nm, data in (("region", reg), ("chrom", chr_)):
-    write(f"batch_n_{nm}.tsv", ["N", "orig_readme_cpu", "readme_est", "orig_o2_cpu", "o2_est", "port_two_exact", "port_two_default", "port_two_est", "batch_default_1t",
+    write(f"batch_n_{nm}.tsv", ["N", "orig_readme_cpu", "readme_est", "port_two_exact", "port_two_default", "port_two_est", "batch_default_1t",
                                  "batch_exact_1t", "batch_default_8t", "batch_default_1t_wall", "batch_default_8t_wall", "batch_default_1t_mem"],
-          [[d["N"], d.get("a"), d.get("a_est", 1), d.get("o2"), d.get("o2_est", 1), d.get("pe"), d.get("pd"), int(d.get("pd_est", 0) or d.get("pe_est", 0)),
+          [[d["N"], d.get("a"), d.get("a_est", 1), d.get("pe"), d.get("pd"), int(d.get("pd_est", 0) or d.get("pe_est", 0)),
             d["b1"], d["b1x"], d["b8"], d["b1_wall"], d["b8_wall"], d["b1_mem"]] for d in data])
-    md.append(f"## one region against N data sets, {'panel cut to the region' if nm == 'region' else 'panel of the whole chromosome 6'}\n")
+    md.append(f"## one region against N traits, {'panel cut to the region' if nm == 'region' else 'panel of the whole chromosome 6'}\n")
     rows = []
     for d in data:
-        def c(k, e=None):
+        def c(k):
             v = d.get(k)
             if v is None:
                 return ""
-            return fmt(v) + (" (est.)" if d.get(e or k + "_est") else "")
-        rows.append([d["N"], c("a"), c("o2"), c("pe"), c("pd"), fmt(d["b1"]) if d["b1"] else "", fmt(d["b1x"]) if d["b1x"] else "",
+            return fmt(v) + (" (est.)" if d.get(k + "_est") else "")
+        rows.append([d["N"], c("a"), c("pe"), c("pd"), fmt(d["b1"]) if d["b1"] else "", fmt(d["b1x"]) if d["b1x"] else "",
                      fmt(d["b8"]) if d["b8"] else "", fmt(d["b8_wall"]) if d["b8_wall"] else "", fmt(d["b1_mem"]) if d["b1_mem"] else ""])
-    table(["N", "original README build, CPU s", "original -O2, CPU s", "port two-file exact, CPU s", "port two-file default, CPU s", "batch default 1 thread, CPU s",
+    table(["N", "original README build, CPU s", "port, one run per pair, exact, CPU s", "port, one run per pair, default, CPU s", "batch default 1 thread, CPU s",
            "batch exact 1 thread, CPU s", "batch default 8 threads, CPU s (all threads)", "8 threads wall s", "batch peak MB"], rows)
-if ratioA:
-    md.append(f"Original README build (build A) against -O2 (build A) on the first {len(aA)} data sets of the region: CPU ratio {ratioA:.2f}"
-              + (f"; README build proper against build A on the first {len(rdme)}: {ratioR:.3f}" if ratioR else "") + ".\n")
+nA = {chrom_idx(r) for r in sel("chrom_pair", "orig_A") if r["exit"] == "0"}
+nmax = max(nA or [0])
+md.append(f"Whole chromosome 6, README build: {len(nA)} traits measured." + ("" if nmax >= NL[-1] else f" For N beyond {nmax} the mean of the measured times times N (estimate).") + "\n")
+if rdme and ratioR:
+    md.append(f"README build proper against build A on the first {len(rdme)} traits of the region: CPU ratio {ratioR:.3f}.\n")
 kinds_n = {"campaign": sum(1 for k in kinds if k == "campaign"), "new": sum(1 for k in kinds if k == "new"), "copy": sum(1 for k in kinds if k == "copy")}
-md.append(f"Data sets in the order: {kinds_n}. Positions {kinds_n['campaign'] + kinds_n['new'] + 1} to {len(kinds)} are copies of earlier data sets under new names.\n")
+md.append(f"Traits in the order: {kinds_n}. Positions {kinds_n['campaign'] + kinds_n['new'] + 1} to {len(kinds)} are copies of earlier traits under new names.\n")
 
 # ---------------------------------------------------------------- hard cases
 hard = []
@@ -290,13 +297,14 @@ for mode in ("exact", "default"):
     for r in sel("totals_pairs", "port", mode):
         port_t[(r["_name"].rsplit("_", 1)[0], mode)] = r
 named = {"the region with 42 signals in the GWAS (chr1)": "GCST90239658_1_108774968_QTD000356_ENSG00000181754",
-         "most signals in both data sets (13 and 7)": "GCST90239676_6_32159923_QTD000116_ENSG00000237541",
+         "most signals in both files (13 and 7)": "GCST90239676_6_32159923_QTD000116_ENSG00000237541",
          "MHC region, 23 and 3 signals": "GCST90239664_6_31410718_QTD000356_ENSG00000196735"}
 rows = []
 for lab, case in named.items():
     pe, pd_ = port_t.get((case, "exact")), port_t.get((case, "default"))
-    rows.append([lab, "region panel", sig[case]["n1"] + "/" + sig[case]["n2"], fmt(pa[case][0]), fmt(po[case][0]), fmt(cpu(pe)) if pe else "", fmt(cpu(pd_)) if pd_ else "",
-                 fmt(po[case][0] / cpu(pe), 0) if pe else "", fmt(pa[case][2]), fmt(f(pe["peak_mb"])) if pe else ""])
+    rows.append([lab, "region panel", sig[case]["n1"] + "/" + sig[case]["n2"], fmt(pa[case][0]), fmt(cpu(pe)) if pe else "", fmt(cpu(pd_)) if pd_ else "",
+                 fmt(pa[case][0] / cpu(pe), 0) if pe else "", fmt(pa[case][2]), fmt(f(pe["peak_mb"])) if pe else ""])
+    hard.append((pa[case][0], cpu(pe), cpu(pd_)))
 hc = defaultdict(dict)
 for r in sel("hard_whole_chrom"):
     case = r["_name"].rsplit("_" + r["program"] + "_" + r["mode"], 1)[0]
@@ -307,12 +315,15 @@ for tag, case in (("chr1", named["the region with 42 signals in the GWAS (chr1)"
     def cv(k):
         r = g(k)
         return (fmt(cpu(r)) if r["exit"] == "0" else f"stopped ({r['exit']})") if r else ""
-    rows.append([f"same pair, panel of the whole {tag}", "whole chromosome", sig[case]["n1"] + "/" + sig[case]["n2"], cv(("orig_A", "-")), cv(("orig_A_O2", "-")),
-                 cv(("port", "exact")), cv(("port", "default")), fmt(cpu(g(("orig_A_O2", "-"))) / cpu(g(("port", "exact"))), 0) if g(("orig_A_O2", "-")) and g(("port", "exact")) and g(("orig_A_O2", "-"))["exit"] == "0" else "",
-                 fmt(f(g(("orig_A_O2", "-"))["peak_mb"])) if g(("orig_A_O2", "-")) else "", fmt(f(g(("port", "exact"))["peak_mb"])) if g(("port", "exact")) else ""])
+    rows.append([f"same pair, panel of the whole {tag}", "whole chromosome", sig[case]["n1"] + "/" + sig[case]["n2"], cv(("orig_A", "-")),
+                 cv(("port", "exact")), cv(("port", "default")), fmt(cpu(g(("orig_A", "-"))) / cpu(g(("port", "exact"))), 0) if g(("orig_A", "-")) and g(("port", "exact")) and g(("orig_A", "-"))["exit"] == "0" else "",
+                 fmt(f(g(("orig_A", "-"))["peak_mb"])) if g(("orig_A", "-")) else "", fmt(f(g(("port", "exact"))["peak_mb"])) if g(("port", "exact")) else ""])
+    hard.append((cpu(g(("orig_A", "-"))), cpu(g(("port", "exact"))), cpu(g(("port", "default")))))
 md.append("## hard cases\n")
-table(["case", "panel", "signals (data set 1 / 2)", "original README build, CPU s", "original -O2, CPU s", "port exact, CPU s", "port default, CPU s", "ratio -O2 / port exact",
+table(["case", "panel", "signals (first file / second file)", "original README build, CPU s", "port exact, CPU s", "port default, CPU s", "ratio README build / port exact",
        "original peak MB", "port peak MB"], rows)
+md.append(f"The five cases together (the chart's third bar): README build {sum(h[0] for h in hard):,.0f} s, port exact {sum(h[1] for h in hard):.2f} s, port default {sum(h[2] for h in hard):.2f} s.\n")
+write("hard_cases.tsv", ["runs", "orig_readme_cpu", "port_exact_cpu", "port_default_cpu"], [[len(hard), sum(h[0] for h in hard), sum(h[1] for h in hard), sum(h[2] for h in hard)]])
 
 # ---------------------------------------------------------------- scaling: variants in the region
 wr = {(r["locus"], int(r["window_kb"])): r for r in read(os.path.join(HERE, "jobs", "window_rows.tsv"))}
@@ -328,12 +339,12 @@ for (locus, kb) in sorted(wd):
         return cpu(r) if r and r["exit"] == "0" else None
     mem = lambda k: f(d[k]["peak_mb"]) if k in d else None
     gr = int(wr[(locus, kb)]["gwas_rows"])
-    rows.append([locus, kb, gr, fmt(cv(("orig_A", "-"))) if cv(("orig_A", "-")) else ("not run" if kb > 2000 else "timeout"), fmt(cv(("orig_A_O2", "-"))) if cv(("orig_A_O2", "-")) else "timeout",
-                 fmt(cv(("port", "exact"))), fmt(cv(("port", "default"))), fmt(mem(("orig_A_O2", "-"))) if mem(("orig_A_O2", "-")) else "", fmt(mem(("port", "exact")))])
-    data.append([locus, kb, gr, cv(("orig_A", "-")), cv(("orig_A_O2", "-")), cv(("port", "exact")), cv(("port", "default")), mem(("orig_A_O2", "-")), mem(("port", "exact")), d[("port", "exact")]["coloc_rows"]])
-write("scaling_window.tsv", ["locus", "window_kb", "gwas_rows", "orig_readme", "orig_o2", "port_exact", "port_default", "orig_o2_mb", "port_mb", "coloc_rows"], data)
+    rows.append([locus, kb, gr, fmt(cv(("orig_A", "-"))) if cv(("orig_A", "-")) else "not measured",
+                 fmt(cv(("port", "exact"))), fmt(cv(("port", "default"))), fmt(mem(("orig_A", "-"))) if mem(("orig_A", "-")) else "", fmt(mem(("port", "exact")))])
+    data.append([locus, kb, gr, cv(("orig_A", "-")), cv(("port", "exact")), cv(("port", "default")), mem(("orig_A", "-")), mem(("port", "exact")), d[("port", "exact")]["coloc_rows"]])
+write("scaling_window.tsv", ["locus", "window_kb", "gwas_rows", "orig_readme", "port_exact", "port_default", "orig_readme_mb", "port_mb", "coloc_rows"], data)
 md.append("## variants in the region\n")
-table(["locus (signal class)", "window kb", "rows of the GWAS table", "original README build, CPU s", "original -O2, CPU s", "port exact, CPU s", "port default, CPU s", "original -O2 peak MB", "port peak MB"], rows)
+table(["locus (signal class)", "window kb", "rows of the GWAS table", "original README build, CPU s", "port exact, CPU s", "port default, CPU s", "original peak MB", "port peak MB"], rows)
 
 # ---------------------------------------------------------------- scaling: signals (campaign pairs)
 ps = defaultdict(list)
@@ -350,14 +361,18 @@ for target in (0, 1, 3, 10, 23, 42):
     if not v:
         v = ps[n1]
     med = lambda i: st.median(x[i] for x in v)
-    rows.append([target, n1, len(v), "0-1" if any(x[0] <= 1 for x in ps[n1]) else "more", fmt(med(1)), fmt(med(2)), fmt(med(3)), fmt(med(4)), fmt(med(2) / med(3), 0)])
-    data.append([target, n1, len(v), med(1), med(2), med(3), med(4)])
-write("scaling_signals.tsv", ["target", "n1", "pairs", "orig_readme_median", "orig_o2_median", "port_exact_median", "port_default_median"], data)
-allp = [(int(sig[c["case"]]["n1"]), int(sig[c["case"]]["n2"] or 0), pa[c["case"]][0], po[c["case"]][0], cpu(port_t[(c["case"], "exact")]))
+    rows.append([target, n1, len(v), "0-1" if any(x[0] <= 1 for x in ps[n1]) else "more", fmt(med(1)), fmt(med(3)), fmt(med(4)), fmt(med(1) / med(3), 0)])
+    data.append([target, n1, len(v), med(1), med(3), med(4)])
+write("scaling_signals.tsv", ["target", "n1", "pairs", "orig_readme_median", "port_exact_median", "port_default_median"], data)
+allp = [(int(sig[c["case"]]["n1"]), int(sig[c["case"]]["n2"] or 0), pa[c["case"]][0], cpu(port_t[(c["case"], "exact")]))
         for c in pairs_c if sig[c["case"]]["n1"] != "" and c["case"] in pa and (c["case"], "exact") in port_t]
-write("pairs_all.tsv", ["n1", "n2", "orig_readme_cpu", "orig_o2_cpu", "port_exact_cpu"], allp)
-md.append("## number of signals (campaign pairs with the signals found in data set 1; data set 2 with 0 or 1 where there are such pairs)\n")
-table(["asked", "n1 used", "pairs", "n2", "original README build, median CPU s", "original -O2, median CPU s", "port exact, median CPU s", "port default, median CPU s", "ratio -O2 / port exact"], rows)
+write("pairs_all.tsv", ["n1", "n2", "orig_readme_cpu", "port_exact_cpu"], allp)
+rat = sorted(a / d for _, _, a, d in allp)
+md.append(f"Per pair ({len(rat)} pairs with a signal count): CPU-time ratio README build / port exact, least {rat[0]:.1f}, median {st.median(rat):.1f}, most {rat[-1]:.0f}; "
+          f"median pair {st.median(x[2] for x in allp):.2f} s with the README build, {st.median(x[3] for x in allp):.3f} s with the port. "
+          f"The port is faster in {sum(1 for r in rat if r > 1)} of them. Pairs under 1 s with the README build: {sum(1 for x in allp if x[2] < 1)}; under 10 s: {sum(1 for x in allp if x[2] < 10)}.\n")
+md.append("## number of signals (campaign pairs with the signals found in the first file; second file with 0 or 1 where there are such pairs)\n")
+table(["asked", "n1 used", "pairs", "n2", "original README build, median CPU s", "port exact, median CPU s", "port default, median CPU s", "ratio README build / port exact"], rows)
 
 # ---------------------------------------------------------------- scaling: people in the panel
 rows, data = [], []
@@ -368,9 +383,9 @@ def pset(label, people, d, simulated):
         r = d.get(k)
         return cpu(r) if r and r["exit"] == "0" else None
     mem = lambda k: f(d[k]["peak_mb"]) if k in d and d[k]["exit"] == "0" else None
-    rows.append([label + (" (simulated)" if simulated else ""), people, fmt(cv(("orig_A", "-"))) if cv(("orig_A", "-")) else "timeout", fmt(cv(("orig_A_O2", "-"))) if cv(("orig_A_O2", "-")) else "timeout",
-                 fmt(cv(("port", "exact"))), fmt(cv(("port", "default"))), fmt(mem(("orig_A_O2", "-"))) if mem(("orig_A_O2", "-")) else "", fmt(mem(("port", "exact")))])
-    data.append([label, people, int(simulated), cv(("orig_A", "-")), cv(("orig_A_O2", "-")), cv(("port", "exact")), cv(("port", "default")), mem(("orig_A_O2", "-")), mem(("port", "exact"))])
+    rows.append([label + (" (simulated)" if simulated else ""), people, fmt(cv(("orig_A", "-"))) if cv(("orig_A", "-")) else "timeout",
+                 fmt(cv(("port", "exact"))), fmt(cv(("port", "default"))), fmt(mem(("orig_A", "-"))) if mem(("orig_A", "-")) else "", fmt(mem(("port", "exact")))])
+    data.append([label, people, int(simulated), cv(("orig_A", "-")), cv(("port", "exact")), cv(("port", "default")), mem(("orig_A", "-")), mem(("port", "exact"))])
 
 
 for locus in ("sig1_1", "sig5_1"):
@@ -387,9 +402,9 @@ for n in (2000, 10000, 50000):
         if r["_name"].startswith(f"sim{n}_"):
             d[(r["program"], r["mode"])] = r
     pset("simulated cohort, 2,000 variants, 2 traits", n, d, True)
-write("scaling_panel.tsv", ["case", "people", "simulated", "orig_readme", "orig_o2", "port_exact", "port_default", "orig_o2_mb", "port_mb"], data)
+write("scaling_panel.tsv", ["case", "people", "simulated", "orig_readme", "port_exact", "port_default", "orig_readme_mb", "port_mb"], data)
 md.append("## people in the reference panel\n")
-table(["case", "people", "original README build, CPU s", "original -O2, CPU s", "port exact, CPU s", "port default, CPU s", "original -O2 peak MB", "port peak MB"], rows)
+table(["case", "people", "original README build, CPU s", "port exact, CPU s", "port default, CPU s", "original peak MB", "port peak MB"], rows)
 
 # ---------------------------------------------------------------- threads of the batch
 rows, data = [], []
@@ -401,7 +416,7 @@ for T in (1, 2, 4, 8, 16):
             rows.append([T, mode, fmt(cpu(r)), fmt(f(r["wall_s"])), fmt(f(r["peak_mb"]))])
             data.append([T, mode, cpu(r), f(r["wall_s"]), f(r["peak_mb"])])
 write("scaling_threads.tsv", ["threads", "mode", "cpu_s", "wall_s", "peak_mb"], data)
-md.append("## threads of the batch (one region, 60 data sets)\n")
+md.append("## threads of the batch (one region, 60 traits)\n")
 table(["threads", "mode", "CPU s (all threads)", "wall s", "peak MB"], rows)
 
 # ---------------------------------------------------------------- memory sample and recorded times check
@@ -421,7 +436,7 @@ for r in sel("memory_sample", "orig_A_O2"):
 if chk:
     md.append(f"The -O2 times of the campaign against the same {len(chk)} pairs run again: recorded {sum(a for a, _ in chk):.1f} s, again {sum(b for _, b in chk):.1f} s.\n")
 
-# ---------------------------------------------------------------- twenty regions of 60 data sets in one call
+# ---------------------------------------------------------------- twenty regions of 60 traits in one call
 rows, data = [], []
 r20 = []
 for T in (1, 8):
@@ -434,14 +449,16 @@ for T in (1, 8):
 for mode in ("default", "exact"):
     rr = sel("regions20_pair", "port", mode)
     if rr:
-        rows.append([f"1,200 two-file runs of the port, {mode}", len(rr), fmt(sum(map(cpu, rr))), fmt(sum(f(r["wall_s"]) for r in rr)), fmt(max(f(r["peak_mb"]) for r in rr))])
-        data.append(["two-file", 1, mode, sum(map(cpu, rr)), sum(f(r["wall_s"]) for r in rr), max(f(r["peak_mb"]) for r in rr)])
-mean_o2 = O2_total / n_o2
-rows.append(["original -O2: 600 recorded (10 regions) + 600 estimated (the mean of the recorded, " + fmt(mean_o2) + " s a pair)", 1200, fmt(O2_total + 600 * mean_o2) + " (estimate for half)", "", ""])
-if rA:
-    rows.append(["original README build: the same, times " + fmt(rA, 2) + " (sample of 48 pairs)", 1200, fmt((O2_total + 600 * mean_o2) * rA) + " (estimate)", "", ""])
+        rows.append([f"1,200 runs of the port, one per pair, {mode}", len(rr), fmt(sum(map(cpu, rr))), fmt(sum(f(r["wall_s"]) for r in rr)), fmt(max(f(r["peak_mb"]) for r in rr))])
+        data.append(["one run per pair", 1, mode, sum(map(cpu, rr)), sum(f(r["wall_s"]) for r in rr), max(f(r["peak_mb"]) for r in rr)])
+r20A = {r["_name"]: r for r in sel("regions20_readme") if r["exit"] == "0"}
+A_1200 = A_sets + sum(map(cpu, r20A.values()))
+W_1200 = sum(sa[i][1] for i in sid if i in sa) + sum(f(r["wall_s"]) for r in r20A.values())
+rows.append([f"original README build: 600 pairs of the ten campaign regions ({fmt(A_sets, 0)} s) + {len(r20A)} pairs of the ten further regions ({fmt(sum(map(cpu, r20A.values())), 0)} s)",
+             len(sid) - len(missA) + len(r20A), fmt(A_1200, 0), fmt(W_1200, 0), ""])
+data.append(["original", 1, "-", A_1200, W_1200, None])
 write("regions20.tsv", ["form", "threads", "mode", "cpu_s", "wall_s", "peak_mb"], data)
-md.append("## twenty regions of 60 data sets in one call\n")
+md.append("## twenty regions of 60 traits in one call\n")
 table(["run", "pairs", "CPU s (all threads)", "wall s", "peak MB"], rows)
 
 open(os.path.join(OUT, "tables.md"), "w").write("\n".join(md))
