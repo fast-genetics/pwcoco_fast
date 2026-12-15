@@ -48,9 +48,6 @@ pub struct CondData {
     pub b_i: ColMat,
     /// `B_i` holds what a failed `solve` left (uninitialised memory)
     b_i_unset: bool,
-    /// `B_i` was restored after this candidate was rejected (correction 3); the original keeps the
-    /// rejected candidate's inverse until it is made again
-    b_i_restored: Option<B>,
     pub b_n: SpMat,
     pub b_n_i: ColMat,
     pub d_n: Vec<f64>,
@@ -60,7 +57,7 @@ pub struct CondData {
 
 impl CondData {
     pub fn new() -> CondData {
-        CondData { b: SpMat::default(), b_i: empty_colmat(), b_i_unset: false, b_i_restored: None, b_n: SpMat::default(), b_n_i: empty_colmat(), d_n: Vec::new(), z: SpMat::default(), z_n: SpMat::default() }
+        CondData { b: SpMat::default(), b_i: empty_colmat(), b_i_unset: false, b_n: SpMat::default(), b_n_i: empty_colmat(), d_n: Vec::new(), z: SpMat::default(), z_n: SpMat::default() }
     }
 }
 
@@ -431,7 +428,7 @@ impl CondAnalysis {
         // QUIRK(bug 5): "too low" for a cut-off that is too high, and the backward step is run
         // after every entry at any cut-off
         if self.a_p_cutoff > 1e-3 {
-            warn(msg!(if fix::on(Fix::CutoffWarning) { "P value level is too high for stepwise model." } else { "P value level is too low for stepwise model." }));
+            warn(msg!("P value level is too low for stepwise model."));
         }
         let mut prev_num = 0usize;
         while !remain.is_empty() {
@@ -470,48 +467,12 @@ impl CondAnalysis {
         let mut chi_temp = chi;
         loop {
             if pc_temp.is_empty() {
-                if fix::on(Fix::RestoreInverse) {
-                    fix::note(Fix::RestoreInverse, msg!("[", &self.cname, "] every remaining candidate failed the collinearity test: the selection ends with ", selected.len(), " signals (the original dereferences an empty vector)"));
-                    return Ok(false);
-                }
                 return stop("src/conditional.cpp:480-481", "every candidate failed the collinearity test (or none was left): min_element of an empty vector is dereferenced");
             }
             // QUIRK(bug 6): conditional p-values that underflow to 0 tie; the first in name order wins
-            let mut m = min_element(&pc_temp);
-            if fix::on(Fix::ZeroPTies) {
-                let mut best = m;
-                for i in m + 1..pc_temp.len() {
-                    if pc_temp[i] == pc_temp[m] && chi_temp[i] > chi_temp[best] {
-                        best = i;
-                    }
-                }
-                if best != m {
-                    let ties = pc_temp.iter().filter(|&&p| p == pc_temp[m]).count();
-                    fix::note(
-                        Fix::ZeroPTies,
-                        msg!(
-                            "[",
-                            &self.cname,
-                            "] ",
-                            ties,
-                            " candidates tie at conditional p = ",
-                            D(pc_temp[m]),
-                            ": ",
-                            &self.ja_snp_name[remain[best]],
-                            " (conditional chi-square ",
-                            D(chi_temp[best]),
-                            ") is taken; the original takes ",
-                            &self.ja_snp_name[remain[m]],
-                            " (chi-square ",
-                            D(chi_temp[m]),
-                            "), the first in name order"
-                        ),
-                    );
-                    m = best;
-                }
-            }
+            let m = min_element(&pc_temp);
             // QUIRK(bug 13): ja_snp_name[m] with m an index into `remain`, not a variant index
-            let shown = if fix::on(Fix::LogNames) && m < remain.len() { &self.ja_snp_name[remain[m]] } else { &self.ja_snp_name[m] };
+            let shown = &self.ja_snp_name[m];
             info(msg!("[", &self.cname, "] Selected entry SNP ", shown, " with cpval ", E2(pc_temp[m]), "."));
             if pc_temp[m] >= self.a_p_cutoff {
                 info(msg!("[", &self.cname, "] ", shown, " does not meet threshold"));
@@ -564,7 +525,7 @@ impl CondAnalysis {
                 self.erase_b_and_z(select, e, cdat, r)?;
                 select.remove(m);
                 // QUIRK(bug 13): ja_snp_name[m] with m an index into `select`
-                let shown = if fix::on(Fix::LogNames) { &self.ja_snp_name[e] } else { &self.ja_snp_name[m] };
+                let shown = &self.ja_snp_name[m];
                 info(msg!("[", &self.cname, "] Erasing SNP ", shown, "."));
             } else {
                 break;
@@ -583,12 +544,6 @@ impl CondAnalysis {
         }
         if cdat.z_n.cols < 1 {
             self.init_z(selected, cdat, r)?;
-        }
-        if let Some(c) = cdat.b_i_restored.take() {
-            fix::note(
-                Fix::RestoreInverse,
-                msg!("[", &self.cname, "] candidate ", &c, " failed the collinearity test and no other entered; the conditional estimates use the restored inverse of the selected signals' matrix (the original uses the rejected candidate's, one row larger: it aborts or reads out of bounds)"),
-            );
         }
         let b: Vec<f64> = selected.iter().map(|&s| self.ja_beta[s]).collect();
         *bc = vec![0.0; m];
@@ -715,7 +670,6 @@ impl CondAnalysis {
         cdat.b_n = bn;
         let f = ldlt(&cdat.b, "src/conditional.cpp:326")?;
         // QUIRK(bug 3, conditional.cpp:329): B_i is replaced before the test and not restored
-        let saved_bi = if fix::on(Fix::RestoreInverse) { Some((cdat.b_i.clone(), cdat.b_i_unset)) } else { None };
         if f.ok {
             cdat.b_i = inverse(&f);
             cdat.b_i_unset = false;
@@ -732,17 +686,11 @@ impl CondAnalysis {
         if rejected {
             cdat.b = b_temp;
             cdat.b_n = b_n_temp;
-            if let Some((bi, unset)) = saved_bi {
-                cdat.b_i = bi;
-                cdat.b_i_unset = unset;
-                cdat.b_i_restored = Some(self.ja_snp_name[pos].clone());
-            }
             return Ok(false);
         }
         if !f.ok {
             return stop("src/conditional.cpp:329", "solve() after a zero pivot leaves B_i uninitialised");
         }
-        cdat.b_i_restored = None;
         let fbn = ldlt(&cdat.b_n, "src/conditional.cpp:339")?;
         if !fbn.ok {
             return stop("src/conditional.cpp:342", "solve() after a zero pivot leaves B_N_i uninitialised");
@@ -834,7 +782,6 @@ impl CondAnalysis {
         }
         cdat.b_i = inverse(&f);
         cdat.b_i_unset = false;
-        cdat.b_i_restored = None;
         let fbn = ldlt(&cdat.b_n, "src/conditional.cpp:441")?;
         if !fbn.ok {
             return stop("src/conditional.cpp:444", "solve() after a zero pivot leaves B_N_i uninitialised");
@@ -914,7 +861,6 @@ impl CondAnalysis {
         }
         cdat.b_i = inverse(&f);
         cdat.b_i_unset = false;
-        cdat.b_i_restored = None;
         if collinearity_max(&diag_b, &diag(&cdat.b_i)) > self.a_collinear {
             return Ok(false);
         }
@@ -1016,11 +962,6 @@ impl CondAnalysis {
 
     /// The name of the `.cojo` file of the signal at `pos`.
     pub fn cojo_name(&self, pos: usize, r: &Reference) -> B { msg!(&self.a_out, ".", &self.cname, ".", &r.bim_snp_name[self.to_include[self.ind_snps[pos]]], ".cojo") }
-
-    /// The reference allele of each variant this data set includes, as its own matching left `ref_A`
-    /// (what the original's `.cojo` shows for the data set matched last, and what correction 2 shows
-    /// for both).
-    pub fn own_ref_of(&self, j: usize) -> &B { &self.ja_a1[j] }
 
     pub fn included_variant(&self, j: usize) -> usize { self.to_include[j] }
 

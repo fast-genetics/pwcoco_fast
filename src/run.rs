@@ -8,7 +8,6 @@ use crate::out::{self, critical, error, info, warn, D};
 use crate::panel::Reference;
 use crate::pheno::{init_pheno, CType, Pheno};
 use crate::util::{bytes_of_os, filename, path_of, stop, B, EXIT_INPUT, EXIT_NO_ANALYSIS, EXIT_PANEL, EXIT_USAGE, R};
-use std::collections::HashMap;
 
 /// The values of the four members that the original never sets (bug 1; see AGENTS.md):
 /// `cond_ssize` and `verbose` of the object of data set 1 and of data set 2.
@@ -752,7 +751,10 @@ pub enum Initial {
 
 /// `initial_coloc` (`options.cpp:540-560`). The unconditioned row (if any) goes to `rows`.
 pub fn initial_coloc(exposure: &Pheno, outcome: &Pheno, o: &Opts, init_h4: f64, rows: &mut Vec<B>) -> R<Initial> {
+    let tin = crate::stages::t(crate::stages::St::ColocIn);
     let (md, m1, m2) = MData::from_phenos(exposure, outcome);
+    drop(tin);
+    let _tc = crate::stages::t(crate::stages::St::Coloc);
     let mut c = Coloc::new(md, &o.out, o.p1, o.p2, o.p3);
     if c.num_snps() == 0 {
         info(msg!(spell("Stopping algorithm as no SNPs included in initial colocalisation analysis.", "Stopping algorthim as no SNPs included in initial colocalisation analysis.")));
@@ -769,7 +771,7 @@ pub fn initial_coloc(exposure: &Pheno, outcome: &Pheno, o: &Opts, init_h4: f64, 
         }
     }
     if c.pp_abf[H4] > init_h4 {
-        info(msg!(spell("Stopping algorithm as H4 for initial colocalisation analysis is already at or above threshold (", "Stopping algorthim as H4 for initial colocalisation analysis is already at or above threshold ("), D(init_h4 * 100.0), "%)."));
+        info(msg!(spell("Stopping algorithm as H4 for initial colocalisation analysis is above the threshold (", "Stopping algorthim as H4 for initial colocalisation analysis is already at or above threshold ("), D(init_h4 * 100.0), "%)."));
         return Ok(Initial::Stop);
     }
     Ok(Initial::Go(m1, m2))
@@ -801,84 +803,29 @@ impl Prepared {
     pub fn ctype(&self) -> CType { self.an.ctype }
 }
 
-/// The reference allele of every included variant of `an` for its `.cojo` file: with correction 2
-/// its own; in the original `ref_A` as both matchings left it.
-pub fn cojo_refs(an: &CondAnalysis, ref_a: &dyn Fn(usize) -> B) -> Vec<B> {
-    (0..an.n_included()).map(|j| if fix::on(Fix::OwnAlleles) { an.own_ref_of(j).clone() } else { ref_a(an.included_variant(j)) }).collect()
-}
-
-/// Note of correction 2 for the `.badfreq` file of the data set matched second.
-pub fn note_badfreq(name: &[u8], b: &[u8], orig: &[u8]) {
-    if b != orig {
-        let n = b.split(|&c| c == b'\n').zip(orig.split(|&c| c == b'\n')).filter(|(x, y)| x != y).count();
-        fix::note(Fix::OwnAlleles, msg!("", n, " rows of ", name, " show the data set's own reference allele (RefA); the original shows the other data set's (bug 2)"));
-    }
-}
-
-/// Note of correction 2 for the `.cojo` files of data set 1 (`refs`: its own alleles; `orig(t)`:
-/// `ref_A` as both matchings left it in the original).
-pub fn note_cojo_refs(a: &CondAnalysis, b: &CondAnalysis, refs: &[B], orig: &dyn Fn(usize) -> B, out: &[u8], r: &Reference) {
-    if !fix::on(Fix::OwnAlleles) || a.get_num_ind() < 2 {
-        return;
-    }
-    let n = (0..a.n_included()).filter(|&j| refs[j] != orig(a.included_variant(j))).count();
-    if n > 0 {
-        let _ = r;
-        fix::note(
-            Fix::OwnAlleles,
-            msg!(
-                "",
-                n,
-                " variants of ",
-                &a.cname,
-                " are shown with its own reference allele in ",
-                out,
-                ".",
-                &a.cname,
-                ".<SNP>.cojo (",
-                a.get_num_ind(),
-                " files: refA and the orientation of the LD r2 columns); the original uses ",
-                &b.cname,
-                "'s alleles there (bug 2)"
-            ),
-        );
-    }
-}
-
-/// The `.badfreq` reference alleles: with correction 2 the data set's own writes (else the panel's
-/// allele 1); in the original `ref_A` as it is after this data set's matching.
-pub fn badfreq_ref<'a>(an: &CondAnalysis, r: &'a Reference, ref_a_after: &'a [B]) -> impl Fn(usize) -> B + 'a {
-    let own: HashMap<usize, B> = if fix::on(Fix::OwnAlleles) { an.ref_writes.iter().cloned().collect() } else { HashMap::new() };
-    let f2 = fix::on(Fix::OwnAlleles);
-    move |t: usize| {
-        if f2 {
-            own.get(&t).cloned().unwrap_or_else(|| r.bim_allele1[t].clone())
-        } else {
-            ref_a_after[t].clone()
-        }
-    }
-}
+/// The reference allele of every included variant of `an` for its `.cojo` file: `ref_A` as both
+/// matchings left it (QUIRK(bug 2): the data set matched last wrote the shared alleles).
+pub fn cojo_refs(an: &CondAnalysis, ref_a: &dyn Fn(usize) -> B) -> Vec<B> { (0..an.n_included()).map(|j| ref_a(an.included_variant(j))).collect() }
 
 /// Function (b) for the two-file and folder runs: the matching, its writes into the panel's `ref_A`,
 /// the `.badfreq` and `.included` files, then the stepwise selection.
 fn prepare_classic(p: &mut Prepared, ph: &Pheno, r: &mut Reference) -> R<()> {
-    p.an.init_conditional(ph, r)?;
+    {
+        let _t = crate::stages::t(crate::stages::St::Match);
+        p.an.init_conditional(ph, r)?;
+    }
     for (t, a) in &p.an.ref_writes {
         r.ref_a[*t] = a.clone();
     }
     if let Some(name) = p.an.badfreq_name() {
-        let refa = badfreq_ref(&p.an, r, &r.ref_a);
-        let b = p.an.badfreq_bytes(r, &refa);
-        if fix::on(Fix::OwnAlleles) {
-            let ra = &r.ref_a;
-            let orig = p.an.badfreq_bytes(r, &|t| ra[t].clone());
-            note_badfreq(&name, &b, &orig);
-        }
+        let ra = &r.ref_a;
+        let b = p.an.badfreq_bytes(r, &|t| ra[t].clone());
         write_file(&name, &b);
     }
     if let Some(inc) = &p.an.included {
         write_file(&p.an.included_name(), inc);
     }
+    let _t = crate::stages::t(crate::stages::St::Select);
     p.an.find_independent_snps(&mut p.cdat, r)
 }
 
@@ -899,16 +846,18 @@ pub fn pwcoco_sub(exposure: &Pheno, outcome: &Pheno, m1: &[usize], m2: &[usize],
     }
     info(msg!("There are ", ne, " selected SNPs in the exposure dataset and ", no, " in the outcome dataset."));
     info(msg!("Performing ", (if ne == 0 { 1 } else { ne }) * (if no == 0 { 1 } else { no }), " conditional and colocalisation analyses."));
+    let tc = crate::stages::t(crate::stages::St::Cond);
     let exp_res = exp.condition_all(r)?;
     let out_res = out.condition_all(r)?;
+    drop(tc);
     let exp_refs = cojo_refs(&exp.an, &|t| r.ref_a[t].clone());
     let out_refs = cojo_refs(&out.an, &|t| r.ref_a[t].clone());
-    if o.out_cond {
-        note_cojo_refs(&exp.an, &out.an, &exp_refs, &|t| r.ref_a[t].clone(), &o.out, r);
-    }
     let mut sink = |w: Write| match w {
         Write::Cojo(name, bytes) => write_cojo(&name, &bytes),
-        Write::Row(row) => append_row(&o.out, &row),
+        Write::Row(row) => {
+            let _t = crate::stages::t(crate::stages::St::Write);
+            append_row(&o.out, &row)
+        }
     };
     pair_work(exposure, outcome, m1, m2, r, o, &exp, &exp_res, &exp_refs, &out, &out_res, &out_refs, &mut sink)?;
     Ok(false)
@@ -948,7 +897,6 @@ pub fn pair_work(
     let mut cojo2: Vec<Option<B>> = vec![None; no];
     let rows1 = if o.out_cond && ne > 1 { Some(p1.an.cojo_rows(r, refs1)) } else { None };
     let mut rows2: Option<crate::cond::CojoRows> = None;
-    let mut swapped_rows = 0usize;
     let mut rows = 0usize;
     for i in 0..ne + 1 {
         let exp_snp_name: B = if i < ne {
@@ -978,47 +926,26 @@ pub fn pair_work(
             if exp_snp_name == b"unconditioned" && out_snp_name == b"unconditioned" {
                 continue;
             }
+            let tin = crate::stages::t(crate::stages::St::ColocIn);
             let md = if exp_snp_name == b"unconditioned" {
                 // QUIRK(bug 4, options.cpp:640): data set 2 goes first, so H1 and H2 of this row
                 // belong to the other data set than the names say
-                let md = MData::from_cond_pheno(&res2[j], p2.ctype(), exposure, m1);
-                if fix::on(Fix::HypothesisOrder) {
-                    swapped_rows += 1;
-                    md.swapped()
-                } else {
-                    md
-                }
+                MData::from_cond_pheno(&res2[j], p2.ctype(), exposure, m1)
             } else if out_snp_name == b"unconditioned" {
                 MData::from_cond_pheno(&res1[i], p1.ctype(), outcome, m2)
             } else {
                 MData::from_conds(&res1[i], p1.ctype(), &res2[j], p2.ctype())
             };
+            drop(tin);
+            let tco = crate::stages::t(crate::stages::St::Coloc);
             let mut c = Coloc::new(md, &o.out, o.p1, o.p2, o.p3);
-            if let Some(row) = c.init_conditioned(&exp_snp_name, &out_snp_name, &p1.an.cname, &p2.an.cname) {
+            let made = c.init_conditioned(&exp_snp_name, &out_snp_name, &p1.an.cname, &p2.an.cname);
+            drop(tco);
+            if let Some(row) = made {
                 sink(Write::Row(row));
                 rows += 1;
             }
         }
-    }
-    if swapped_rows > 0 {
-        fix::note(
-            Fix::HypothesisOrder,
-            msg!(
-                "",
-                swapped_rows,
-                " rows of ",
-                &o.out,
-                ".coloc with SNP1 = unconditioned (",
-                &p1.an.cname,
-                " not conditioned, ",
-                &p2.an.cname,
-                " conditioned): H1 is ",
-                &p1.an.cname,
-                "'s and H2 ",
-                &p2.an.cname,
-                "'s; the original computes these rows with the data sets exchanged (H1 and H2 swapped, other values too if --coloc_pp p1 and p2 differ)"
-            ),
-        );
     }
     Ok(rows)
 }
@@ -1081,6 +1008,10 @@ pub fn run(o: &Opts, members_of_pair: &dyn Fn(usize) -> Members, exact: bool) ->
 
     if data_folder && fix::on(Fix::FolderMode) {
         return crate::batch::folder_mode(o, begin);
+    }
+
+    if crate::combined::on() && !data_folder {
+        return crate::combined::run_two_file(o, begin);
     }
 
     let mut r = Reference::new(o.chr);
@@ -1154,8 +1085,10 @@ pub fn run(o: &Opts, members_of_pair: &dyn Fn(usize) -> Members, exact: bool) ->
         }
     } else {
         let mem = members_of_pair(0);
+        let tr = crate::stages::t(crate::stages::St::Read);
         let exposure = init_pheno(&o.phen1_file, &filename(&o.phen1_file), o.n1, o.n1_case, o.pve1, &o.pve_file1)?;
         let outcome = init_pheno(&o.phen2_file, &filename(&o.phen2_file), o.n2, o.n2_case, o.pve2, &o.pve_file2)?;
+        drop(tr);
         if exposure.failed || outcome.failed {
             critical(msg!("Reading of either summary statistic files has failed; have these been moved or altered?"));
             return if errors { fix::fail(Fix::Errors, EXIT_INPUT, "a summary-statistics file could not be read (see the log)") } else { Ok(1) };
@@ -1175,6 +1108,7 @@ pub fn run(o: &Opts, members_of_pair: &dyn Fn(usize) -> Members, exact: bool) ->
         if !errors {
             flush_rows(o, &mut rows);
         }
+        let tp = crate::stages::t(crate::stages::St::Panel);
         if !r.read_bimfile(&o.bim_file)? {
             return if errors { fix::fail(Fix::Errors, EXIT_PANEL, format!("{}: cannot be opened", String::from_utf8_lossy(&o.bim_file))) } else { Ok(0) };
         }
@@ -1190,6 +1124,7 @@ pub fn run(o: &Opts, members_of_pair: &dyn Fn(usize) -> Members, exact: bool) ->
         if o.maf > 0.0 && !r.filter_snp_maf(o.maf) {
             return if errors { fix::fail(Fix::Errors, EXIT_NO_ANALYSIS, "no variant of the panel is left after the MAF filter") } else { Ok(0) };
         }
+        drop(tp);
         if pwcoco_sub(&exposure, &outcome, &m1, &m2, &mut r, o, mem)? {
             return Ok(0);
         }

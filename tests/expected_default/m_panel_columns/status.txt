@@ -1,0 +1,4 @@
+exit 0
+Note: default method (panel columns): rv_pan_bim7.bim has 7 columns: cojo_fast reads the first six of each line, as GCTA and PLINK do; PWCoCo reads six fields per variant across the line ends, so its names shift and no variant matches (--exact)
+Note: default method (.cojo files): the .cojo files are cojo_fast's conditional results (GCTA's .cma.cojo columns Chr SNP bp refA freq b se p n freq_geno bC bC_se pC, NA where a variant has no estimate, each data set with its own reference alleles), without PWCoCo's r2 column for each signal; --exact writes PWCoCo's files
+Note: correction 4 (H1/H2 order): 3 rows of res.coloc with SNP1 = unconditioned (gwas_t3a.txt not conditioned, gwas_t3b.txt conditioned): H1 is gwas_t3a.txt's and H2 gwas_t3b.txt's; the original computes these rows with the data sets exchanged (H1 and H2 swapped, other values too if --coloc_pp p1 and p2 differ)

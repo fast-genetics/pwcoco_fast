@@ -54,6 +54,7 @@ fn main() {
     let mut exact = false;
     let mut mem: Option<Members> = None;
     let mut no_fix: Vec<fix::Fix> = Vec::new();
+    let mut no_fix_other: Vec<u32> = Vec::new();
     let mut table: Option<Vec<u8>> = None;
     let mut stop_on_error = false;
     let (mut s1, mut s2): (Vec<Vec<u8>>, Vec<Vec<u8>>) = (Vec::new(), Vec::new());
@@ -85,7 +86,10 @@ fn main() {
             i += 1;
         } else if a == b"--no-fix" {
             match raw.get(i + 1).and_then(|v| fix::parse_list(v)) {
-                Some(v) => no_fix.extend(v),
+                Some((v, other)) => {
+                    no_fix.extend(v);
+                    no_fix_other.extend(other);
+                }
                 None => usage("--no-fix takes correction numbers separated by commas (docs/CORRECTIONS.md)"),
             }
             i += 1;
@@ -150,6 +154,16 @@ fn main() {
         for f in &no_fix {
             fix::turn_off(*f);
         }
+        // the default mode's methods are cojo_fast's and coloc_fast's (src/combined.rs)
+        pwcoco_fast::combined::set(true);
+        for n in &no_fix_other {
+            let why = match n {
+                3 | 4 | 6 => "it is part of the default mode's methods (cojo_fast and coloc_fast) and cannot be turned off",
+                1 | 2 => "it holds by construction in the default mode (cojo_fast and coloc_fast) and cannot be turned off",
+                _ => "it belonged to the port of PWCoCo's selection, which the default mode no longer runs",
+            };
+            out::note_line(format!("Note: --no-fix {}: ignored, {}; --exact gives PWCoCo's behaviour", n, why).as_bytes());
+        }
     }
     let batch_mode = table.is_some() || s1.len() > 1 || s2.len() > 1 || !l1.is_empty() || !l2.is_empty();
     let code = match parse(&args) {
@@ -191,5 +205,6 @@ fn main() {
             }
         }
     };
+    pwcoco_fast::stages::report();
     std::process::exit(code);
 }

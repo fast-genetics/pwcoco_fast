@@ -29,6 +29,22 @@ Please cite:
   between pairs of genetic association studies using summary statistics. *PLoS Genetics*
   10:e1004383.
 
+## cojo_fast and coloc_fast (GPL-3.0-or-later, fast-genetics)
+
+The default mode (not `--exact`) does its selection, conditioning and colocalisation with two
+other tools of this organisation, used as Rust libraries and built into the program
+(`src/combined.rs` is the glue):
+
+* [cojo_fast](https://github.com/fast-genetics/cojo_fast) 2.3.0 (tag `v2.3.0`, pinned in `Cargo.toml`), a rewrite of the COJO module of
+  GCTA 1.95.4 (GPL-3.0, Jian Yang and colleagues): matching to the panel, allele and frequency
+  checks, the stepwise selection and the conditional estimates. Licence: GPL-3.0-or-later.
+* [coloc_fast](https://github.com/fast-genetics/coloc_fast) 0.1.3 (tag `v0.1.3`), a rewrite of `coloc.abf` of
+  the coloc R package 5.2.3 (GPL-3.0-or-later, Chris Wallace and colleagues), including its rule
+  for priors. Licence: GPL-3.0-or-later.
+
+Their own third-party notices (GCTA, coloc, Eigen, R and the C library) are in their
+repositories' `THIRD_PARTY.md`, and apply to the copies built into this program.
+
 ## Eigen 3.3.90 (MPL-2.0, Gael Guennebaud, Benoit Jacob and the Eigen contributors)
 
 The sparse factorisation, inverse and the reductions come from `fast_eigen` of fast_core

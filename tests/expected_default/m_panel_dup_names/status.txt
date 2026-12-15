@@ -1,0 +1,3 @@
+exit 0
+Note: default method (panel duplicate names): panel_dupnames.bim: 2 variants whose name occurs before are renamed <name>_<line> (cojo_fast, as GCTA); a data set naming such a variant matches the first one
+Note: correction 4 (H1/H2 order): 3 rows of res.coloc with SNP1 = unconditioned (gwas_t3a.txt not conditioned, gwas_t3b.txt conditioned): H1 is gwas_t3a.txt's and H2 gwas_t3b.txt's; the original computes these rows with the data sets exchanged (H1 and H2 swapped, other values too if --coloc_pp p1 and p2 differ)

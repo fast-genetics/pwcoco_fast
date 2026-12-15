@@ -9,9 +9,9 @@ src/selftest_cases.rs, the expected files under src/selftest_expected/, and the 
 of the worked example (examples/expected/). Nothing in them is typed by hand: to change the
 cases, change CASES, BATCH or EXAMPLES below and run this again.
 
-Only result files are compared (.coloc, .included, .cojo): the log has time stamps. Each case
-runs with --exact and, where marked, also in the default mode; the cases chosen for the
-default mode are ones where it gives the original's files (tests/golden.rs, default_vs_exact).
+Only result files are compared (.coloc, .included, .cojo): the log has time stamps. The cases of
+CASES run with --exact against the original's files; those of DEFAULT_CASES run in the default
+mode against its reviewed files (tests/expected_default/, tests/default.rs).
 """
 import gzip
 import os
@@ -25,10 +25,13 @@ EXP = os.path.join(SRC, "selftest_expected")
 
 # (case of tests/cases.tsv, also run in the default mode)
 CASES = [
-    ("sig_t3a_t0", True),
-    ("sig_t3a_t0_outcond", True),
+    ("sig_t3a_t0", False),
+    ("sig_t3a_t0_outcond", False),
     ("sig_t3a_t3b", False),
 ]
+# The default mode (cojo_fast and coloc_fast) against its reviewed files (tests/default_cases.tsv
+# and tests/expected_default/), not against the original's: the two modes' files differ.
+DEFAULT_CASES = ["c04_hypotheses", "m_cojo_files"]
 # One batch: data set 1 against two data sets 2, --exact. Its expected files are those of the
 # two-file cases, the .coloc rows in job order under one header.
 BATCH = ("batch_t3a_t0_t3b", ["sig_t3a_t0", "sig_t3a_t3b"],
@@ -129,6 +132,21 @@ def main():
         entries.append((case + " --exact", a + ["--exact", "--out", "res"], listed))
         if default_too:
             entries.append((case + " (default mode)", a + ["--out", "res"], listed))
+
+    dargs = {}
+    with open(os.path.join(HERE, "default_cases.tsv")) as f:
+        next(f)
+        for line in f:
+            c = line.rstrip("\n").split("\t")
+            dargs[c[0]] = c[2]
+    for case in DEFAULT_CASES:
+        a = shlex.split(dargs[case])
+        inputs.update(a[i + 1] for i, x in enumerate(a) if x in ("--sum_stats1", "--sum_stats2"))
+        fd = os.path.join(HERE, "expected_default", case, "files")
+        with open(os.path.join(HERE, "expected_default", case, "status.txt")) as f:
+            assert f.readline().strip() == "exit 0", case
+        files = {n: open(os.path.join(fd, n), "rb").read() for n in os.listdir(fd) if n.endswith(RESULT)}
+        entries.append((case + " (default mode, against its reviewed files)", a + ["--out", "res"], store(case, files)))
 
     label, parts, args = BATCH
     files = joined(rows, parts)

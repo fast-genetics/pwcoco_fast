@@ -98,6 +98,10 @@ def fmt_time(v):
         return f"{v / 3600:.1f} h"
     if v >= 120:
         return f"{v / 60:,.0f} min"
+    if v < 1:
+        return f"{v:.2f} s"
+    if v < 10:
+        return f"{v:.1f} s"
     return f"{v:,.0f} s"
 
 
@@ -112,25 +116,46 @@ def totals(scope, label):
     raise KeyError((scope, label))
 
 
-BAR_THEME = {"light": dict(bg="#ffffff", text="#1f2328", sub="#59636e", stock="#898781", fast="#2a78d6"),
-             "dark": dict(bg="#0d1117", text="#f0f6fc", sub="#9198a1", stock="#898781", fast="#3987e5")}
+BAR_THEME = {"light": dict(bg="#ffffff", text="#1f2328", sub="#59636e", stock="#898781", fast="#2a78d6", dflt="#0b3d91"),
+             "dark": dict(bg="#0d1117", text="#f0f6fc", sub="#9198a1", stock="#898781", fast="#3987e5", dflt="#9cc4f7")}
+
+
+def campaign_default(key):
+    """0.2.0 on the campaign, both modes in the same containers (campaign_default.tsv: from validation/default_mode/compare.py)"""
+    for r in read("campaign_default.tsv"):
+        if r["key"] == key:
+            return float(r["cpu_s"])
+    return None
 
 
 def speedup_rows():
+    """each row: the original (grey), --exact (blue) and, where measured, the default mode (light blue)"""
     h = read("hard_cases.tsv")[0]
-    return [dict(name="One region against 60 traits, batch calls", what="600 runs of PWCoCo against 10 batch calls, CPU time",
-                 stock=totals("sets", "original, README build (build A)"), fast=totals("sets", "port batch exact, 1 thread")),
-            dict(name="One run per pair", what="1,063 pairs, the same command for both, CPU time",
-                 stock=totals("pairs", "original, README build (build A)"), fast=totals("pairs", "port, one run per pair, exact")),
-            dict(name="Hard cases", what=f"{h['runs']} pairs: 42 signals, 13 and 7 signals, the MHC, two whole chromosomes, CPU time",
-                 stock=float(h["orig_readme_cpu"]), fast=float(h["port_exact_cpu"]))]
+    return [dict(name="One region against 60 traits, total", short="one region against 60 traits in batch calls, total over 10 regions",
+                 what="10 regions, 633 people: 600 runs against 10 batch calls",
+                 stock=totals("sets", "original, README build (build A)"), fast=campaign_default("sets_batch_1t_exact"),
+                 dflt=campaign_default("sets_batch_1t")),
+            dict(name="1,063 comparisons, total", short="1,063 separate comparisons, total",
+                 what="two traits in one region, each on its own; 633 people",
+                 stock=totals("pairs", "original, README build (build A)"), fast=campaign_default("pairs_total_exact"),
+                 dflt=campaign_default("pairs_total")),
+            dict(name="Typical single comparison (median)", short="typical single comparison (median)",
+                 what="the median pair by PWCoCo's time; 633 people",
+                 stock=campaign_default("median_original"), fast=campaign_default("median_exact"), dflt=campaign_default("median_default")),
+            dict(name="Hard cases, total (0.1.0 round)", short="hard cases, total over 5 pairs (measured on 0.1.0, --exact only)",
+                 what=f"{h['runs']} pairs with many signals; 633 people, 2 on whole chromosomes",
+                 stock=float(h["orig_readme_cpu"]), fast=float(h["port_exact_cpu"]), dflt=None)]
 
 
 def alt_text(rows):
     """the chart's aria-label; the README's alt text is the same sentence"""
-    names = ["one region against 60 traits in batch calls", "one run per pair", "hard cases"]
-    parts = [f"{n} {fmt_time(r['stock'])} against {fmt_time(r['fast'])}, {fmt_times_less(r['stock'] / r['fast'])} times less" for n, r in zip(names, rows)]
-    return "CPU time of PWCoCo 1.1.1 (README build) against pwcoco_fast: " + "; ".join(parts)
+    parts = []
+    for r in rows:
+        x = f"{r['short']} {fmt_time(r['stock'])} against {fmt_time(r['fast'])} with --exact, {fmt_times_less(r['stock'] / r['fast'])} times less"
+        if r["dflt"]:
+            x += f", and {fmt_time(r['dflt'])} in the default mode, {fmt_times_less(r['stock'] / r['dflt'])} times less"
+        parts.append(x)
+    return "CPU time of PWCoCo 1.1.1 (README build) against pwcoco_fast, one thread: " + "; ".join(parts)
 
 
 def speedup(mode, t):
@@ -139,26 +164,33 @@ def speedup(mode, t):
     t = BAR_THEME[mode]
     rows = speedup_rows()
     ALT = alt_text(rows)
-    W, H, x0, x1 = 760, 250, 0, 560
+    H = 8 + sum(102 if r["dflt"] else 80 for r in rows)
+    W, x0, x1 = 760, 0, 520
     font = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
     s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{ALT}" font-family="{font}">',
          f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>']
-    for i, r in enumerate(rows):
-        y = 8 + i * 80
+    y = 8
+    for r in rows:
         w = max(3.0, (x1 - x0) * r["fast"] / r["stock"])
         s.append(f'<text x="0" y="{y + 12}" font-size="14" font-weight="600" fill="{t["text"]}">{r["name"]}</text>'
                  f'<text x="{W}" y="{y + 12}" font-size="12" fill="{t["sub"]}" text-anchor="end">{r["what"]}</text>')
         s.append(f'<rect x="{x0}" y="{y + 20}" width="{x1 - x0}" height="18" rx="3" fill="{t["stock"]}"/>'
                  f'<text x="{x1 + 8}" y="{y + 33}" font-size="12" fill="{t["sub"]}">PWCoCo 1.1.1 {fmt_time(r["stock"])}</text>')
         s.append(f'<rect x="{x0}" y="{y + 42}" width="{w:.1f}" height="18" rx="3" fill="{t["fast"]}"/>'
-                 f'<text x="{x0 + w + 8:.1f}" y="{y + 55}" font-size="12" fill="{t["text"]}">pwcoco_fast {fmt_time(r["fast"])}</text>'
+                 f'<text x="{x0 + w + 8:.1f}" y="{y + 55}" font-size="12" fill="{t["text"]}">--exact {fmt_time(r["fast"])}</text>'
                  f'<text x="{W}" y="{y + 55}" font-size="14" font-weight="600" fill="{t["fast"]}" text-anchor="end">{fmt_times_less(r["stock"] / r["fast"])}× less</text>')
+        if r["dflt"]:
+            wd = max(3.0, (x1 - x0) * r["dflt"] / r["stock"])
+            s.append(f'<rect x="{x0}" y="{y + 64}" width="{wd:.1f}" height="18" rx="3" fill="{t["dflt"]}"/>'
+                     f'<text x="{x0 + wd + 8:.1f}" y="{y + 77}" font-size="12" fill="{t["text"]}">default mode {fmt_time(r["dflt"])}</text>'
+                     f'<text x="{W}" y="{y + 77}" font-size="14" font-weight="600" fill="{t["dflt"]}" text-anchor="end">{fmt_times_less(r["stock"] / r["dflt"])}× less</text>')
+        y += 102 if r["dflt"] else 80
     with open(os.path.join(OUT, f"speedup-{mode}.svg"), "w") as fh:
         fh.write("".join(s) + "</svg>\n")
     if mode == "light":
         print("alt text:", ALT)
         for r in rows:
-            print(f"speedup chart: {r['name']}: {r['stock']:.0f} s / {r['fast']:.1f} s = {r['stock'] / r['fast']:.1f} times ({fmt_time(r['stock'])}, {fmt_time(r['fast'])})")
+            print(f"speedup chart: {r['name']}: {r['stock']:.2f} s / {r['fast']:.2f} s = {r['stock'] / r['fast']:.1f} times; default {r['dflt']}")
 
 
 def scaling_n(mode, t):

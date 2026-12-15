@@ -1,0 +1,5 @@
+exit 0
+Note: --no-fix 2: ignored, it holds by construction in the default mode (cojo_fast and coloc_fast) and cannot be turned off; --exact gives PWCoCo's behaviour
+Note: --no-fix 4: ignored, it is part of the default mode's methods (cojo_fast and coloc_fast) and cannot be turned off; --exact gives PWCoCo's behaviour
+Note: --no-fix 13: ignored, it belonged to the port of PWCoCo's selection, which the default mode no longer runs; --exact gives PWCoCo's behaviour
+Note: correction 4 (H1/H2 order): 3 rows of res.coloc with SNP1 = unconditioned (gwas_t3a.txt not conditioned, gwas_t3b.txt conditioned): H1 is gwas_t3a.txt's and H2 gwas_t3b.txt's; the original computes these rows with the data sets exchanged (H1 and H2 swapped, other values too if --coloc_pp p1 and p2 differ)

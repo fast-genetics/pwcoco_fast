@@ -1,2 +1,2 @@
 exit 0
-
+Note: correction 6 (zero-p ties): [val_hugez4.txt] 1 round(s) of the selection with conditional p-values tied at 0: the candidate with the largest conditional chi-square is taken (cojo_fast); the original takes the first in name order

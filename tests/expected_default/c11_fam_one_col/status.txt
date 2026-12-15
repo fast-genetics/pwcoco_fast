@@ -1,3 +1,4 @@
-exit 5
-Note: correction 11 (errors): the run ends with the error that follows; the original goes on here, or crashes
-pwcoco_fast: error: rv_fam_one_col.fam: not a PLINK sample file: individual 2 cannot be read (each line: family, individual, father, mother, sex and phenotype, the last two numbers)
+exit 0
+Note: default method (collinear variants conditioned): [gwas_t2a.txt] 71 variants that the stepwise selection set aside (collinear with the signals, or eliminated in a backward step) are in the conditioned data sets with their conditional estimates, as GCTA's --cojo-cond gives them; PWCoCo, and so --exact, leaves them out of the conditioned data sets and their colocalisations
+Note: default method (collinear variants conditioned): [gwas_t2b.txt] 69 variants that the stepwise selection set aside (collinear with the signals, or eliminated in a backward step) are in the conditioned data sets with their conditional estimates, as GCTA's --cojo-cond gives them; PWCoCo, and so --exact, leaves them out of the conditioned data sets and their colocalisations
+Note: correction 4 (H1/H2 order): 47 rows of res.coloc with SNP1 = unconditioned (gwas_t2a.txt not conditioned, gwas_t2b.txt conditioned): H1 is gwas_t2a.txt's and H2 gwas_t2b.txt's; the original computes these rows with the data sets exchanged (H1 and H2 swapped, other values too if --coloc_pp p1 and p2 differ)

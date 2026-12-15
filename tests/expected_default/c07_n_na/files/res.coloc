@@ -9,5 +9,5 @@ gwas_t3a.txt	in_n_na.txt	snp54	unconditioned	205	4.13993e-29	1.31798e-11	3.14112
 gwas_t3a.txt	in_n_na.txt	snp90	snp185	204	1.06628e-27	2.03324e-15	5.24423e-13	1	1.02472e-14	62.1056
 gwas_t3a.txt	in_n_na.txt	snp90	snp90	204	7.71436e-30	3.45438e-15	2.24436e-18	4.99963e-06	0.999995	67.0345
 gwas_t3a.txt	in_n_na.txt	snp90	unconditioned	205	2.22684e-26	9.96989e-12	1.68973e-15	0.756273	0.243727	59.0666
-gwas_t3a.txt	in_n_na.txt	unconditioned	snp185	205	1.33915e-37	6.58646e-23	2.02999e-15	0.998422	0.00157824	84.9036
-gwas_t3a.txt	in_n_na.txt	unconditioned	snp90	205	2.37006e-45	6.89538e-34	3.43966e-15	7.22722e-07	0.999999	102.753
+gwas_t3a.txt	in_n_na.txt	unconditioned	snp185	205	1.33915e-37	2.02999e-15	6.58646e-23	0.998422	0.00157824	84.9036
+gwas_t3a.txt	in_n_na.txt	unconditioned	snp90	205	2.37006e-45	3.43966e-15	6.89538e-34	7.22722e-07	0.999999	102.753
