@@ -1,0 +1,9 @@
+form	threads	engine	exits	cpu_s	wall_s	peak_mb	rows	rows_equal_to_two_file_combined	two_file_rows
+job table (--batch), 20 regions, 1,200 pairs	1	own	0,0	91.3	92.8	151	20065		
+job table (--batch), 20 regions, 1,200 pairs	1	combined	0,0	85.2	83.9	121	20065	20065	20065
+job table (--batch), 20 regions, 1,200 pairs	8	own	0,0	91.6	21.2	537	20065		
+job table (--batch), 20 regions, 1,200 pairs	8	combined	0,0	125.5	16.0	423	20065	20065	20065
+folder mode, files of the same name (3 pairs)	1	own	0	2.8	2.9	262	66		
+folder mode, files of the same name (3 pairs)	1	combined	0	1.6	1.5	98	66	66	66
+folder mode, --pairwise (9 pairs)	1	own	1	2.9	2.9	264	87		
+folder mode, --pairwise (9 pairs)	1	combined	1	1.6	1.6	104	87	87	87
