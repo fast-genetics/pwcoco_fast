@@ -1,6 +1,6 @@
 <h1 align="center">pwcoco_fast</h1>
 
-<p align="center"><b>Pair-wise conditional and colocalisation analysis (PWCoCo) of two sets of summary statistics.<br>PWCoCo 1.1.1's output files, byte for byte, at 695× less CPU time for one region against many data sets.</b></p>
+<p align="center"><b>Pair-wise conditional and colocalisation analysis (PWCoCo) of two sets of summary statistics.<br>PWCoCo 1.1.1's output files, byte for byte, at 695× less CPU time for one GWAS region against 60 traits in a batch.</b></p>
 
 <p align="center">
   <a href="https://github.com/fast-genetics/pwcoco_fast/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/fast-genetics/pwcoco_fast?color=2a78d6"></a>

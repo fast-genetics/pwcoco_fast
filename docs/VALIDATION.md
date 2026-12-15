@@ -167,9 +167,9 @@ QTL studies is not measured yet. The tables are in `validation/public/campaign/`
 * **Sets.** The same for the 600 pairs of the ten regions (`manifest_sets.tsv`): 600 of 600.
 * **Sets as batches.** `batch_sets.py` runs each region as one batch call in `--exact`, at 1 and at
   8 threads. Each pair's files (its rows of `res.coloc` after the header, its `.included` files)
-  are compared with the original's manifest of the two-file run (one call with one `--sum_stats1` and one `--sum_stats2` file, that is one pair), and the 8-thread files with the
+  are compared with the original's manifest of the run of that pair alone (one call with one `--sum_stats1` and one `--sum_stats2` file), and the 8-thread files with the
   1-thread files: 600 of 600 identical. The default mode is run as a batch too, and compared
-  with its own 60 two-file runs: 600 of 600 identical at 1 and at 8 threads
+  with its own 60 runs of one pair each: 600 of 600 identical at 1 and at 8 threads
   ([`campaign_sets_batch.tsv`](results/campaign_sets_batch.tsv): pair, mode, threads).
 
 Together 1,663 of 1,663 runs are identical in `--exact` (1,063 + 600).
@@ -232,7 +232,7 @@ four tables that leave columns out (no `sum_stats1`, no `sum_stats2`, no files a
 only on the command line): an absent column or an empty cell takes the command line's value;
 and files followed by a list for the same data set (`--sum_stats2 A B --sum_stats2_list L`), which adds to them.
 Each is run in both modes at 1, 2 and 8 threads, and the files of the batch must be, byte for byte,
-those of the two-file runs of its pairs run one after the other: 31 pairs by 2 modes by 3 thread
+those of its pairs run one pair per call, one after the other: 31 pairs by 2 modes by 3 thread
 counts, 186 pair comparisons ([`batch_vs_twofile.tsv`](results/batch_vs_twofile.tsv), one row each). It also tests the failure paths (exit status, message, files
 left), a killed batch, a clash of two jobs that would write different contents to one file, and
 that memory follows the jobs in progress and not the size of the batch. The batch on the public
@@ -280,7 +280,7 @@ commit 47e19d0 on 2026-12-15:
 | [`golden_exact.tsv`](results/golden_exact.tsv) | every key and member case: identical, or stop with the reason of `tests/exact_stops.tsv` | `PWCOCO_RESULTS_DIR=docs/results cargo test --release --test golden golden` |
 | [`default_vs_exact.tsv`](results/default_vs_exact.tsv), [`default_vs_exact_summary.tsv`](results/default_vs_exact_summary.tsv) | the 818 cases `--exact` reproduces: identical, or the corrections that explain the difference; counts by correction and by combination | the same, test `default_vs_exact` |
 | [`batch_vs_twofile.tsv`](results/batch_vs_twofile.tsv) | the 186 pair comparisons of the batch: mode, threads, shape, pair | `PWCOCO_RESULTS_DIR=docs/results cargo test --release --test batch batch_equals_two_file_runs` |
-| [`campaign_pairs.tsv`](results/campaign_pairs.tsv), [`campaign_sets.tsv`](results/campaign_sets.tsv) | each campaign case, `--exact` two-file run against build A's manifest | `validation/public/compare_port.py --run BIN --table` |
+| [`campaign_pairs.tsv`](results/campaign_pairs.tsv), [`campaign_sets.tsv`](results/campaign_sets.tsv) | each campaign case, `--exact` run of one pair against build A's manifest | `validation/public/compare_port.py --run BIN --table` |
 | [`campaign_sets_batch.tsv`](results/campaign_sets_batch.tsv) | each pair of the 10 sets as batches, both modes, 1 and 8 threads | `validation/public/batch_sets.py --pairs-out` |
 | [`campaign_readme_members.tsv`](results/campaign_readme_members.tsv) | the 110 README-build runs of the campaign against `--exact --exact-members` | `validation/public/readme_port.py` |
 | [`campaign_readme_earlier.tsv`](results/campaign_readme_earlier.tsv) | the 218 earlier runs of the original against `--exact --exact-members` (the first setting they match) | the port run on each run's case and compared with its files in the same way; those runs' files are not in this repository, only their settings in `readme_vs_a.tsv` |
@@ -296,14 +296,14 @@ and the summaries of both runs are in
 [`validation/heldout/2026-12-15/`](../validation/heldout/2026-12-15/) (`NOTE.md` says what was
 left out).
 
-**The set.** 932 calls: 845 two-file, 17 folder mode, 70 batch (66 with 398 pairs in all, 4 that
+**The set.** 932 calls: 845 of one pair, 17 folder mode, 70 batch (66 with 398 pairs in all, 4 that
 must be refused), on 7 simulated cohorts, 68 hand-made (many damaged) summary-statistics files, 27
 damaged or odd panels and public data (1000 Genomes EUR panels, GWAS Catalog and eQTL Catalogue
 files of 11 loci). The expected output is build A's, each run made twice. 24 calls were taken out
 before the hash: 21 where the original did not finish in 150 s, and 3 by the reviewer's mistake
 (two log names its normaliser missed, one command whose last option took the appended `--threads`).
 Overlap with the development key: no input data in common (four empty files match); 400 of the 845
-two-file calls use an option list that the key also has, on other data.
+calls of one pair use an option list that the key also has, on other data.
 
 **First run** (binary `808c2e80…`, commit 47e19d0):
 
@@ -325,7 +325,7 @@ two-file calls use an option list that the key also has, on other data.
 
 | | finding | now |
 |---|---|---|
-| F1 | a batch table needed `sum_stats1` and `sum_stats2` columns | an absent column, or an empty cell, takes the command line's value in both modes; absent in both places is an error; four table shapes compared with two-file runs |
+| F1 | a batch table needed `sum_stats1` and `sum_stats2` columns | an absent column, or an empty cell, takes the command line's value in both modes; absent in both places is an error; four table shapes compared with runs of one pair each |
 | F2 | a repeated `--sum_stats1`/`--sum_stats2` became a batch | `--exact` keeps the last value of every option, as the original; the default mode refuses any repeated option that takes a value and says how to give several files; 29 key cases |
 | F3 | the README said glibc 2.17, true only of the release build | the README says what `objdump -T` shows for the manylinux2014 build (`GLIBC_2.16`) |
 | F4 | the zero-pivot stops had no case and no row here | 17 key cases of damaged panels, 10 of them stops with valgrind's evidence ([above](#what---exact-stops-on-and-why), [`PWCOCO_NOTES.md`](PWCOCO_NOTES.md)); the default mode refuses such panels before writing anything |
