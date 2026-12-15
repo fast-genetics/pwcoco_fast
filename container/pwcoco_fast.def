@@ -1,0 +1,32 @@
+# Apptainer / Singularity image of pwcoco_fast, built from source. From a clean checkout of a tag:
+#   apptainer build pwcoco_fast-X.Y.Z-x86_64.sif container/pwcoco_fast.def
+#   apptainer run pwcoco_fast-X.Y.Z-x86_64.sif selftest
+#   apptainer run pwcoco_fast-X.Y.Z-x86_64.sif --help
+Bootstrap: docker
+From: rust:1-bookworm
+Stage: build
+
+%files
+    Cargo.toml /src/Cargo.toml
+    Cargo.lock /src/Cargo.lock
+    rust-toolchain.toml /src/rust-toolchain.toml
+    src /src/src
+    tests/data /src/tests/data
+
+%post
+    cd /src && cargo build --release --locked
+
+Bootstrap: docker
+From: debian:bookworm-slim
+Stage: final
+
+%files from build
+    /src/target/release/pwcoco_fast /usr/local/bin/pwcoco_fast
+
+%runscript
+    exec pwcoco_fast "$@"
+
+%help
+    pwcoco_fast: pair-wise conditional and colocalisation analysis (PWCoCo) with the bytes
+    PWCoCo 1.1.1 gives. Run with PWCoCo's options (--exact for the original's files, errors
+    included), or with several files per side for a batch; AGENTS.md lists everything.

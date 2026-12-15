@@ -1,0 +1,12 @@
+job	series	program	mode	form	threads	n_pairs	exit	cpu_s	user_s	sys_s	wall_s	peak_mb	coloc_rows	cpu_model	repeat
+c_b8_port:0:N1_default_8t	chrom_batch	port	default	batch	8	1	0	0.530	0.530	0.000	0.547	257.5	5	25/1	1
+c_b8_port:1:N5_default_8t	chrom_batch	port	default	batch	8	5	0	0.730	0.700	0.030	0.619	274.2	25	25/1	1
+c_b8_port:2:N10_default_8t	chrom_batch	port	default	batch	8	10	0	0.940	0.910	0.030	0.652	296.4	55	25/1	1
+c_b8_port:3:N20_default_8t	chrom_batch	port	default	batch	8	20	0	1.400	1.360	0.040	0.750	302.3	120	25/1	1
+c_b8_port:4:N40_default_8t	chrom_batch	port	default	batch	8	40	0	1.990	1.950	0.040	0.824	314.6	231	25/1	1
+c_b8_port:5:N60_default_8t	chrom_batch	port	default	batch	8	60	0	2.940	2.870	0.070	1.163	330.5	396	25/1	1
+c_b8_port:6:N100_default_8t	chrom_batch	port	default	batch	8	100	0	4.600	4.480	0.120	1.256	330.9	622	25/1	1
+c_b8_port:7:N200_default_8t	chrom_batch	port	default	batch	8	200	0	7.940	7.830	0.110	1.816	333.0	1178	25/1	1
+c_b8_port:8:N300_default_8t	chrom_batch	port	default	batch	8	300	0	11.820	11.640	0.180	2.670	337.3	1784	25/1	1
+c_b8_port:9:N400_default_8t	chrom_batch	port	default	batch	8	400	0	15.310	15.030	0.280	3.061	337.4	2341	25/1	1
+c_b8_port:10:N500_default_8t	chrom_batch	port	default	batch	8	500	0	19.120	18.730	0.390	3.625	351.6	2901	25/1	1

@@ -1,0 +1,3 @@
+exit 0
+Note: correction 9 (folder mode): fold_sub_a: 1 sub-folders skipped (the original reads a sub-folder as an empty file and crashes, and reads the files inside it too)
+Note: correction 9 (folder mode): folder mode: 3 pairs, files in name order, each pair run as a two-file run (the original takes the folders' directory order, every pair, and reads every pair after the first out of bounds)

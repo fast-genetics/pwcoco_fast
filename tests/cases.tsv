@@ -1,0 +1,955 @@
+# id	class	arguments after the program name (files relative to tests/data)	files copied into the run directory first (src:dst)	note
+sig_t0_t0	signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t0.txt --init_h4 100		
+sig_t0_t0_default	signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t0.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t0_t1a	signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		
+sig_t0_t1a_default	signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t1a_t0	signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		
+sig_t1a_t0_default	signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t0_t3a	signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100		
+sig_t0_t3a_default	signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t3a_t0	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		
+sig_t3a_t0_default	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t1a_t1b	signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt --init_h4 100		
+sig_t1a_t1b_default	signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t1a_t1c	signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		
+sig_t1a_t1c_default	signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t1c_t1a	signal	--bfile panel --sum_stats1 gwas_t1c.txt --sum_stats2 gwas_t1a.txt --init_h4 100		
+sig_t1c_t1a_default	signal	--bfile panel --sum_stats1 gwas_t1c.txt --sum_stats2 gwas_t1a.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t2a_t2b	signal	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100		
+sig_t2a_t2b_default	signal	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t2b_t2a	signal	--bfile panel --sum_stats1 gwas_t2b.txt --sum_stats2 gwas_t2a.txt --init_h4 100		
+sig_t2b_t2a_default	signal	--bfile panel --sum_stats1 gwas_t2b.txt --sum_stats2 gwas_t2a.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t2a_t2c	signal	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2c.txt --init_h4 100		
+sig_t2a_t2c_default	signal	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2c.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t3a_t3b	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+sig_t3a_t3b_default	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t3b_t3a	signal	--bfile panel --sum_stats1 gwas_t3b.txt --sum_stats2 gwas_t3a.txt --init_h4 100		
+sig_t3b_t3a_default	signal	--bfile panel --sum_stats1 gwas_t3b.txt --sum_stats2 gwas_t3a.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t6a_t6b	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100		
+sig_t6a_t6b_default	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t6b_t6a	signal	--bfile panel --sum_stats1 gwas_t6b.txt --sum_stats2 gwas_t6a.txt --init_h4 100		
+sig_t6b_t6a_default	signal	--bfile panel --sum_stats1 gwas_t6b.txt --sum_stats2 gwas_t6a.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t2a_t6a	signal	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t6a.txt --init_h4 100		
+sig_t2a_t6a_default	signal	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t6a.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t6a_t2a	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t2a.txt --init_h4 100		
+sig_t6a_t2a_default	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t2a.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t3a_t3a	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3a.txt --init_h4 100		
+sig_t3a_t3a_default	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3a.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t1a_t3a	signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t3a.txt --init_h4 100		
+sig_t1a_t3a_default	signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t3a.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t3a_t1a	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t1a.txt --init_h4 100		
+sig_t3a_t1a_default	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t1a.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_tweak_tweak	signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_tweak.txt --init_h4 100		
+sig_tweak_tweak_default	signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_tweak.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_tweak_t2a	signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		
+sig_tweak_t2a_default	signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_thuge_thuge2	signal	--bfile panel --sum_stats1 gwas_thuge.txt --sum_stats2 gwas_thuge2.txt --init_h4 100		
+sig_thuge_thuge2_default	signal	--bfile panel --sum_stats1 gwas_thuge.txt --sum_stats2 gwas_thuge2.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_thuge_thuge	signal	--bfile panel --sum_stats1 gwas_thuge.txt --sum_stats2 gwas_thuge.txt --init_h4 100		
+sig_thuge_thuge_default	signal	--bfile panel --sum_stats1 gwas_thuge.txt --sum_stats2 gwas_thuge.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t2a_thuge	signal	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_thuge.txt --init_h4 100		
+sig_t2a_thuge_default	signal	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_thuge.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t2a_cc_t2b	signal	--bfile panel --sum_stats1 gwas_t2a_cc.txt --sum_stats2 gwas_t2b.txt --init_h4 100		
+sig_t2a_cc_t2b_default	signal	--bfile panel --sum_stats1 gwas_t2a_cc.txt --sum_stats2 gwas_t2b.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t2b_t2a_cc	signal	--bfile panel --sum_stats1 gwas_t2b.txt --sum_stats2 gwas_t2a_cc.txt --init_h4 100		
+sig_t2b_t2a_cc_default	signal	--bfile panel --sum_stats1 gwas_t2b.txt --sum_stats2 gwas_t2a_cc.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t2a_cc_t2a_cc	signal	--bfile panel --sum_stats1 gwas_t2a_cc.txt --sum_stats2 gwas_t2a_cc.txt --init_h4 100		
+sig_t2a_cc_t2a_cc_default	signal	--bfile panel --sum_stats1 gwas_t2a_cc.txt --sum_stats2 gwas_t2a_cc.txt		default --init_h4 80: stops at the initial coloc when H4 is high
+sig_t2a_t2b_condssize	signal	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --cond_ssize		
+sig_t2a_t2b_outcond	signal	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --out_cond		
+sig_t2a_t2b_verbose	signal	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --verbose		
+sig_t2a_t2b_condssize_verbose	signal	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --cond_ssize --verbose		
+sig_t3a_t3b_condssize	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --cond_ssize		
+sig_t3a_t3b_outcond	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+sig_t3a_t3b_verbose	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --verbose		
+sig_t3a_t3b_condssize_verbose	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --cond_ssize --verbose		
+sig_t6a_t6b_condssize	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --cond_ssize		
+sig_t6a_t6b_outcond	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --out_cond		
+sig_t6a_t6b_verbose	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --verbose		
+sig_t6a_t6b_condssize_verbose	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --cond_ssize --verbose		
+sig_t1a_t1c_condssize	signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --cond_ssize		
+sig_t1a_t1c_outcond	signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		
+sig_t1a_t1c_verbose	signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --verbose		
+sig_t1a_t1c_condssize_verbose	signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --cond_ssize --verbose		
+sig_t3a_t0_condssize	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --cond_ssize		
+sig_t3a_t0_outcond	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		
+sig_t3a_t0_verbose	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --verbose		
+sig_t3a_t0_condssize_verbose	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --cond_ssize --verbose		
+sig_t0_t3a_condssize	signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --cond_ssize		
+sig_t0_t3a_outcond	signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		
+sig_t0_t3a_verbose	signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --verbose		
+sig_t0_t3a_condssize_verbose	signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --cond_ssize --verbose		
+sig_thuge_thuge2_condssize	signal	--bfile panel --sum_stats1 gwas_thuge.txt --sum_stats2 gwas_thuge2.txt --init_h4 100 --cond_ssize		
+sig_thuge_thuge2_outcond	signal	--bfile panel --sum_stats1 gwas_thuge.txt --sum_stats2 gwas_thuge2.txt --init_h4 100 --out_cond		
+sig_thuge_thuge2_verbose	signal	--bfile panel --sum_stats1 gwas_thuge.txt --sum_stats2 gwas_thuge2.txt --init_h4 100 --verbose		
+sig_thuge_thuge2_condssize_verbose	signal	--bfile panel --sum_stats1 gwas_thuge.txt --sum_stats2 gwas_thuge2.txt --init_h4 100 --cond_ssize --verbose		
+sig_t6a_t6b_topsnp2	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		--top_snp reached
+sig_t3a_t3b_topsnp1	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 1 --out_cond		--top_snp 1: one signal each
+sig_t6a_t6b_topsnp5	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 5		
+sig_t6a_t6b_pc1e12	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --p_cutoff 1e-12		
+sig_t6a_t6b_pc1e-3	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --p_cutoff 1e-3 --out_cond		
+coll_tcoll_x_t2b_x_c0.9	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.9 --out_cond		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll_x_t2b_x_c0.99	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.99		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll_x_t2b_x_c0.5	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.5		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll_x_t2b_x_c0.1	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.1		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll_x_t2b_x_c0.8	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll_x_t2b_x_c0.95	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.95		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_t2a_x_tcoll_x_c0.9	collinear	--bfile panel_x --sum_stats1 gwas_t2a_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.9 --out_cond		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_t2a_x_tcoll_x_c0.99	collinear	--bfile panel_x --sum_stats1 gwas_t2a_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.99		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_t2a_x_tcoll_x_c0.5	collinear	--bfile panel_x --sum_stats1 gwas_t2a_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_t2a_x_tcoll_x_c0.1	collinear	--bfile panel_x --sum_stats1 gwas_t2a_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.1		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_t2a_x_tcoll_x_c0.8	collinear	--bfile panel_x --sum_stats1 gwas_t2a_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.8		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_t2a_x_tcoll_x_c0.95	collinear	--bfile panel_x --sum_stats1 gwas_t2a_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.95		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll_x_tcoll_x_c0.9	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.9 --out_cond		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll_x_tcoll_x_c0.99	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.99		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll_x_tcoll_x_c0.5	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll_x_tcoll_x_c0.1	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.1		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll_x_tcoll_x_c0.8	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.8		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll_x_tcoll_x_c0.95	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.95		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_t2a_x_t2b_x_c0.9	collinear	--bfile panel_x --sum_stats1 gwas_t2a_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.9 --out_cond		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_t2a_x_t2b_x_c0.99	collinear	--bfile panel_x --sum_stats1 gwas_t2a_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.99		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_t2a_x_t2b_x_c0.5	collinear	--bfile panel_x --sum_stats1 gwas_t2a_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.5		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_t2a_x_t2b_x_c0.1	collinear	--bfile panel_x --sum_stats1 gwas_t2a_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.1		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_t2a_x_t2b_x_c0.8	collinear	--bfile panel_x --sum_stats1 gwas_t2a_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_t2a_x_t2b_x_c0.95	collinear	--bfile panel_x --sum_stats1 gwas_t2a_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.95		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll2_x_tcoll_x_c0.9	collinear	--bfile panel_x --sum_stats1 gwas_tcoll2_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.9 --out_cond		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll2_x_tcoll_x_c0.99	collinear	--bfile panel_x --sum_stats1 gwas_tcoll2_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.99		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll2_x_tcoll_x_c0.5	collinear	--bfile panel_x --sum_stats1 gwas_tcoll2_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll2_x_tcoll_x_c0.1	collinear	--bfile panel_x --sum_stats1 gwas_tcoll2_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.1		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll2_x_tcoll_x_c0.8	collinear	--bfile panel_x --sum_stats1 gwas_tcoll2_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.8		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll2_x_tcoll_x_c0.95	collinear	--bfile panel_x --sum_stats1 gwas_tcoll2_x.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.95		near-copies of lead variants in the panel (r2 about 1, .96, .9, .8, .6); the summary statistics see them as independent signals
+coll_tcoll_t0_c0.9	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.9		
+coll_t0_tcoll_c0.9	collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.9		
+coll_tcoll_t0_c0.5	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		
+coll_t0_tcoll_c0.5	collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		
+coll_tcoll_t0_c0.99	collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99		
+coll_t0_tcoll_c0.99	collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.99		
+coll_no_failure_panel	collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		the summary statistics without the extra variants, on the plain panel
+opt_pcut_1e-3	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 1e-3		
+opt_pcut_1e-5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 1e-5		
+opt_pcut_5e-8	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		
+opt_pcut_1e-10	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 1e-10		
+opt_pcut_1e-30	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 1e-30		
+opt_pcut_1e-100	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 1e-100		
+opt_pcut_0.01	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 0.01 --top_snp 3		
+opt_pcut_0.05	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 0.05 --top_snp 3		
+opt_pcut_0.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 0.5 --top_snp 3		
+opt_pcut_1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 1 --top_snp 3		
+opt_pcut_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 0		
+opt_pcut_-1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff -1		
+opt_pcut_1e-400	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 1e-400		
+opt_pcut1_1e-3	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 1e-3		
+opt_pcut2_1e-3	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff2 1e-3		
+opt_pcut1_1e-12	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 1e-12		
+opt_pcut2_1e-12	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff2 1e-12		
+opt_pcut1_0.01	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		
+opt_pcut2_0.01	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff2 0.01 --top_snp 3		
+opt_pcut1_pcut2	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 1e-3 --p_cutoff2 1e-12		
+opt_pcut2_pcut1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff2 1e-3 --p_cutoff1 1e-12		
+opt_pcut_then_pcut1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 1e-3 --p_cutoff1 1e-12		
+opt_pcut1_then_pcut	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 1e-12 --p_cutoff 1e-3		
+opt_pcut_twice	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 1e-3 --p_cutoff 1e-12		
+opt_top_1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 1		
+opt_top_2	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 2		
+opt_top_3	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 3		
+opt_top_5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 5		
+opt_top_10	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 10		
+opt_top_10000	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 10000		
+opt_top_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 0		
+opt_top_-5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp -5		
+opt_top_1e6	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 1e6		
+opt_top_2.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 2.5		
+opt_ldwin_1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window 1		
+opt_ldwin_5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window 5		
+opt_ldwin_10	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window 10		
+opt_ldwin_20	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window 20		
+opt_ldwin_50	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window 50		
+opt_ldwin_100	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window 100		
+opt_ldwin_10000	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window 10000		
+opt_ldwin_20000	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window 20000		
+opt_ldwin_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window 0		
+opt_ldwin_-3	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window -3		
+opt_ldwin_2.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window 2.5		
+opt_ldwin_1e3	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window 1e3		
+opt_coll_0.01	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 0.01		
+opt_coll_0.1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 0.1		
+opt_coll_0.3	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 0.3		
+opt_coll_0.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 0.5		
+opt_coll_0.7	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 0.7		
+opt_coll_0.9	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 0.9		
+opt_coll_0.99	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 0.99		
+opt_coll_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 0		
+opt_coll_1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1		
+opt_coll_1.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		
+opt_coll_-2	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear -2		
+opt_coll_0.995	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 0.995		
+opt_maf_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0		
+opt_maf_0.01	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.01		
+opt_maf_0.05	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.05		
+opt_maf_0.1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		
+opt_maf_0.15	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.15		
+opt_maf_0.2	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.2		
+opt_maf_0.3	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.3		
+opt_maf_0.4	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.4		
+opt_maf_0.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.5		
+opt_maf_0.6	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.6		
+opt_maf_-1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf -1		
+opt_maf_0.125	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.125		
+opt_maf_0.0999	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.0999		
+opt_maf_0.1001	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1001		
+opt_freqthr_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0		
+opt_freqthr_0.05	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.05		
+opt_freqthr_0.2	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		
+opt_freqthr_0.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.5		
+opt_freqthr_1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		
+opt_freqthr_1.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1.5		
+opt_freqthr_-1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold -1		
+opt_inith4_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 0		
+opt_inith4_10	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 10		
+opt_inith4_50	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50		
+opt_inith4_80	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 80		
+opt_inith4_99	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 99		
+opt_inith4_100	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+opt_inith4_-5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 -5		
+opt_inith4_150	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 150		
+opt_inith4_1e-3	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 1e-3		
+opt_pp_1e-4_1e-4_1e-5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --coloc_pp 1e-4 1e-4 1e-5		
+opt_pp_1e-3_1e-3_1e-4	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --coloc_pp 1e-3 1e-3 1e-4		
+opt_pp_1e-2_1e-2_1e-3	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --coloc_pp 1e-2 1e-2 1e-3		
+opt_pp_0.5_0.5_0.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --coloc_pp 0.5 0.5 0.5		
+opt_pp_1_1_1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --coloc_pp 1 1 1		
+opt_pp_0_0_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --coloc_pp 0 0 0		
+opt_pp_1e-60_1e-60_1e-60	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --coloc_pp 1e-60 1e-60 1e-60		
+opt_pp_-1_-1_-1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --coloc_pp -1 -1 -1		
+opt_pp_2_2_2	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --coloc_pp 2 2 2		
+opt_pp_1e-4_1e-5_1e-6	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --coloc_pp 1e-4 1e-5 1e-6		
+opt_pp_1e-6_1e-4_1e-4	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --coloc_pp 1e-6 1e-4 1e-4		
+opt_n1_100	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 100		
+opt_n2_100	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2 100		
+opt_n1_1000	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 1000		
+opt_n2_1000	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2 1000		
+opt_n1_3000	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 3000		
+opt_n2_3000	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2 3000		
+opt_n1_10000	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 10000		
+opt_n2_10000	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2 10000		
+opt_n1_5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 5		
+opt_n2_5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2 5		
+opt_n1_2	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 2		
+opt_n2_2	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2 2		
+opt_n1_1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 1		
+opt_n2_1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2 1		
+opt_n1_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 0		
+opt_n2_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2 0		
+opt_n1_-1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 -1		
+opt_n2_-1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2 -1		
+opt_n1_30.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 30.5		
+opt_n2_30.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2 30.5		
+opt_n1_n2	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 500 --n2 800		
+opt_n1case_100	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 100		
+opt_n2case_100	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2_case 100		
+opt_n1case_n1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 1000 --n1_case 200		
+opt_n2case_n2	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2 1000 --n2_case 400		
+opt_ncase_all	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 1000 --n1_case 200 --n2 1500 --n2_case 500		
+opt_n1case_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		
+opt_n1case_big	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 100 --n1_case 5000		
+opt_n1case_neg	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case -5		
+opt_pve1_0.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 0.5		
+opt_pve2_0.5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve2 0.5		
+opt_pve1_1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 1		
+opt_pve2_1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve2 1		
+opt_pve1_5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 5		
+opt_pve2_5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve2 5		
+opt_pve1_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 0		
+opt_pve2_0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve2 0		
+opt_pve1_-1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 -1		
+opt_pve2_-1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve2 -1		
+opt_pve1_0.01	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 0.01		
+opt_pve2_0.01	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve2 0.01		
+opt_pve1_100	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 100		
+opt_pve2_100	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve2 100		
+opt_pve1_1e-5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 1e-5		
+opt_pve2_1e-5	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve2 1e-5		
+opt_pve_both	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 2 --pve2 3		
+opt_pvefile1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file1 pve_full.txt		
+opt_pvefile2	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file2 pve_full.txt		
+opt_pvefile_both	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file1 pve_full.txt --pve_file2 pve_small.txt		
+opt_pvefile_small	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file1 pve_small.txt		
+opt_pvefile_odd	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file1 pve_odd.txt		
+opt_pvefile_nan	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file1 pve_nan.txt		
+opt_pvefile_empty	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file1 pve_empty.txt		
+opt_pvefile_notable	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file1 pve_notable.txt		
+opt_pvefile_missing	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file1 no_such_file.txt		
+opt_pve_and_file	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 2 --pve_file1 pve_full.txt		
+opt_pvefile_cc	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file2 pve_full.txt --n2 1000 --n2_case 300		
+opt_condssize	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --cond_ssize		
+opt_outcond	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+opt_verbose	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --verbose		
+opt_verbose_outcond	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --verbose --out_cond		
+opt_chr1	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 1		
+opt_chr2	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 2		
+opt_chr0	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 0		
+opt_chr23	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 23		
+opt_chr24	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 24		
+opt_chr_neg	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr -3		
+opt_chr_big	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 70000		
+opt_pairwise	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pairwise		
+opt_log_named	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --log mylog		
+opt_out_named	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out myout		
+opt_out_named_log_named	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out myout --log mylog		
+opt_repeat_maf	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.2 --maf 0.05		
+opt_defaults_only	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt		
+opt_phen_aliases	option	--bfile panel --phen1_file gwas_t3a.txt --phen2_file gwas_t3b.txt --init_h4 100		
+opt_arg_order_1	option	--init_h4 100 --sum_stats2 gwas_t3b.txt --sum_stats1 gwas_t3a.txt --bfile panel		
+opt_bfile_suffix	option	--bfile panel.bfile --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		'.bfile' is stripped only when 6 characters are compared with 5 (never true)
+opt_bfile_ends_bed	option	--bfile panel.bed --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+opt_bfile_dot_slash	option	--bfile ./panel --sum_stats1 ./gwas_t3a.txt --sum_stats2 ./gwas_t3b.txt --init_h4 100		
+opt_log_nested	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --log sub_dir_missing/lg		log in a folder that does not exist: the original falls back to pwcoco_log.txt
+opt_out_nested	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out sub_dir_missing/res		output in a folder that does not exist
+opt_out_append	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100	prior.coloc:res.coloc	an earlier res.coloc with a header
+opt_out_append_noheader	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100	prior_noheader.coloc:res.coloc	an earlier res.coloc without a header
+opt_out_append_empty	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100	prior_empty.coloc:res.coloc	an earlier empty res.coloc
+opt_out_included_exists	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100	prior.included:res.gwas_t3a.txt.included	an earlier .included file is overwritten
+opt_out_append_early_stop	option	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt	prior.coloc:res.coloc	early stop: the initial coloc row is appended
+opt_log_exists	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100	prior.included:log.txt	an earlier log.txt: the log is appended to
+opt_out_empty	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out ''		
+opt_log_empty	option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --log ''		
+threads_1	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads 1		as given (also at 1 and 8 in every other case)
+threads_2	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads 2		as given (also at 1 and 8 in every other case)
+threads_3	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads 3		as given (also at 1 and 8 in every other case)
+threads_4	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads 4		as given (also at 1 and 8 in every other case)
+threads_8	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads 8		as given (also at 1 and 8 in every other case)
+threads_16	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads 16		as given (also at 1 and 8 in every other case)
+threads_odd_0	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads 0		
+threads_odd_-1	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads -1		
+threads_odd_abc	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads abc		
+threads_odd_1.5	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads 1.5		
+threads_odd_1000	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads 1000		
+threads_odd_empty	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads		
+threads_default_no_option	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		no --threads: default 8; run exactly as given
+combo_00	combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.05 --maf 0.2		
+combo_01	combination	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --ld_window 30 --init_h4 50 --p_cutoff2 1e-12		
+combo_02	combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --top_snp 2 --verbose		
+combo_03	combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		
+combo_04	combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		
+combo_05	combination	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 95 --verbose --threads 3 --ld_window 80 --ld_window 30		
+combo_06	combination	--bfile panel_miss --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --coloc_pp 1e-3 1e-3 1e-4 --ld_window 80 --init_h4 50 --init_h4 95		
+combo_07	combination	--bfile panel_chr2 --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --ld_window 30 --ld_window 80 --threads 3		
+combo_08	combination	--bfile panel_miss --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --cond_ssize --collinear 0.99		
+combo_09	combination	--bfile panel_miss --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --verbose --threads 3 --chr 1 --p_cutoff1 1e-6		
+combo_10	combination	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --p_cutoff2 1e-12		
+combo_11	combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		
+combo_12	combination	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --maf 0.05 --threads 3 --out_cond		
+combo_13	combination	--bfile panel_chr2 --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --chr 1 --verbose --collinear 0.99 --coloc_pp 1e-3 1e-3 1e-4		
+combo_14	combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --pve1 2 --top_snp 2 --n2 2000		
+combo_15	combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --maf 0.05 --threads 3		
+combo_16	combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		
+combo_17	combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --freq_threshold 0.1 --verbose --coloc_pp 1e-3 1e-3 1e-4		
+combo_18	combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		
+combo_19	combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --ld_window 80 --init_h4 95 --cond_ssize		
+combo_20	combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --collinear 0.5 --threads 3 --cond_ssize		
+combo_21	combination	--bfile panel_miss --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --collinear 0.5 --ld_window 80 --ld_window 30 --n1 1000 --pve1 2		
+combo_22	combination	--bfile panel_chr2 --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --ld_window 80 --n2 2000 --cond_ssize --p_cutoff1 1e-6		
+combo_23	combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --n1 1000 --top_snp 2		
+combo_24	combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 2 --cond_ssize		
+combo_25	combination	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --chr 1 --threads 3 --freq_threshold 0.1 --pve2 3		
+combo_26	combination	--bfile panel_chr2 --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --out_cond --chr 1		
+combo_27	combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --maf 0.2 --init_h4 50 --pve1 2 --coloc_pp 1e-3 1e-3 1e-4		
+combo_28	combination	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --threads 3 --out_cond --coloc_pp 1e-3 1e-3 1e-4 --ld_window 30 --cond_ssize		
+combo_29	combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 4 --freq_threshold 0.1 --n1 1000		
+combo_30	combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		
+combo_31	combination	--bfile panel_miss --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 4 --collinear 0.99		
+combo_32	combination	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --freq_threshold 0.1 --p_cutoff1 1e-6 --ld_window 30 --init_h4 50 --n2 2000		
+combo_33	combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --top_snp 2 --init_h4 95 --n1 1000		
+combo_34	combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 2 --chr 1 --ld_window 80 --p_cutoff 1e-10		
+combo_35	combination	--bfile panel --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --ld_window 80 --out_cond --cond_ssize --freq_threshold 0.1		
+combo_36	combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --n2 2000 --threads 3 --collinear 0.99 --p_cutoff2 1e-12 --cond_ssize		
+combo_37	combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --verbose --collinear 0.5 --top_snp 2 --maf 0.2		
+combo_38	combination	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 2 --ld_window 80 --collinear 0.99 --threads 3 --verbose		
+combo_39	combination	--bfile panel_miss --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --collinear 0.99 --threads 3 --freq_threshold 0.1 --init_h4 50		
+combo_everything	combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 1e-6 --p_cutoff2 1e-8 --top_snp 3 --ld_window 100 --collinear 0.8 --maf 0.05 --freq_threshold 0.15 --coloc_pp 1e-3 1e-3 1e-4 --n1 2000 --n2 2500 --pve1 2 --pve2 2.5 --cond_ssize --verbose --chr 1 --log lg --out o2		
+al_flip_some_b	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100		
+al_flip_some_a	alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+al_flip_some_both	alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		both flipped: the second match overwrites ref_A (bug 2), --out_cond shows it
+al_flip_all_b	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_flip_all_b.txt --init_h4 100		
+al_flip_all_a	alleles	--bfile panel --sum_stats1 al_flip_all_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+al_flip_all_both	alleles	--bfile panel --sum_stats1 al_flip_all_a.txt --sum_stats2 al_flip_all_b.txt --init_h4 100 --out_cond		both flipped: the second match overwrites ref_A (bug 2), --out_cond shows it
+al_flip_leads_b	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_flip_leads_b.txt --init_h4 100		
+al_flip_leads_a	alleles	--bfile panel --sum_stats1 al_flip_leads_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+al_flip_leads_both	alleles	--bfile panel --sum_stats1 al_flip_leads_a.txt --sum_stats2 al_flip_leads_b.txt --init_h4 100 --out_cond		both flipped: the second match overwrites ref_A (bug 2), --out_cond shows it
+al_flip_b_outcond	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		
+al_flip_a_outcond	alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+al_flip_a_b_differ_outcond	alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_leads_b.txt --init_h4 100 --out_cond		bug 2: the .cojo refA column and LD r of data set 1 follow data set 2's alleles
+al_swap_no_beta	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_swap_no_beta.txt --init_h4 100 --out_cond		
+al_mismatch	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch.txt --init_h4 100 --out_cond		
+al_mismatch_one	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		
+al_strand_flip	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_strand_flip.txt --init_h4 100 --out_cond		
+al_indel	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		
+al_same	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		
+al_multi	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_multi.txt --init_h4 100 --out_cond		
+al_numeric	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		
+al_missing_a2	alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_missing_a2.txt --init_h4 100 --out_cond		
+fq_shift_a_thr0.2	frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2 --verbose		
+fq_shift_a_thr0.1	frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		
+fq_shift_a_thr0.3	frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		
+fq_shift_a_thr0.19	frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.19 --verbose		
+fq_shift_a_thr0	frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0		
+fq_shift_a_thr1	frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		
+fq_shift_a_default	frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+fq_shift_b_thr0.2	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.2 --verbose		
+fq_shift_b_thr0.1	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		
+fq_shift_b_thr0.3	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.3		
+fq_shift_b_thr0.19	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.19 --verbose		
+fq_shift_b_thr0	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0		
+fq_shift_b_thr1	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 1		
+fq_shift_b_default	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100		
+fq_shift_many_a_thr0.2	frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2 --verbose		
+fq_shift_many_a_thr0.1	frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		
+fq_shift_many_a_thr0.3	frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		
+fq_shift_many_a_thr0.19	frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.19 --verbose		
+fq_shift_many_a_thr0	frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0		
+fq_shift_many_a_thr1	frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		
+fq_shift_many_a_default	frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+fq_shift_many_b_thr0.2	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.2 --verbose		
+fq_shift_many_b_thr0.1	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		
+fq_shift_many_b_thr0.3	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		
+fq_shift_many_b_thr0.19	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.19 --verbose		
+fq_shift_many_b_thr0	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0		
+fq_shift_many_b_thr1	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 1		
+fq_shift_many_b_default	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		
+fq_shift_leads_b_default	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_leads_b.txt --init_h4 100		
+fq_shift_leads_b_verbose	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_leads_b.txt --init_h4 100 --verbose		
+fq_all_half	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_all_half.txt --init_h4 100		
+fq_all_half_a	frequency	--bfile panel --sum_stats1 fq_all_half.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --verbose		
+fq_rare	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_rare.txt --init_h4 100 --maf 0.01		
+maf_edge_0.1	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		panel variants 61 to 66 have A1 counts 100, 101, 99, 900, 899, 901 of 1000
+maf_edge_0.099	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.099		panel variants 61 to 66 have A1 counts 100, 101, 99, 900, 899, 901 of 1000
+maf_edge_0.101	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		panel variants 61 to 66 have A1 counts 100, 101, 99, 900, 899, 901 of 1000
+maf_edge_0.9	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.9		panel variants 61 to 66 have A1 counts 100, 101, 99, 900, 899, 901 of 1000
+maf_edge_0.0999	frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.0999		panel variants 61 to 66 have A1 counts 100, 101, 99, 900, 899, 901 of 1000
+panel_miss_pair	panel	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+panel_miss_pair_small_sig	panel	--bfile panel_miss --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		
+panel_mono_pair	panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+panel_mono_pair_small_sig	panel	--bfile panel_mono --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		
+panel_x_pair	panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+panel_x_pair_small_sig	panel	--bfile panel_x --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		
+panel_few_pair	panel	--bfile panel_few --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+panel_few_pair_small_sig	panel	--bfile panel_few --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		
+panel_n3_pair	panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+panel_n3_pair_small_sig	panel	--bfile panel_n3 --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		
+panel_chr2_pair	panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+panel_chr2_pair_small_sig	panel	--bfile panel_chr2 --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		
+panel_chrx_pair	panel	--bfile panel_chrx --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+panel_chrx_pair_small_sig	panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		
+panel_dupnames_pair	panel	--bfile panel_dupnames --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+panel_dupnames_pair_small_sig	panel	--bfile panel_dupnames --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		
+panel_crlf_pair	panel	--bfile panel_crlf --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+panel_crlf_pair_small_sig	panel	--bfile panel_crlf --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		
+panel_spaces_pair	panel	--bfile panel_spaces --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+panel_spaces_pair_small_sig	panel	--bfile panel_spaces --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		
+panel_famlong_pair	panel	--bfile panel_famlong --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		
+panel_famlong_pair_small_sig	panel	--bfile panel_famlong --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		
+panel_chr2_chr1	panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 1		
+panel_chr2_chr2	panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 2		
+panel_chr2_chr23	panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 23		
+panel_chr2_chr24	panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 24		
+panel_chr2_chr1_maf	panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 1 --maf 0.2		
+panel_chrx_chr1	panel	--bfile panel_chrx --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 1		
+panel_chrx_chr2	panel	--bfile panel_chrx --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 2		
+panel_chrx_chr23	panel	--bfile panel_chrx --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 23		
+panel_chrx_chr24	panel	--bfile panel_chrx --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 24		
+panel_chrx_chr1_maf	panel	--bfile panel_chrx --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 1 --maf 0.2		
+panel_miss_maf0	panel	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0		
+panel_mono_maf0	panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0 --out_cond		monomorphic variants kept: maf 0 drops f <= 0
+panel_mono_maf0_outcond_verbose	panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0 --verbose		
+panel_few_maf0	panel	--bfile panel_few --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0		
+panelbad_trunc	panel_failure	--bfile panel_trunc --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+panelbad_trunc_default_h4	panel_failure	--bfile panel_trunc --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		stops at the initial coloc before the panel is read
+panelbad_badmagic	panel_failure	--bfile panel_badmagic --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+panelbad_badmagic_default_h4	panel_failure	--bfile panel_badmagic --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		stops at the initial coloc before the panel is read
+panelbad_emptybed	panel_failure	--bfile panel_emptybed --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+panelbad_emptybed_default_h4	panel_failure	--bfile panel_emptybed --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		stops at the initial coloc before the panel is read
+panelbad_bim5	panel_failure	--bfile panel_bim5 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+panelbad_bim5_default_h4	panel_failure	--bfile panel_bim5 --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		stops at the initial coloc before the panel is read
+panelbad_bimnoallele	panel_failure	--bfile panel_bimnoallele --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+panelbad_bimnoallele_default_h4	panel_failure	--bfile panel_bimnoallele --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		stops at the initial coloc before the panel is read
+panelbad_bimbad	panel_failure	--bfile panel_bimbad --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+panelbad_bimbad_default_h4	panel_failure	--bfile panel_bimbad --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		stops at the initial coloc before the panel is read
+panelbad_famshort	panel_failure	--bfile panel_famshort --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+panelbad_famshort_default_h4	panel_failure	--bfile panel_famshort --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		stops at the initial coloc before the panel is read
+panelbad_nobed	panel_failure	--bfile panel_nobed --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+panelbad_nobed_default_h4	panel_failure	--bfile panel_nobed --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		stops at the initial coloc before the panel is read
+panelbad_nobim	panel_failure	--bfile panel_nobim --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+panelbad_nobim_default_h4	panel_failure	--bfile panel_nobim --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		stops at the initial coloc before the panel is read
+panelbad_nofam	panel_failure	--bfile panel_nofam --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+panelbad_nofam_default_h4	panel_failure	--bfile panel_nofam --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		stops at the initial coloc before the panel is read
+panelbad_nothere	panel_failure	--bfile panel_nothere --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+panelbad_nothere_default_h4	panel_failure	--bfile panel_nothere --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		stops at the initial coloc before the panel is read
+panelbad_crlf_maf0	panel	--bfile panel_crlf --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0		
+inp_dup_first_wins_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 dup_first_wins.txt --init_h4 100		
+inp_dup_lead_dup_a1_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 dup_lead_dup_a1.txt --init_h4 100		
+inp_dup_rows_other_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 dup_rows_other.txt --init_h4 100		
+inp_dup_rows_other_a	input	--bfile panel --sum_stats1 dup_rows_other.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_dup_rows_same_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 dup_rows_same.txt --init_h4 100		
+inp_fmt_4cols_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_4cols.txt --init_h4 100		
+inp_fmt_4cols_a	input	--bfile panel --sum_stats1 fmt_4cols.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_6cols_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_6cols.txt --init_h4 100		
+inp_fmt_6cols_a	input	--bfile panel --sum_stats1 fmt_6cols.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_7cols_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_7cols.txt --init_h4 100		
+inp_fmt_7cols_a	input	--bfile panel --sum_stats1 fmt_7cols.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_blank_end_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_blank_end.txt --init_h4 100		
+inp_fmt_blank_end_a	input	--bfile panel --sum_stats1 fmt_blank_end.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_blank_mid_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_blank_mid.txt --init_h4 100		
+inp_fmt_blank_mid_a	input	--bfile panel --sum_stats1 fmt_blank_mid.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_blank_spaces_line_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_blank_spaces_line.txt --init_h4 100		
+inp_fmt_blank_spaces_line_a	input	--bfile panel --sum_stats1 fmt_blank_spaces_line.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_comma_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_comma.txt --init_h4 100		
+inp_fmt_comma_a	input	--bfile panel --sum_stats1 fmt_comma.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_cr_only_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_cr_only.txt --init_h4 100		
+inp_fmt_cr_only_a	input	--bfile panel --sum_stats1 fmt_cr_only.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_crlf_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_crlf.txt --init_h4 100		
+inp_fmt_crlf_a	input	--bfile panel --sum_stats1 fmt_crlf.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_empty_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_empty.txt --init_h4 100		
+inp_fmt_empty_a	input	--bfile panel --sum_stats1 fmt_empty.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_extra_cols_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_extra_cols.txt --init_h4 100		
+inp_fmt_extra_cols_a	input	--bfile panel --sum_stats1 fmt_extra_cols.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_garbage_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_garbage.txt --init_h4 100		
+inp_fmt_garbage_a	input	--bfile panel --sum_stats1 fmt_garbage.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_header_lower_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		
+inp_fmt_header_lower_a	input	--bfile panel --sum_stats1 fmt_header_lower.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_header_mid_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_mid.txt --init_h4 100		
+inp_fmt_header_mid_a	input	--bfile panel --sum_stats1 fmt_header_mid.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_header_only_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_only.txt --init_h4 100		
+inp_fmt_header_only_a	input	--bfile panel --sum_stats1 fmt_header_only.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_header_other_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_other.txt --init_h4 100		
+inp_fmt_header_other_a	input	--bfile panel --sum_stats1 fmt_header_other.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_header_snp_elsewhere_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_snp_elsewhere.txt --init_h4 100		
+inp_fmt_header_snp_elsewhere_a	input	--bfile panel --sum_stats1 fmt_header_snp_elsewhere.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_header_twice_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_twice.txt --init_h4 100		
+inp_fmt_header_twice_a	input	--bfile panel --sum_stats1 fmt_header_twice.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_leading_tab_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_leading_tab.txt --init_h4 100		
+inp_fmt_leading_tab_a	input	--bfile panel --sum_stats1 fmt_leading_tab.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_long_names_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_long_names.txt --init_h4 100		
+inp_fmt_long_names_a	input	--bfile panel --sum_stats1 fmt_long_names.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_mixed_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_mixed.txt --init_h4 100		
+inp_fmt_mixed_a	input	--bfile panel --sum_stats1 fmt_mixed.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_nine_cols_all_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_nine_cols_all.txt --init_h4 100		
+inp_fmt_nine_cols_all_a	input	--bfile panel --sum_stats1 fmt_nine_cols_all.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_nine_cols_gtn_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_nine_cols_gtn.txt --init_h4 100		
+inp_fmt_nine_cols_gtn_a	input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_nine_cols_some_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_nine_cols_some.txt --init_h4 100		
+inp_fmt_nine_cols_some_a	input	--bfile panel --sum_stats1 fmt_nine_cols_some.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_nine_cols_zero_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_nine_cols_zero.txt --init_h4 100		
+inp_fmt_nine_cols_zero_a	input	--bfile panel --sum_stats1 fmt_nine_cols_zero.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_no_delim_line_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_no_delim_line.txt --init_h4 100		
+inp_fmt_no_delim_line_a	input	--bfile panel --sum_stats1 fmt_no_delim_line.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_no_final_newline_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_no_final_newline.txt --init_h4 100		
+inp_fmt_no_final_newline_a	input	--bfile panel --sum_stats1 fmt_no_final_newline.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_noheader_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_noheader.txt --init_h4 100		
+inp_fmt_noheader_a	input	--bfile panel --sum_stats1 fmt_noheader.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_one_col_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_one_col.txt --init_h4 100		
+inp_fmt_one_col_a	input	--bfile panel --sum_stats1 fmt_one_col.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_one_row_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_one_row.txt --init_h4 100		
+inp_fmt_one_row_a	input	--bfile panel --sum_stats1 fmt_one_row.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_quoted_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_quoted.txt --init_h4 100		
+inp_fmt_quoted_a	input	--bfile panel --sum_stats1 fmt_quoted.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_sci_notation_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_sci_notation.txt --init_h4 100		
+inp_fmt_sci_notation_a	input	--bfile panel --sum_stats1 fmt_sci_notation.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_semicolon_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_semicolon.txt --init_h4 100		
+inp_fmt_semicolon_a	input	--bfile panel --sum_stats1 fmt_semicolon.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_space_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_space.txt --init_h4 100		
+inp_fmt_space_a	input	--bfile panel --sum_stats1 fmt_space.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_tab_space_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_tab_space.txt --init_h4 100		
+inp_fmt_tab_space_a	input	--bfile panel --sum_stats1 fmt_tab_space.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_trailing_tab_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_trailing_tab.txt --init_h4 100		
+inp_fmt_trailing_tab_a	input	--bfile panel --sum_stats1 fmt_trailing_tab.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_two_rows_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_two_rows.txt --init_h4 100		
+inp_fmt_two_rows_a	input	--bfile panel --sum_stats1 fmt_two_rows.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_two_spaces_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_two_spaces.txt --init_h4 100		
+inp_fmt_two_spaces_a	input	--bfile panel --sum_stats1 fmt_two_spaces.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_upper_alleles_mixed_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		
+inp_fmt_upper_alleles_mixed_a	input	--bfile panel --sum_stats1 fmt_upper_alleles_mixed.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_fmt_utf8_bom_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_utf8_bom.txt --init_h4 100		
+inp_fmt_utf8_bom_a	input	--bfile panel --sum_stats1 fmt_utf8_bom.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_in_A1_dot_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_A1_dot.txt --init_h4 100		
+inp_in_A1_dot_a	input	--bfile panel --sum_stats1 in_A1_dot.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_in_A1_empty_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_A1_empty.txt --init_h4 100		
+inp_in_A1_na_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_A1_na.txt --init_h4 100		
+inp_in_A1_na_a	input	--bfile panel --sum_stats1 in_A1_na.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_in_A2_dot_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_A2_dot.txt --init_h4 100		
+inp_in_A2_empty_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_A2_empty.txt --init_h4 100		
+inp_in_A2_na_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_A2_na.txt --init_h4 100		
+inp_in_SNP_dot_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_SNP_dot.txt --init_h4 100		
+inp_in_SNP_empty_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_SNP_empty.txt --init_h4 100		
+inp_in_SNP_na_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_SNP_na.txt --init_h4 100		
+inp_in_beta_dot_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_beta_dot.txt --init_h4 100		
+inp_in_beta_empty_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_beta_empty.txt --init_h4 100		
+inp_in_beta_na_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_beta_na.txt --init_h4 100		
+inp_in_freq_dot_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_freq_dot.txt --init_h4 100		
+inp_in_freq_empty_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_freq_empty.txt --init_h4 100		
+inp_in_freq_na_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_freq_na.txt --init_h4 100		
+inp_in_n_dot_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_n_dot.txt --init_h4 100		
+inp_in_n_empty_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_n_empty.txt --init_h4 100		
+inp_in_n_empty_a	input	--bfile panel --sum_stats1 in_n_empty.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_in_n_na_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_n_na.txt --init_h4 100		
+inp_in_p_dot_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_p_dot.txt --init_h4 100		
+inp_in_p_empty_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_p_empty.txt --init_h4 100		
+inp_in_p_na_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_p_na.txt --init_h4 100		
+inp_in_se_dot_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_se_dot.txt --init_h4 100		
+inp_in_se_dot_a	input	--bfile panel --sum_stats1 in_se_dot.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_in_se_empty_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_se_empty.txt --init_h4 100		
+inp_in_se_na_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 in_se_na.txt --init_h4 100		
+inp_in_se_na_a	input	--bfile panel --sum_stats1 in_se_na.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_nm_a_sub_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_a_sub.txt --init_h4 100		
+inp_nm_b_sub_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_b_sub.txt --init_h4 100		
+inp_nm_b_sub_a	input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_nm_case_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_case.txt --init_h4 100		
+inp_nm_case_a	input	--bfile panel --sum_stats1 nm_case.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_nm_extra_not_in_panel_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_extra_not_in_panel.txt --init_h4 100		
+inp_nm_few_common_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_few_common.txt --init_h4 100		
+inp_nm_few_common_a	input	--bfile panel --sum_stats1 nm_few_common.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_nm_half_missing_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_half_missing.txt --init_h4 100		
+inp_nm_in_both_equal_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_in_both_equal.txt --init_h4 100		
+inp_nm_none_common_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_none_common.txt --init_h4 100		
+inp_nm_numeric_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_numeric.txt --init_h4 100		
+inp_nm_one_common_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_one_common.txt --init_h4 100		
+inp_nm_one_common_a	input	--bfile panel --sum_stats1 nm_one_common.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_nm_prefix_changed_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_prefix_changed.txt --init_h4 100		
+inp_nm_sorted_random_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_sorted_random.txt --init_h4 100		
+inp_nm_sorted_random_a	input	--bfile panel --sum_stats1 nm_sorted_random.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_nm_sorted_reverse_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_sorted_reverse.txt --init_h4 100		
+inp_nm_sorted_reverse_a	input	--bfile panel --sum_stats1 nm_sorted_reverse.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_nm_space_in_name_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nm_space_in_name.txt --init_h4 100		
+inp_num_beta_big400_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_big400.txt --init_h4 100		
+inp_num_beta_big400_a	input	--bfile panel --sum_stats1 num_beta_big400.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_beta_d_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_d.txt --init_h4 100		
+inp_num_beta_d_a	input	--bfile panel --sum_stats1 num_beta_d.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_beta_dotonly_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_dotonly.txt --init_h4 100		
+inp_num_beta_e400_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_e400.txt --init_h4 100		
+inp_num_beta_hex_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_hex.txt --init_h4 100		
+inp_num_beta_hex_a	input	--bfile panel --sum_stats1 num_beta_hex.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_beta_inf_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_inf.txt --init_h4 100		
+inp_num_beta_minus_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_minus.txt --init_h4 100		
+inp_num_beta_minus_a	input	--bfile panel --sum_stats1 num_beta_minus.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_beta_nan_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_nan.txt --init_h4 100		
+inp_num_beta_neg0_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_neg0.txt --init_h4 100		
+inp_num_beta_ok_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_ok.txt --init_h4 100		
+inp_num_beta_plus_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_plus.txt --init_h4 100		
+inp_num_beta_sp_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_sp.txt --init_h4 100		
+inp_num_beta_trail_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_beta_trail.txt --init_h4 100		
+inp_num_freq_big400_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		
+inp_num_freq_big400_a	input	--bfile panel --sum_stats1 num_freq_big400.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_freq_d_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_d.txt --init_h4 100		
+inp_num_freq_d_a	input	--bfile panel --sum_stats1 num_freq_d.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_freq_dotonly_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_dotonly.txt --init_h4 100		
+inp_num_freq_e400_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_e400.txt --init_h4 100		
+inp_num_freq_hex_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_hex.txt --init_h4 100		
+inp_num_freq_hex_a	input	--bfile panel --sum_stats1 num_freq_hex.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_freq_inf_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_inf.txt --init_h4 100		
+inp_num_freq_minus_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_minus.txt --init_h4 100		
+inp_num_freq_minus_a	input	--bfile panel --sum_stats1 num_freq_minus.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_freq_nan_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_nan.txt --init_h4 100		
+inp_num_freq_neg0_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_neg0.txt --init_h4 100		
+inp_num_freq_ok_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_ok.txt --init_h4 100		
+inp_num_freq_plus_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_plus.txt --init_h4 100		
+inp_num_freq_sp_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_sp.txt --init_h4 100		
+inp_num_freq_trail_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_trail.txt --init_h4 100		
+inp_num_n_big400_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_big400.txt --init_h4 100		
+inp_num_n_d_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_d.txt --init_h4 100		
+inp_num_n_dotonly_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_dotonly.txt --init_h4 100		
+inp_num_n_dotonly_a	input	--bfile panel --sum_stats1 num_n_dotonly.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_n_e400_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_e400.txt --init_h4 100		
+inp_num_n_e400_a	input	--bfile panel --sum_stats1 num_n_e400.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_n_hex_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_hex.txt --init_h4 100		
+inp_num_n_inf_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_inf.txt --init_h4 100		
+inp_num_n_minus_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_minus.txt --init_h4 100		
+inp_num_n_nan_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_nan.txt --init_h4 100		
+inp_num_n_neg0_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_neg0.txt --init_h4 100		
+inp_num_n_ok_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_ok.txt --init_h4 100		
+inp_num_n_plus_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_plus.txt --init_h4 100		
+inp_num_n_sp_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_sp.txt --init_h4 100		
+inp_num_n_trail_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_n_trail.txt --init_h4 100		
+inp_num_n_trail_a	input	--bfile panel --sum_stats1 num_n_trail.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_se_big400_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_big400.txt --init_h4 100		
+inp_num_se_d_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_d.txt --init_h4 100		
+inp_num_se_dotonly_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_dotonly.txt --init_h4 100		
+inp_num_se_e400_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_e400.txt --init_h4 100		
+inp_num_se_hex_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_hex.txt --init_h4 100		
+inp_num_se_inf_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_inf.txt --init_h4 100		
+inp_num_se_inf_a	input	--bfile panel --sum_stats1 num_se_inf.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_se_minus_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_minus.txt --init_h4 100		
+inp_num_se_nan_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_nan.txt --init_h4 100		
+inp_num_se_nan_a	input	--bfile panel --sum_stats1 num_se_nan.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_se_neg0_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_neg0.txt --init_h4 100		
+inp_num_se_neg0_a	input	--bfile panel --sum_stats1 num_se_neg0.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_se_ok_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_ok.txt --init_h4 100		
+inp_num_se_ok_a	input	--bfile panel --sum_stats1 num_se_ok.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_se_plus_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_plus.txt --init_h4 100		
+inp_num_se_plus_a	input	--bfile panel --sum_stats1 num_se_plus.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_se_sp_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_sp.txt --init_h4 100		
+inp_num_se_sp_a	input	--bfile panel --sum_stats1 num_se_sp.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_num_se_trail_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_se_trail.txt --init_h4 100		
+inp_p_all_zero_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 p_all_zero.txt --init_h4 100		
+inp_p_empty_col_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 p_empty_col.txt --init_h4 100		
+inp_p_empty_col_a	input	--bfile panel --sum_stats1 p_empty_col.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_p_wrong_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 p_wrong.txt --init_h4 100		
+inp_val_beta0_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_beta0.txt --init_h4 100		
+inp_val_beta0_a	input	--bfile panel --sum_stats1 val_beta0.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_beta1_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_beta1.txt --init_h4 100		
+inp_val_beta1_a	input	--bfile panel --sum_stats1 val_beta1.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_beta1_float_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_beta1_float.txt --init_h4 100		
+inp_val_beta1_float_a	input	--bfile panel --sum_stats1 val_beta1_float.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_betaneg_huge_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_betaneg_huge.txt --init_h4 100		
+inp_val_betaneg_huge_a	input	--bfile panel --sum_stats1 val_betaneg_huge.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_freq0_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_freq0.txt --init_h4 100		
+inp_val_freq0_a	input	--bfile panel --sum_stats1 val_freq0.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_freq1_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_freq1.txt --init_h4 100		
+inp_val_freq1_a	input	--bfile panel --sum_stats1 val_freq1.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_freq_gt1_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_freq_gt1.txt --init_h4 100		
+inp_val_freq_gt1_a	input	--bfile panel --sum_stats1 val_freq_gt1.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_freq_neg_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_freq_neg.txt --init_h4 100		
+inp_val_freq_neg_a	input	--bfile panel --sum_stats1 val_freq_neg.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_hugez_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_hugez.txt --init_h4 100		
+inp_val_hugez_a	input	--bfile panel --sum_stats1 val_hugez.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_hugez4_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_hugez4.txt --init_h4 100		
+inp_val_hugez4_a	input	--bfile panel --sum_stats1 val_hugez4.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_hugez4_a_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_hugez4_a.txt --init_h4 100		
+inp_val_hugez4_a_a	input	--bfile panel --sum_stats1 val_hugez4_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_lower_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_lower.txt --init_h4 100		
+inp_val_lower_a	input	--bfile panel --sum_stats1 val_lower.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_n0_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_n0.txt --init_h4 100		
+inp_val_n0_a	input	--bfile panel --sum_stats1 val_n0.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_n1_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_n1.txt --init_h4 100		
+inp_val_n1_a	input	--bfile panel --sum_stats1 val_n1.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_n2_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_n2.txt --init_h4 100		
+inp_val_n2_a	input	--bfile panel --sum_stats1 val_n2.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_nfloat_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_nfloat.txt --init_h4 100		
+inp_val_nfloat_a	input	--bfile panel --sum_stats1 val_nfloat.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_nneg_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_nneg.txt --init_h4 100		
+inp_val_nneg_a	input	--bfile panel --sum_stats1 val_nneg.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_nsmall_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_nsmall.txt --init_h4 100		
+inp_val_nsmall_a	input	--bfile panel --sum_stats1 val_nsmall.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_nvary_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_nvary.txt --init_h4 100		
+inp_val_nvary_a	input	--bfile panel --sum_stats1 val_nvary.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_p0_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_p0.txt --init_h4 100		
+inp_val_p0_a	input	--bfile panel --sum_stats1 val_p0.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_pbad_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_pbad.txt --init_h4 100		
+inp_val_pbad_a	input	--bfile panel --sum_stats1 val_pbad.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_se0_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_se0.txt --init_h4 100		
+inp_val_se0_a	input	--bfile panel --sum_stats1 val_se0.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_se1_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_se1.txt --init_h4 100		
+inp_val_se1_a	input	--bfile panel --sum_stats1 val_se1.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_senegative_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_senegative.txt --init_h4 100		
+inp_val_senegative_a	input	--bfile panel --sum_stats1 val_senegative.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_sensmall_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_sensmall.txt --init_h4 100		
+inp_val_sensmall_a	input	--bfile panel --sum_stats1 val_sensmall.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_val_tinyz_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		
+inp_val_tinyz_a	input	--bfile panel --sum_stats1 val_tinyz.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_empty_both	input	--bfile panel --sum_stats1 fmt_empty.txt --sum_stats2 fmt_empty.txt --init_h4 100		
+inp_same_file	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3a.txt --init_h4 100		
+inp_same_file_default	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3a.txt		identical files: initial H4 is high
+inp_one_row_both	input	--bfile panel --sum_stats1 fmt_one_row.txt --sum_stats2 fmt_one_row.txt --init_h4 100		
+inp_two_rows_both	input	--bfile panel --sum_stats1 fmt_two_rows.txt --sum_stats2 fmt_two_rows.txt --init_h4 100		
+inp_two_rows_a	input	--bfile panel --sum_stats1 fmt_two_rows.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_nine_a_eight_b	input	--bfile panel --sum_stats1 gwas_t2a_cc.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_eight_a_nine_b	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t2b_cc.txt --init_h4 100		
+inp_nine_both_ncases	input	--bfile panel --sum_stats1 gwas_t2a_cc.txt --sum_stats2 gwas_t2b_cc.txt --init_h4 100 --n1_case 500 --n2_case 700		
+inp_nine_both_nn	input	--bfile panel --sum_stats1 gwas_t2a_cc.txt --sum_stats2 gwas_t2b_cc.txt --init_h4 100 --n1 1000 --n2 1500		
+inp_nine_n1_case_zero	input	--bfile panel --sum_stats1 fmt_nine_cols_zero.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_nine_gtn	input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+inp_n1_in_file_and_cmd	input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 1000 --n2 1000		N given on the command line and in the file: warning
+f_no_args	failure			
+f_version	failure	--version		
+f_help	failure	--help		
+f_version_run	failure	--version --bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt		
+f_help_run	failure	--help --bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt		
+f_no_bfile	failure	--sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt		
+f_no_ss1	failure	--bfile panel --sum_stats2 gwas_t3b.txt		
+f_no_ss2	failure	--bfile panel --sum_stats1 gwas_t3a.txt		
+f_no_ss	failure	--bfile panel		
+f_ss1_missing	failure	--bfile panel --sum_stats1 nothere.txt --sum_stats2 gwas_t3b.txt		
+f_ss2_missing	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 nothere.txt		
+f_ss_both_missing	failure	--bfile panel --sum_stats1 nothere.txt --sum_stats2 nothere2.txt		
+f_ss1_is_dir	failure	--bfile panel --sum_stats1 fold1_a --sum_stats2 gwas_t3b.txt		
+f_ss2_is_dir	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fold1_b		
+f_ss1_dir_ss2_missing	failure	--bfile panel --sum_stats1 fold1_a --sum_stats2 nothere		
+f_bfile_nothing	failure	--bfile nothere --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+f_bfile_nothing_early	failure	--bfile nothere --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		
+f_bfile_short	failure	--bfile ab --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt		a prefix shorter than 5 characters: substr throws
+f_bfile_4chars	failure	--bfile abcd --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt		
+f_bfile_5chars	failure	--bfile abcde --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt		
+f_bfile_empty	failure	--bfile '' --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt		
+f_bfile_last	failure	--sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --bfile		
+f_ss1_last	failure	--bfile panel --sum_stats2 gwas_t3b.txt --sum_stats1		
+f_maf_last	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --maf		
+f_out_last	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --out		
+f_log_last	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --log		
+f_coloc_pp_two	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --coloc_pp 1e-4 1e-4		
+f_coloc_pp_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --coloc_pp a b c		
+f_coloc_pp_one	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --coloc_pp 1e-4		
+f_maf_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --maf abc		stod/stoi throws std::invalid_argument
+f_maf_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --maf ''		
+f_p_cutoff_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --p_cutoff abc		stod/stoi throws std::invalid_argument
+f_p_cutoff_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --p_cutoff ''		
+f_p_cutoff1_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --p_cutoff1 abc		stod/stoi throws std::invalid_argument
+f_p_cutoff1_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --p_cutoff1 ''		
+f_p_cutoff2_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --p_cutoff2 abc		stod/stoi throws std::invalid_argument
+f_p_cutoff2_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --p_cutoff2 ''		
+f_top_snp_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --top_snp abc		stod/stoi throws std::invalid_argument
+f_top_snp_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --top_snp ''		
+f_ld_window_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --ld_window abc		stod/stoi throws std::invalid_argument
+f_ld_window_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --ld_window ''		
+f_collinear_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --collinear abc		stod/stoi throws std::invalid_argument
+f_collinear_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --collinear ''		
+f_freq_threshold_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --freq_threshold abc		stod/stoi throws std::invalid_argument
+f_freq_threshold_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --freq_threshold ''		
+f_init_h4_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 abc		stod/stoi throws std::invalid_argument
+f_init_h4_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 ''		
+f_n1_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --n1 abc		stod/stoi throws std::invalid_argument
+f_n1_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --n1 ''		
+f_n2_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --n2 abc		stod/stoi throws std::invalid_argument
+f_n2_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --n2 ''		
+f_n1_case_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --n1_case abc		stod/stoi throws std::invalid_argument
+f_n1_case_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --n1_case ''		
+f_n2_case_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --n2_case abc		stod/stoi throws std::invalid_argument
+f_n2_case_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --n2_case ''		
+f_pve1_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --pve1 abc		stod/stoi throws std::invalid_argument
+f_pve1_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --pve1 ''		
+f_pve2_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --pve2 abc		stod/stoi throws std::invalid_argument
+f_pve2_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --pve2 ''		
+f_chr_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --chr abc		stod/stoi throws std::invalid_argument
+f_chr_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --chr ''		
+f_threads_text	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --threads abc		stod/stoi throws std::invalid_argument
+f_threads_empty	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --threads ''		
+f_p_cutoff_big	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --p_cutoff 1e999		out of range
+f_p_cutoff_nan	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --p_cutoff nan --init_h4 100		
+f_p_cutoff_inf	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --p_cutoff inf --init_h4 100		
+f_maf_big	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --maf 1e999		out of range
+f_maf_nan	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --maf nan --init_h4 100		
+f_maf_inf	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --maf inf --init_h4 100		
+f_n1_big	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --n1 1e999		out of range
+f_n1_nan	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --n1 nan --init_h4 100		
+f_n1_inf	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --n1 inf --init_h4 100		
+f_init_h4_big	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 1e999		out of range
+f_init_h4_nan	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 nan --init_h4 100		
+f_init_h4_inf	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 inf --init_h4 100		
+f_ld_window_big	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --ld_window 1e999		out of range
+f_ld_window_nan	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --ld_window nan --init_h4 100		
+f_ld_window_inf	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --ld_window inf --init_h4 100		
+f_threads_big	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --threads 1e999		out of range
+f_threads_nan	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --threads nan --init_h4 100		
+f_threads_inf	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --threads inf --init_h4 100		
+f_chr_big	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --chr 1e999		out of range
+f_chr_nan	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --chr nan --init_h4 100		
+f_chr_inf	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --chr inf --init_h4 100		
+f_top_snp_big	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --top_snp 1e999		out of range
+f_top_snp_nan	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --top_snp nan --init_h4 100		
+f_top_snp_inf	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --top_snp inf --init_h4 100		
+f_unknown_option	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --nonsense 3		
+f_unknown_flag	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --nonsense		
+f_single_dash	failure	-bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt		
+f_equals_form	failure	--bfile=panel --sum_stats1=gwas_t3a.txt --sum_stats2=gwas_t3b.txt		
+f_positional	failure	panel gwas_t3a.txt gwas_t3b.txt		
+f_ss1_ss2_swapped_with_bfile	failure	--bfile gwas_t3a.txt --sum_stats1 panel --sum_stats2 gwas_t3b.txt		
+f_bfile_is_bed_file	failure	--bfile panel.bed --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1b.txt		
+f_ss_unreadable_dir_mix	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 .		
+f_ss_dot	failure	--bfile panel --sum_stats1 . --sum_stats2 .		
+f_chr_not_in_panel	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 5		no variants on the chromosome
+f_maf_removes_all	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.5		
+f_no_signal_in_both_default	failure	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t0.txt		initial H4 low, no signals: both conditional analyses fail
+f_no_snps_matching_panel	failure	--bfile panel --sum_stats1 nm_none_common.txt --sum_stats2 nm_none_common.txt --init_h4 100		
+f_nothing_common_between	failure	--bfile panel --sum_stats1 nm_none_common.txt --sum_stats2 gwas_t3b.txt --init_h4 100		
+f_out_unwritable	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out /proc/nowhere/res		
+f_log_unwritable	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --log /proc/nowhere/log		
+f_out_is_dir	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out fold1_a		
+f_pve_file_dir	failure	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file1 fold1_a		
+fold_1x1	folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		one file against one file
+fold_1x1_pairwise	folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --pairwise		
+fold_1x1_outcond	folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		
+fold_2x3	folder	--bfile panel --sum_stats1 fold2_a --sum_stats2 fold3_b --init_h4 100		2 files against 3: every file of folder 1 with every file of folder 2
+fold_2x3_pairwise	folder	--bfile panel --sum_stats1 fold2_a --sum_stats2 fold3_b --init_h4 100 --pairwise		
+fold_2x3_outcond	folder	--bfile panel --sum_stats1 fold2_a --sum_stats2 fold3_b --init_h4 100 --out_cond --verbose		
+fold_2x3_maf	folder	--bfile panel --sum_stats1 fold2_a --sum_stats2 fold3_b --init_h4 100 --maf 0.2		
+fold_2x3_condssize	folder	--bfile panel --sum_stats1 fold2_a --sum_stats2 fold3_b --init_h4 100 --cond_ssize		
+fold_sub	folder	--bfile panel --sum_stats1 fold_sub_a --sum_stats2 fold1_b --init_h4 100		a subdirectory in folder 1: treated as a file entry and read
+fold_sub_pairwise	folder	--bfile panel --sum_stats1 fold_sub_a --sum_stats2 fold3_b --init_h4 100 --pairwise		
+fold_same_names	folder	--bfile panel --sum_stats1 fold_same_a --sum_stats2 fold_same_b --init_h4 100		same file name in the two folders (names differ by folder)
+fold_same_names_pairwise	folder	--bfile panel --sum_stats1 fold_same_a --sum_stats2 fold_same_b --init_h4 100 --pairwise		
+fold_same_folder	folder	--bfile panel --sum_stats1 fold2_a --sum_stats2 fold2_a --init_h4 100		a folder against itself
+fold_same_folder_pairwise	folder	--bfile panel --sum_stats1 fold2_a --sum_stats2 fold2_a --init_h4 100 --pairwise		
+fold_empty_a	folder	--bfile panel --sum_stats1 fold_empty_a --sum_stats2 fold3_b --init_h4 100		an empty folder 1
+fold_empty_b	folder	--bfile panel --sum_stats1 fold2_a --sum_stats2 fold_empty_a --init_h4 100		an empty folder 2
+fold_bad_file_b	folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold_bad_b --init_h4 100		one empty file among the files of folder 2
+fold_early_stop_mixed	folder	--bfile panel --sum_stats1 fold_early_a --sum_stats2 fold_early_b --init_h4 100		some pairs stop at the initial coloc (H4 above 80), others do not
+fold_early_stop_mixed_default	folder	--bfile panel --sum_stats1 fold_early_a --sum_stats2 fold_early_b		
+fold_early_pairwise_default	folder	--bfile panel --sum_stats1 fold_early_a --sum_stats2 fold_early_b --pairwise		
+fold_ss1_dir_ss2_file	folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 gwas_t3b.txt --init_h4 100		folder against a file: stops
+fold_ss1_file_ss2_dir	folder	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fold1_b --init_h4 100		file against a folder: stops
+fold_chr	folder	--bfile panel --sum_stats1 fold2_a --sum_stats2 fold3_b --init_h4 100 --chr 1		
+fold_append	folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100	prior.coloc:res.coloc	res.coloc from an earlier run is appended to
+fold_panel_trunc	folder	--bfile panel_trunc --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		
+fold_panel_missing_files	folder	--bfile nothere --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		
+rv_rep_sum_stats1	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --sum_stats1 gwas_t2a.txt		held-out review: an option given twice (the original keeps the last value); review call c0757
+rv_rep_sum_stats2	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --sum_stats2 gwas_t2b.txt		held-out review: an option given twice (the original keeps the last value)
+rv_rep_phen1_file_alias	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --phen1_file gwas_t2a.txt		held-out review: an option given twice (the original keeps the last value); --sum_stats1 then its alias
+rv_rep_sum_stats2_several	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt gwas_t0.txt --sum_stats2 gwas_t2b.txt --init_h4 100		held-out review: an option given twice (the original keeps the last value); several values, then the option again
+rv_rep_bfile_first_missing	repeat	--bfile nothere --bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		held-out review: an option given twice (the original keeps the last value)
+rv_rep_bfile_last_missing	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --bfile nothere		held-out review: an option given twice (the original keeps the last value)
+rv_rep_out	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out o1 --out o2 --log log		held-out review: an option given twice (the original keeps the last value)
+rv_rep_log	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --log l1 --log l2 --out res		held-out review: an option given twice (the original keeps the last value)
+rv_rep_pve_file1	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file1 gwas_t2a.txt --pve_file1 gwas_t3a.txt		held-out review: an option given twice (the original keeps the last value)
+rv_rep_pve_file2	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve_file2 gwas_t2b.txt --pve_file2 gwas_t3b.txt		held-out review: an option given twice (the original keeps the last value)
+rv_rep_n1	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1 1000 --n1 3000		held-out review: an option given twice (the original keeps the last value)
+rv_rep_n2	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2 3000 --n2 1000		held-out review: an option given twice (the original keeps the last value)
+rv_rep_n1_case	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 100 --n1_case 0		held-out review: an option given twice (the original keeps the last value)
+rv_rep_n2_case	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n2_case 0 --n2_case 100		held-out review: an option given twice (the original keeps the last value)
+rv_rep_p_cutoff	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 1e-3 --p_cutoff 1e-8		held-out review: an option given twice (the original keeps the last value)
+rv_rep_p_cutoff1	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 1e-8 --p_cutoff1 1e-3		held-out review: an option given twice (the original keeps the last value)
+rv_rep_p_cutoff2	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff2 1e-3 --p_cutoff2 1e-10		held-out review: an option given twice (the original keeps the last value)
+rv_rep_chr	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --chr 2 --chr 1		held-out review: an option given twice (the original keeps the last value)
+rv_rep_top_snp	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 1 --top_snp 5		held-out review: an option given twice (the original keeps the last value)
+rv_rep_ld_window	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --ld_window 10 --ld_window 1000		held-out review: an option given twice (the original keeps the last value)
+rv_rep_collinear	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 0.5 --collinear 0.9		held-out review: an option given twice (the original keeps the last value)
+rv_rep_maf	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.3 --maf 0.05		held-out review: an option given twice (the original keeps the last value)
+rv_rep_freq_threshold	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0 --freq_threshold 0.2		held-out review: an option given twice (the original keeps the last value)
+rv_rep_init_h4	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 1 --init_h4 100		held-out review: an option given twice (the original keeps the last value)
+rv_rep_coloc_pp	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --coloc_pp 1e-2 1e-2 1e-3 --coloc_pp 1e-4 1e-4 1e-5		held-out review: an option given twice (the original keeps the last value)
+rv_rep_pve1	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve1 0.5 --pve1 2		held-out review: an option given twice (the original keeps the last value)
+rv_rep_pve2	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pve2 2 --pve2 0.5		held-out review: an option given twice (the original keeps the last value)
+rv_rep_flags	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond --out_cond --cond_ssize --cond_ssize --verbose --verbose		held-out review: an option given twice (the original keeps the last value); flags given twice
+rv_rep_pairwise	repeat	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --pairwise --pairwise		held-out review: an option given twice (the original keeps the last value)
+rv_rep_threads	threads	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --threads 8 --threads 1 --out res --log log		held-out review: an option given twice (the original keeps the last value); --threads (class threads: run as written)
+rv_zp_panel_emptybed_maf0_outcond	panel_zero_pivot	--bfile panel_emptybed --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0 --out_cond		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); empty genotype file; review calls c0657, c0697
+rv_zp_panel_emptybed_maf0_t2	panel_zero_pivot	--bfile panel_emptybed --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --maf 0		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); empty genotype file
+rv_zp_rv_bed_magic_only_maf0_outcond	panel_zero_pivot	--bfile rv_bed_magic_only --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0 --out_cond		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); genotype file of the 3 magic bytes
+rv_zp_rv_bed_magic_only_maf0_t2	panel_zero_pivot	--bfile rv_bed_magic_only --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --maf 0		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); genotype file of the 3 magic bytes
+rv_zp_rv_bed_cut_first_maf0_outcond	panel_zero_pivot	--bfile rv_bed_cut_first --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0 --out_cond		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); genotype file cut inside the first variant
+rv_zp_rv_bed_cut_first_maf0_t2	panel_zero_pivot	--bfile rv_bed_cut_first --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --maf 0		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); genotype file cut inside the first variant
+rv_zp_rv_bed_cut_quarter_maf0_outcond	panel_zero_pivot	--bfile rv_bed_cut_quarter --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0 --out_cond		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); genotype file cut after a quarter
+rv_zp_rv_bed_cut_quarter_maf0_t2	panel_zero_pivot	--bfile rv_bed_cut_quarter --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --maf 0		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); genotype file cut after a quarter
+rv_zp_panel_trunc_maf0_outcond	panel_zero_pivot	--bfile panel_trunc --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0 --out_cond		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); genotype file cut in the middle
+rv_zp_panel_trunc_maf0_t2	panel_zero_pivot	--bfile panel_trunc --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --maf 0		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); genotype file cut in the middle
+rv_zp_rv_bed_one_short_maf0_outcond	panel_zero_pivot	--bfile rv_bed_one_short --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0 --out_cond		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); genotype file one byte short
+rv_zp_rv_bed_one_short_maf0_t2	panel_zero_pivot	--bfile rv_bed_one_short --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --maf 0		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); genotype file one byte short
+rv_zp_rv_fam_one_col_maf0_outcond	panel_zero_pivot	--bfile rv_fam_one_col --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0 --out_cond		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); sample file with one column; review call c0677
+rv_zp_rv_fam_one_col_maf0_t2	panel_zero_pivot	--bfile rv_fam_one_col --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --maf 0		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); sample file with one column
+rv_zp_panel_famshort_maf0_outcond	panel_zero_pivot	--bfile panel_famshort --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0 --out_cond		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); sample file of 300 of the 500 samples
+rv_zp_panel_famshort_maf0_t2	panel_zero_pivot	--bfile panel_famshort --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --maf 0		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); sample file of 300 of the 500 samples
+rv_zp_rv_fam_one_col_default_maf	panel_zero_pivot	--bfile rv_fam_one_col --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		held-out review: a damaged panel that can reach a zero pivot; where valgrind shows the original computing from a value it never set (validation/valgrind_zero_pivot.tsv), its output is not defined and --exact stops (tests/exact_stops.tsv); sample file with one column, default MAF; review call c0676
+rv_pan_lower	panel_odd	--bfile rv_pan_lower --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		held-out review: a panel the key lacked
+rv_pan_swapped	panel_odd	--bfile rv_pan_swapped --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		held-out review: a panel the key lacked
+rv_pan_complement	panel_odd	--bfile rv_pan_complement --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		held-out review: a panel the key lacked
+rv_pan_indel	panel_odd	--bfile rv_pan_indel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		held-out review: a panel the key lacked
+rv_pan_pos_big	panel_odd	--bfile rv_pan_pos_big --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		held-out review: a panel the key lacked
+rv_pan_chr_prefix	panel_odd	--bfile rv_pan_chr_prefix --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		held-out review: a panel the key lacked
+rv_pan_bim7	panel_odd	--bfile rv_pan_bim7 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		held-out review: a panel the key lacked
+rv_ss_binary_b	input_hard	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 rv_ss_binary.txt --init_h4 100		held-out review: summary statistics the key lacked
+rv_ss_cut_mid_b	input_hard	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 rv_ss_cut_mid.txt --init_h4 100		held-out review: summary statistics the key lacked
+rv_ss_cut_mid_a	input_hard	--bfile panel --sum_stats1 rv_ss_cut_mid.txt --sum_stats2 gwas_t3a.txt --init_h4 100		held-out review: summary statistics the key lacked
+rv_ss_n_text_b	input_hard	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 rv_ss_n_text.txt --init_h4 100		held-out review: summary statistics the key lacked
+rv_ss_n_text_a	input_hard	--bfile panel --sum_stats1 rv_ss_n_text.txt --sum_stats2 gwas_t3a.txt --init_h4 100		held-out review: summary statistics the key lacked
+rv_ss_ninth_text_b	input_hard	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 rv_ss_ninth_text.txt --init_h4 100		held-out review: summary statistics the key lacked
+rv_ss_short_rows_b	input_hard	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 rv_ss_short_rows.txt --init_h4 100		held-out review: summary statistics the key lacked
+rv_ss_short_rows_a	input_hard	--bfile panel --sum_stats1 rv_ss_short_rows.txt --sum_stats2 gwas_t3a.txt --init_h4 100		held-out review: summary statistics the key lacked
+rv_ss_huge_n_b	input_hard	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 rv_ss_huge_n.txt --init_h4 100		held-out review: summary statistics the key lacked
+rv_ss_p_inconsistent_b	input_hard	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 rv_ss_p_inconsistent.txt --init_h4 100		held-out review: summary statistics the key lacked
+rv_ss_p_inconsistent_a	input_hard	--bfile panel --sum_stats1 rv_ss_p_inconsistent.txt --sum_stats2 gwas_t3a.txt --init_h4 100		held-out review: summary statistics the key lacked

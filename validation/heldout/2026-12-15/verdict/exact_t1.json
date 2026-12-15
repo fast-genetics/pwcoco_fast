@@ -1,0 +1,264 @@
+{
+ "summary": {
+  "run": "exact_t1",
+  "mode": "exact",
+  "threads": 1,
+  "calls": 932,
+  "wall_s": 29,
+  "status": {
+   "identical": 854,
+   "stop_ok": 70,
+   "violation": 8
+  },
+  "note_though_identical": 0
+ },
+ "diffs": [
+  {
+   "id": "c0657",
+   "kind": "two",
+   "tag": "hard panel: pan_bed_empty no maf filter out_cond",
+   "status": "violation",
+   "exit": 3,
+   "diff": [
+    "exit: expected 0, got 3",
+    "stdout: byte 3489, line 47: expected b' and pval 5.71e-30.\\n[pwcoco_log] [info] [S1.t3.txt] Selected' got b' and pval 5.71e-30.\\n' (sizes 5234 / 3489)",
+    "stderr empty: expected True, got False",
+    "file log.txt: sha differs byte 2621, line 28: expected b' and pval 5.71e-30.\\n[pwcoco_log] [info] [S1.t3.txt] Selected' got b' and pval 5.71e-30.\\n' (sizes 4366 / 2621)",
+    "missing file res.S1.d2.txt.included"
+   ],
+   "stderr": "pwcoco_fast --exact: stopped where PWCoCo 1.1.1 crashes or its result is undefined (src/conditional.cpp:646): solve() after a zero pivot leaves B_i uninitialised\n",
+   "args": [
+    "--bfile",
+    "in/edge/pan_bed_empty",
+    "--sum_stats1",
+    "in/sim/S1.t3.txt",
+    "--sum_stats2",
+    "in/der/S1.d2.txt",
+    "--out",
+    "res",
+    "--log",
+    "log",
+    "--init_h4",
+    "100",
+    "--maf",
+    "0",
+    "--out_cond"
+   ]
+  },
+  {
+   "id": "c0676",
+   "kind": "two",
+   "tag": "hard panel: pan_fam_one_col",
+   "status": "violation",
+   "exit": 3,
+   "diff": [
+    "exit: expected 0, got 3",
+    "stdout: byte 3625, line 47: expected b' and pval 1.91e-47.\\n[pwcoco_log] [info] [S1.t1.txt] Selected' got b' and pval 1.91e-47.\\n' (sizes 5597 / 3625)",
+    "stderr empty: expected True, got False",
+    "file log.txt: sha differs byte 2792, line 30: expected b' and pval 1.91e-47.\\n[pwcoco_log] [info] [S1.t1.txt] Selected' got b' and pval 1.91e-47.\\n' (sizes 4764 / 2792)",
+    "missing file res.S1.t2.txt.included"
+   ],
+   "stderr": "pwcoco_fast --exact: stopped where PWCoCo 1.1.1 crashes or its result is undefined (src/conditional.cpp:646): solve() after a zero pivot leaves B_i uninitialised\n",
+   "args": [
+    "--bfile",
+    "in/edge/pan_fam_one_col",
+    "--sum_stats1",
+    "in/sim/S1.t1.txt",
+    "--sum_stats2",
+    "in/sim/S1.t2.txt",
+    "--out",
+    "res",
+    "--log",
+    "log",
+    "--init_h4",
+    "100"
+   ]
+  },
+  {
+   "id": "c0677",
+   "kind": "two",
+   "tag": "hard panel: pan_fam_one_col no maf filter out_cond",
+   "status": "violation",
+   "exit": 3,
+   "diff": [
+    "exit: expected 0, got 3",
+    "stdout: byte 3492, line 47: expected b' and pval 4.43e-33.\\n[pwcoco_log] [info] [S1.t3.txt] Selected' got b' and pval 4.43e-33.\\n' (sizes 5465 / 3492)",
+    "stderr empty: expected True, got False",
+    "file log.txt: sha differs byte 2622, line 28: expected b' and pval 4.43e-33.\\n[pwcoco_log] [info] [S1.t3.txt] Selected' got b' and pval 4.43e-33.\\n' (sizes 4595 / 2622)",
+    "missing file res.S1.d2.txt.included"
+   ],
+   "stderr": "pwcoco_fast --exact: stopped where PWCoCo 1.1.1 crashes or its result is undefined (src/conditional.cpp:646): solve() after a zero pivot leaves B_i uninitialised\n",
+   "args": [
+    "--bfile",
+    "in/edge/pan_fam_one_col",
+    "--sum_stats1",
+    "in/sim/S1.t3.txt",
+    "--sum_stats2",
+    "in/der/S1.d2.txt",
+    "--out",
+    "res",
+    "--log",
+    "log",
+    "--init_h4",
+    "100",
+    "--maf",
+    "0",
+    "--out_cond"
+   ]
+  },
+  {
+   "id": "c0697",
+   "kind": "two",
+   "tag": "hard panel: pan_trunc_bed no maf filter out_cond",
+   "status": "violation",
+   "exit": 3,
+   "diff": [
+    "exit: expected 0, got 3",
+    "stdout: byte 3489, line 47: expected b' and pval 5.71e-30.\\n[pwcoco_log] [info] [S1.t3.txt] Selected' got b' and pval 5.71e-30.\\n' (sizes 5234 / 3489)",
+    "stderr empty: expected True, got False",
+    "file log.txt: sha differs byte 2621, line 28: expected b' and pval 5.71e-30.\\n[pwcoco_log] [info] [S1.t3.txt] Selected' got b' and pval 5.71e-30.\\n' (sizes 4366 / 2621)",
+    "missing file res.S1.d2.txt.included"
+   ],
+   "stderr": "pwcoco_fast --exact: stopped where PWCoCo 1.1.1 crashes or its result is undefined (src/conditional.cpp:646): solve() after a zero pivot leaves B_i uninitialised\n",
+   "args": [
+    "--bfile",
+    "in/edge/pan_trunc_bed",
+    "--sum_stats1",
+    "in/sim/S1.t3.txt",
+    "--sum_stats2",
+    "in/der/S1.d2.txt",
+    "--out",
+    "res",
+    "--log",
+    "log",
+    "--init_h4",
+    "100",
+    "--maf",
+    "0",
+    "--out_cond"
+   ]
+  },
+  {
+   "id": "c0757",
+   "kind": "two",
+   "tag": "command line: sum_stats repeated",
+   "status": "violation",
+   "exit": 0,
+   "diff": [
+    "stdout: byte 907, line 19: expected b'[pwcoco_log] [info] Summary stats 1 is treated as a file.\\n[p' got b'[pwcoco_log] [info] Batch of 2 pairs on 8 threads.\\n[pwcoco_l' (sizes 9538 / 14007)",
+    "file log.txt: sha differs byte 20, line 1: expected b'[pwcoco_log] [info] Summary stats 1 is treated as a file.\\n[p' got b'[pwcoco_log] [info] Batch of 2 pairs on 8 threads.\\n[pwcoco_l' (sizes 8651 / 13120)",
+    "extra file res.S1.t1.txt.included",
+    "extra file res.batch.tsv",
+    "file res.coloc: sha differs byte 65, line 2: expected b'\\tH4\\tlog_abf_all\\nS1.t3.txt\\tS1.t2.txt\\tunconditioned\\tunconditio' got b'\\tH4\\tlog_abf_all\\nS1.t1.txt\\tS1.t2.txt\\tunconditioned\\tunconditio' (sizes 2095 / 3591)"
+   ],
+   "stderr": "",
+   "args": [
+    "--bfile",
+    "in/sim/S1",
+    "--sum_stats1",
+    "in/sim/S1.t1.txt",
+    "--sum_stats2",
+    "in/sim/S1.t2.txt",
+    "--out",
+    "res",
+    "--log",
+    "log",
+    "--sum_stats1",
+    "in/sim/S1.t3.txt",
+    "--init_h4",
+    "100"
+   ]
+  },
+  {
+   "id": "c0941",
+   "kind": "batch",
+   "tag": "batch table with files from the command line",
+   "status": "violation",
+   "exit": 2,
+   "diff": [
+    "exit: expected 0, got 2",
+    "missing file res.S1.t1.txt.included",
+    "missing file res.S1.t2.txt.included",
+    "missing file res.S1.t3.txt.included",
+    "missing file res.S1.t4.txt.included",
+    "missing file res.coloc"
+   ],
+   "stderr": "pwcoco_fast: error: --batch jobs/bc/jobs.tsv: the column sum_stats1 is required\n",
+   "args": [
+    "--bfile",
+    "in/sim/S1",
+    "--sum_stats1",
+    "in/sim/S1.t1.txt",
+    "--batch",
+    "jobs/bc/jobs.tsv",
+    "--out",
+    "res",
+    "--log",
+    "log",
+    "--init_h4",
+    "100"
+   ]
+  },
+  {
+   "id": "c0942",
+   "kind": "batch",
+   "tag": "batch with an unreadable data set",
+   "status": "violation",
+   "exit": 1,
+   "diff": [
+    "exit: expected 0, got 1",
+    "batch.tsv job 2: expected ok/0, got failed/0"
+   ],
+   "stderr": "",
+   "args": [
+    "--bfile",
+    "in/sim/S1",
+    "--sum_stats1",
+    "in/sim/S1.t1.txt",
+    "--sum_stats2",
+    "in/sim/S1.t2.txt",
+    "in/sim/S1.missing.txt",
+    "in/sim/S1.t3.txt",
+    "--out",
+    "res",
+    "--log",
+    "log",
+    "--init_h4",
+    "100"
+   ]
+  },
+  {
+   "id": "c0943",
+   "kind": "batch",
+   "tag": "batch with an unreadable data set, stop on error",
+   "status": "violation",
+   "exit": 1,
+   "diff": [
+    "exit: expected 0, got 1",
+    "missing file res.S1.t3.txt.included",
+    "file res.coloc: sha differs byte 1557, line 17: expected b'1\\t0.0484082\\t99.7674\\n' got b'1\\t0.0484082\\t99.7674\\n' (sizes 1557 / 1557)",
+    "batch.tsv job 2: expected ok/0, got failed/0",
+    "batch.tsv job 3: expected ok/12, got not_run/0"
+   ],
+   "stderr": "pwcoco_fast: error: in/sim/S1.missing.txt: the summary statistics could not be read (see the log)\n",
+   "args": [
+    "--bfile",
+    "in/sim/S1",
+    "--sum_stats1",
+    "in/sim/S1.t1.txt",
+    "--sum_stats2",
+    "in/sim/S1.t2.txt",
+    "in/sim/S1.missing.txt",
+    "in/sim/S1.t3.txt",
+    "--out",
+    "res",
+    "--log",
+    "log",
+    "--init_h4",
+    "100",
+    "--batch-stop-on-error"
+   ]
+  }
+ ],
+ "allowed_ids": []
+}

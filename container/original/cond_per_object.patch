@@ -1,0 +1,28 @@
+Diagnostic build P (/opt/pwcoco/pwcoco_P): the two constructor lines of cond_analysis (conditional.cpp:18-19) read from the
+environment, one value per object: PW_CS1, PW_CS2 (cond_ssize of data set 1 and 2) and PW_V1, PW_V2 (verbose of data set 1
+and 2); the value is on when it is "1", off when unset or anything else. The original leaves these members unset, each
+object with its own heap bytes (see cond_ssize_verbose.patch, build A, which gives both data sets one value). With all
+four unset P is build A without flags. In folder mode the objects alternate 1, 2, 1, 2 over the pairs.
+Apply with: git apply <this file>, in the root of the pwcoco checkout (commit 357eb2f).
+
+--- a/src/conditional.cpp
++++ b/src/conditional.cpp
+@@ -1,4 +1,5 @@
+ #include "conditional.h"
++#include <cstdlib>
+ 
+ /*
+  * cond_analysis constructor
+@@ -15,8 +16,10 @@
+ 	a_top_snp = top_snp;
+ 
+ 	num_snps = 0;
+-	cond_ssize = cond_ssize;
+-	verbose = verbose;
++	static int pw_k = 0; const bool pw_first = (pw_k++ % 2 == 0);   // data set 1, then 2, then (folder mode) the next pair
++	const char *pw_c = std::getenv(pw_first ? "PW_CS1" : "PW_CS2"), *pw_v = std::getenv(pw_first ? "PW_V1" : "PW_V2");
++	this->cond_ssize = pw_c && *pw_c == '1';
++	this->verbose = pw_v && *pw_v == '1';
+ }
+ 
+ /*

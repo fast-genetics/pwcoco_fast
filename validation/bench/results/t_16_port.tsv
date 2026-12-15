@@ -1,0 +1,6 @@
+job	series	program	mode	form	threads	n_pairs	exit	cpu_s	user_s	sys_s	wall_s	peak_mb	coloc_rows	cpu_model	repeat
+t_16_port:0:N60_default_16t	threads_batch	port	default	batch	16	60	0	2.360	2.280	0.080	0.652	148.8	396	25/1	1
+t_16_port:1:N60_default_16t	threads_batch	port	default	batch	16	60	0	2.430	2.340	0.090	0.644	146.7	396	25/1	2
+t_16_port:2:N60_default_16t	threads_batch	port	default	batch	16	60	0	2.600	2.470	0.130	0.749	144.7	396	25/1	3
+t_16_port:3:N60_exact_16t	threads_batch	port	exact	batch	16	60	0	2.380	2.290	0.090	0.652	144.7	396	25/1	1
+t_16_port:4:N60_exact_16t	threads_batch	port	exact	batch	16	60	0	2.300	2.210	0.090	0.646	144.7	396	25/1	2

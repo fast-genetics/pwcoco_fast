@@ -1,0 +1,3 @@
+exit 4
+Note: correction 8 (header): the file is refused (the error that follows); the original reads it its own way
+pwcoco_fast: error: fmt_nine_cols_some.txt line 2: 9 fields, but the header has 8 columns

@@ -1,0 +1,3 @@
+exit 4
+Note: correction 8 (header): the file is refused (the error that follows); the original reads it its own way
+pwcoco_fast: error: fmt_header_twice.txt line 2: a field "SNP" in a data line (only the first line is the header)

@@ -1,0 +1,172 @@
+{
+ "calls": 956,
+ "by_kind": {
+  "two": 869,
+  "folder": 17,
+  "batch": 70
+ },
+ "runs": 1310,
+ "nonreproducible_runs": [
+  "r007eb124a9",
+  "r026ac67779",
+  "r1251f9857d",
+  "r2899ab736c",
+  "r314488db2f",
+  "r431d2771ae",
+  "r44ec949ccc",
+  "r4b560babd3",
+  "r4b8d921885",
+  "r4fc2bfdec1",
+  "r5367356b7d",
+  "r71b96435bf",
+  "r78066e1061",
+  "r7a94ae7f1f",
+  "r842dfb20bc",
+  "r85dc244813",
+  "r87534cf613",
+  "ra02da8e275",
+  "rb3ab358a74",
+  "rc0039c066e",
+  "rd0afb8a924",
+  "rd2f1a7ca45",
+  "rf01c0d4f64"
+ ],
+ "o2_identical": 1282,
+ "o2_total": 1310,
+ "thread_check_identical": 233,
+ "thread_check_total": 240,
+ "thread_check_different": [
+  [
+   "r007eb124a9_th1",
+   false,
+   137,
+   137
+  ],
+  [
+   "r007eb124a9_th4",
+   false,
+   137,
+   137
+  ],
+  [
+   "r059bac00b3_th1",
+   false,
+   139,
+   1
+  ],
+  [
+   "r059bac00b3_th4",
+   false,
+   139,
+   1
+  ],
+  [
+   "r4b560babd3_th1",
+   false,
+   137,
+   137
+  ],
+  [
+   "r4b560babd3_th4",
+   false,
+   137,
+   137
+  ],
+  [
+   "r87534cf613_th4",
+   false,
+   137,
+   137
+  ]
+ ],
+ "readme_total": 80,
+ "readme_equals_A": 31,
+ "readme_matches_some_P": 78,
+ "readme_matches_no_P": [
+  "r007eb124a9",
+  "r87534cf613"
+ ],
+ "exits": {
+  "0": 1175,
+  "137": 21,
+  "139": 40,
+  "134": 27,
+  "1": 47
+ },
+ "issues": [
+  [
+   "c0883",
+   "default",
+   "pair run exit",
+   139
+  ]
+ ],
+ "original_cpu_seconds_main": 13723.6,
+ "original_cpu_seconds_main_without_timeouts": 13723.6,
+ "batch_pairs": 398,
+ "exact_stop_calls": 92,
+ "refuse_calls_exact": 4,
+ "o2_mismatch_not_timeout": [
+  "r208c504eea",
+  "r78066e1061",
+  "r85dc244813",
+  "rc3eb138494",
+  "rcb4e441793",
+  "rce60dc62d3",
+  "rdd8d18029f"
+ ],
+ "thread_dependent_runs": [
+  "r059bac00b3"
+ ],
+ "excluded_calls": {
+  "c0035": "the original does not give the same result twice (runs: r85d",
+  "c0056": "the original did not finish within 150 s (runs: rb3ab358a74)",
+  "c0070": "the original did not finish within 150 s (runs: r314488db2f)",
+  "c0101": "the original did not finish within 150 s (runs: r431d2771ae)",
+  "c0194": "the original did not finish within 150 s (runs: ra02da8e275)",
+  "c0218": "the original did not finish within 150 s (runs: rf01c0d4f64)",
+  "c0243": "the original did not finish within 150 s (runs: r2899ab736c)",
+  "c0271": "the original did not finish within 150 s (runs: r44ec949ccc)",
+  "c0312": "the original did not finish within 150 s (runs: r026ac67779)",
+  "c0328": "the original did not finish within 150 s (runs: rd2f1a7ca45)",
+  "c0354": "the original did not finish within 150 s (runs: r1251f9857d)",
+  "c0361": "the original did not finish within 150 s (runs: r4fc2bfdec1)",
+  "c0382": "the original did not finish within 150 s (runs: r7a94ae7f1f)",
+  "c0388": "the original did not finish within 150 s (runs: r842dfb20bc)",
+  "c0391": "the original did not finish within 150 s (runs: rd0afb8a924)",
+  "c0555": "the original did not finish within 150 s (runs: r4b560babd3)",
+  "c0674": "the original did not finish within 150 s (runs: r4b8d921885)",
+  "c0675": "the original did not finish within 150 s (runs: r87534cf613)",
+  "c0678": "the original did not finish within 150 s (runs: r007eb124a9)",
+  "c0679": "the original did not finish within 150 s (runs: r71b96435bf)",
+  "c0749": "the original's result depends on --threads (runs: r059bac00b",
+  "c0784": "the original did not finish within 150 s (runs: r5367356b7d)",
+  "c0785": "the original did not finish within 150 s (runs: rc0039c066e)",
+  "c0799": "the original does not give the same result twice (runs: r780"
+ },
+ "calls_with_nonreproducible_original": [
+  "c0035",
+  "c0056",
+  "c0070",
+  "c0101",
+  "c0194",
+  "c0218",
+  "c0243",
+  "c0271",
+  "c0312",
+  "c0328",
+  "c0354",
+  "c0361",
+  "c0382",
+  "c0388",
+  "c0391",
+  "c0555",
+  "c0674",
+  "c0675",
+  "c0678",
+  "c0679",
+  "c0784",
+  "c0785",
+  "c0799"
+ ]
+}

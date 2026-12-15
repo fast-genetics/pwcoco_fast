@@ -1,0 +1,3 @@
+job	series	program	mode	form	threads	panel	sum_stats1	sum_stats2	options	repeat
+s_10000_port:0:sim10000_port_exact	scaling_sim_panel	port	exact	pair	1	sim/n10000/panel	sim/n10000/gwas.txt	sim/n10000/eqtl.txt		1
+s_10000_port:1:sim10000_port_default	scaling_sim_panel	port	default	pair	1	sim/n10000/panel	sim/n10000/gwas.txt	sim/n10000/eqtl.txt		1

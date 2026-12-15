@@ -1,0 +1,5 @@
+job	series	program	mode	form	threads	panel	sum_stats1	sum_stats2	options	repeat
+p_sig1_1_3202:0:sig1_1_3202_port_exact	scaling_panel	port	exact	pair	1	panels/all_1_222155362_223155362	win/sig1_1_1000kb/gwas.txt	win/sig1_1_1000kb/eqtl.txt		1
+p_sig1_1_3202:1:sig1_1_3202_port_default	scaling_panel	port	default	pair	1	panels/all_1_222155362_223155362	win/sig1_1_1000kb/gwas.txt	win/sig1_1_1000kb/eqtl.txt		1
+p_sig1_1_3202:2:sig1_1_3202_orig_A_O2_-	scaling_panel	orig_A_O2	-	pair	1	panels/all_1_222155362_223155362	win/sig1_1_1000kb/gwas.txt	win/sig1_1_1000kb/eqtl.txt		1
+p_sig1_1_3202:3:sig1_1_3202_orig_A_-	scaling_panel	orig_A	-	pair	1	panels/all_1_222155362_223155362	win/sig1_1_1000kb/gwas.txt	win/sig1_1_1000kb/eqtl.txt		1

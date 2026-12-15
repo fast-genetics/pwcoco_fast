@@ -1,0 +1,727 @@
+# Per-object member cases (tests/make_golden_members.py). The command of a case is the arguments of base_case in tests/cases.tsv
+# (same files, same added --out res --log log --threads T, prelude files as there) followed by `--exact-members CS1,CS2,V1,V2`;
+# the column `members` holds those four values, cond_ssize of data set 1 and 2, verbose of data set 1 and 2 (0 or 1).
+# same_as: empty = the output is stored in tests/expected_members (blobs also in tests/expected/blobs); mem_<case>_<setting> = the
+# output equals that earlier row's; A:<setting> = equals what build A gives with the flags of that setting (0000 none, 1100 --cond_ssize,
+# 0011 --verbose, 1111 both: tests/cases.tsv and the flags cover it); unstable = the four runs of P differed (not in the key).
+id	class	arguments (base case)	prelude	base_case	members	same_as	drawn_for
+mem_al_flip_a_outcond_0001	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		al_flip_a_outcond	0,0,0,1		outcond
+mem_al_flip_a_outcond_0010	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		al_flip_a_outcond	0,0,1,0		outcond
+mem_al_flip_a_outcond_0100	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		al_flip_a_outcond	0,1,0,0		outcond
+mem_al_flip_a_outcond_0101	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		al_flip_a_outcond	0,1,0,1		outcond
+mem_al_flip_a_outcond_0110	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		al_flip_a_outcond	0,1,1,0		outcond
+mem_al_flip_a_outcond_0111	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		al_flip_a_outcond	0,1,1,1		outcond
+mem_al_flip_a_outcond_1000	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		al_flip_a_outcond	1,0,0,0		outcond
+mem_al_flip_a_outcond_1001	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		al_flip_a_outcond	1,0,0,1		outcond
+mem_al_flip_a_outcond_1010	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		al_flip_a_outcond	1,0,1,0		outcond
+mem_al_flip_a_outcond_1011	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		al_flip_a_outcond	1,0,1,1		outcond
+mem_al_flip_a_outcond_1101	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		al_flip_a_outcond	1,1,0,1		outcond
+mem_al_flip_a_outcond_1110	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		al_flip_a_outcond	1,1,1,0		outcond
+mem_al_flip_some_both_0001	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		al_flip_some_both	0,0,0,1		outcond
+mem_al_flip_some_both_0010	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		al_flip_some_both	0,0,1,0		outcond
+mem_al_flip_some_both_0100	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		al_flip_some_both	0,1,0,0		outcond
+mem_al_flip_some_both_0101	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		al_flip_some_both	0,1,0,1		outcond
+mem_al_flip_some_both_0110	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		al_flip_some_both	0,1,1,0		outcond
+mem_al_flip_some_both_0111	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		al_flip_some_both	0,1,1,1		outcond
+mem_al_flip_some_both_1000	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		al_flip_some_both	1,0,0,0		outcond
+mem_al_flip_some_both_1001	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		al_flip_some_both	1,0,0,1		outcond
+mem_al_flip_some_both_1010	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		al_flip_some_both	1,0,1,0		outcond
+mem_al_flip_some_both_1011	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		al_flip_some_both	1,0,1,1		outcond
+mem_al_flip_some_both_1101	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		al_flip_some_both	1,1,0,1		outcond
+mem_al_flip_some_both_1110	members_alleles	--bfile panel --sum_stats1 al_flip_some_a.txt --sum_stats2 al_flip_some_b.txt --init_h4 100 --out_cond		al_flip_some_both	1,1,1,0		outcond
+mem_al_indel_0001	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		al_indel	0,0,0,1		both
+mem_al_indel_0010	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		al_indel	0,0,1,0		both
+mem_al_indel_0100	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		al_indel	0,1,0,0		both
+mem_al_indel_0101	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		al_indel	0,1,0,1		both
+mem_al_indel_0110	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		al_indel	0,1,1,0		both
+mem_al_indel_0111	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		al_indel	0,1,1,1		both
+mem_al_indel_1000	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		al_indel	1,0,0,0		both
+mem_al_indel_1001	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		al_indel	1,0,0,1		both
+mem_al_indel_1010	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		al_indel	1,0,1,0		both
+mem_al_indel_1011	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		al_indel	1,0,1,1		both
+mem_al_indel_1101	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		al_indel	1,1,0,1		both
+mem_al_indel_1110	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_indel.txt --init_h4 100 --out_cond		al_indel	1,1,1,0		both
+mem_al_mismatch_one_0001	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		al_mismatch_one	0,0,0,1		outcond
+mem_al_mismatch_one_0010	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		al_mismatch_one	0,0,1,0		outcond
+mem_al_mismatch_one_0100	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		al_mismatch_one	0,1,0,0		outcond
+mem_al_mismatch_one_0101	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		al_mismatch_one	0,1,0,1		outcond
+mem_al_mismatch_one_0110	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		al_mismatch_one	0,1,1,0		outcond
+mem_al_mismatch_one_0111	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		al_mismatch_one	0,1,1,1		outcond
+mem_al_mismatch_one_1000	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		al_mismatch_one	1,0,0,0		outcond
+mem_al_mismatch_one_1001	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		al_mismatch_one	1,0,0,1		outcond
+mem_al_mismatch_one_1010	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		al_mismatch_one	1,0,1,0		outcond
+mem_al_mismatch_one_1011	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		al_mismatch_one	1,0,1,1		outcond
+mem_al_mismatch_one_1101	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		al_mismatch_one	1,1,0,1		outcond
+mem_al_mismatch_one_1110	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_mismatch_one.txt --init_h4 100 --out_cond		al_mismatch_one	1,1,1,0		outcond
+mem_al_numeric_0001	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		al_numeric	0,0,0,1		outcond
+mem_al_numeric_0010	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		al_numeric	0,0,1,0		outcond
+mem_al_numeric_0100	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		al_numeric	0,1,0,0		outcond
+mem_al_numeric_0101	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		al_numeric	0,1,0,1		outcond
+mem_al_numeric_0110	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		al_numeric	0,1,1,0		outcond
+mem_al_numeric_0111	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		al_numeric	0,1,1,1		outcond
+mem_al_numeric_1000	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		al_numeric	1,0,0,0		outcond
+mem_al_numeric_1001	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		al_numeric	1,0,0,1		outcond
+mem_al_numeric_1010	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		al_numeric	1,0,1,0		outcond
+mem_al_numeric_1011	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		al_numeric	1,0,1,1		outcond
+mem_al_numeric_1101	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		al_numeric	1,1,0,1		outcond
+mem_al_numeric_1110	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_numeric.txt --init_h4 100 --out_cond		al_numeric	1,1,1,0		outcond
+mem_al_same_0001	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		al_same	0,0,0,1		outcond
+mem_al_same_0010	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		al_same	0,0,1,0		outcond
+mem_al_same_0100	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		al_same	0,1,0,0		outcond
+mem_al_same_0101	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		al_same	0,1,0,1		outcond
+mem_al_same_0110	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		al_same	0,1,1,0		outcond
+mem_al_same_0111	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		al_same	0,1,1,1		outcond
+mem_al_same_1000	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		al_same	1,0,0,0		outcond
+mem_al_same_1001	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		al_same	1,0,0,1		outcond
+mem_al_same_1010	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		al_same	1,0,1,0		outcond
+mem_al_same_1011	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		al_same	1,0,1,1		outcond
+mem_al_same_1101	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		al_same	1,1,0,1		outcond
+mem_al_same_1110	members_alleles	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 al_same.txt --init_h4 100 --out_cond		al_same	1,1,1,0		outcond
+mem_coll_no_failure_panel_0001	members_collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		coll_no_failure_panel	0,0,0,1		both
+mem_coll_no_failure_panel_0010	members_collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		coll_no_failure_panel	0,0,1,0		both
+mem_coll_no_failure_panel_0100	members_collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		coll_no_failure_panel	0,1,0,0		both
+mem_coll_no_failure_panel_0101	members_collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		coll_no_failure_panel	0,1,0,1		both
+mem_coll_no_failure_panel_0110	members_collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		coll_no_failure_panel	0,1,1,0		both
+mem_coll_no_failure_panel_0111	members_collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		coll_no_failure_panel	0,1,1,1		both
+mem_coll_no_failure_panel_1000	members_collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		coll_no_failure_panel	1,0,0,0		both
+mem_coll_no_failure_panel_1001	members_collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		coll_no_failure_panel	1,0,0,1		both
+mem_coll_no_failure_panel_1010	members_collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		coll_no_failure_panel	1,0,1,0		both
+mem_coll_no_failure_panel_1011	members_collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		coll_no_failure_panel	1,0,1,1		both
+mem_coll_no_failure_panel_1101	members_collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		coll_no_failure_panel	1,1,0,1		both
+mem_coll_no_failure_panel_1110	members_collinear	--bfile panel --sum_stats1 gwas_tcoll.txt --sum_stats2 gwas_t2b.txt --init_h4 100		coll_no_failure_panel	1,1,1,0		both
+mem_coll_t0_tcoll_c0.5_0001	members_collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		coll_t0_tcoll_c0.5	0,0,0,1		one2
+mem_coll_t0_tcoll_c0.5_0010	members_collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		coll_t0_tcoll_c0.5	0,0,1,0		one2
+mem_coll_t0_tcoll_c0.5_0100	members_collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		coll_t0_tcoll_c0.5	0,1,0,0		one2
+mem_coll_t0_tcoll_c0.5_0101	members_collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		coll_t0_tcoll_c0.5	0,1,0,1		one2
+mem_coll_t0_tcoll_c0.5_0110	members_collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		coll_t0_tcoll_c0.5	0,1,1,0		one2
+mem_coll_t0_tcoll_c0.5_0111	members_collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		coll_t0_tcoll_c0.5	0,1,1,1		one2
+mem_coll_t0_tcoll_c0.5_1000	members_collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		coll_t0_tcoll_c0.5	1,0,0,0	A:0000	one2
+mem_coll_t0_tcoll_c0.5_1001	members_collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		coll_t0_tcoll_c0.5	1,0,0,1	mem_coll_t0_tcoll_c0.5_0001	one2
+mem_coll_t0_tcoll_c0.5_1010	members_collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		coll_t0_tcoll_c0.5	1,0,1,0	mem_coll_t0_tcoll_c0.5_0010	one2
+mem_coll_t0_tcoll_c0.5_1011	members_collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		coll_t0_tcoll_c0.5	1,0,1,1	A:0011	one2
+mem_coll_t0_tcoll_c0.5_1101	members_collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		coll_t0_tcoll_c0.5	1,1,0,1	mem_coll_t0_tcoll_c0.5_0101	one2
+mem_coll_t0_tcoll_c0.5_1110	members_collinear	--bfile panel_x --sum_stats1 gwas_t0.txt --sum_stats2 gwas_tcoll_x.txt --init_h4 100 --collinear 0.5		coll_t0_tcoll_c0.5	1,1,1,0	mem_coll_t0_tcoll_c0.5_0110	one2
+mem_coll_tcoll_t0_c0.5_0001	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		coll_tcoll_t0_c0.5	0,0,0,1		one1
+mem_coll_tcoll_t0_c0.5_0010	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		coll_tcoll_t0_c0.5	0,0,1,0		one1
+mem_coll_tcoll_t0_c0.5_0100	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		coll_tcoll_t0_c0.5	0,1,0,0	A:0000	one1
+mem_coll_tcoll_t0_c0.5_0101	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		coll_tcoll_t0_c0.5	0,1,0,1	mem_coll_tcoll_t0_c0.5_0001	one1
+mem_coll_tcoll_t0_c0.5_0110	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		coll_tcoll_t0_c0.5	0,1,1,0	mem_coll_tcoll_t0_c0.5_0010	one1
+mem_coll_tcoll_t0_c0.5_0111	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		coll_tcoll_t0_c0.5	0,1,1,1	A:0011	one1
+mem_coll_tcoll_t0_c0.5_1000	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		coll_tcoll_t0_c0.5	1,0,0,0		one1
+mem_coll_tcoll_t0_c0.5_1001	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		coll_tcoll_t0_c0.5	1,0,0,1		one1
+mem_coll_tcoll_t0_c0.5_1010	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		coll_tcoll_t0_c0.5	1,0,1,0		one1
+mem_coll_tcoll_t0_c0.5_1011	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		coll_tcoll_t0_c0.5	1,0,1,1		one1
+mem_coll_tcoll_t0_c0.5_1101	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		coll_tcoll_t0_c0.5	1,1,0,1	mem_coll_tcoll_t0_c0.5_1001	one1
+mem_coll_tcoll_t0_c0.5_1110	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.5		coll_tcoll_t0_c0.5	1,1,1,0	mem_coll_tcoll_t0_c0.5_1010	one1
+mem_coll_tcoll_x_t2b_x_c0.8_0001	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		coll_tcoll_x_t2b_x_c0.8	0,0,0,1		both
+mem_coll_tcoll_x_t2b_x_c0.8_0010	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		coll_tcoll_x_t2b_x_c0.8	0,0,1,0		both
+mem_coll_tcoll_x_t2b_x_c0.8_0100	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		coll_tcoll_x_t2b_x_c0.8	0,1,0,0		both
+mem_coll_tcoll_x_t2b_x_c0.8_0101	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		coll_tcoll_x_t2b_x_c0.8	0,1,0,1		both
+mem_coll_tcoll_x_t2b_x_c0.8_0110	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		coll_tcoll_x_t2b_x_c0.8	0,1,1,0		both
+mem_coll_tcoll_x_t2b_x_c0.8_0111	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		coll_tcoll_x_t2b_x_c0.8	0,1,1,1		both
+mem_coll_tcoll_x_t2b_x_c0.8_1000	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		coll_tcoll_x_t2b_x_c0.8	1,0,0,0		both
+mem_coll_tcoll_x_t2b_x_c0.8_1001	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		coll_tcoll_x_t2b_x_c0.8	1,0,0,1		both
+mem_coll_tcoll_x_t2b_x_c0.8_1010	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		coll_tcoll_x_t2b_x_c0.8	1,0,1,0		both
+mem_coll_tcoll_x_t2b_x_c0.8_1011	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		coll_tcoll_x_t2b_x_c0.8	1,0,1,1		both
+mem_coll_tcoll_x_t2b_x_c0.8_1101	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		coll_tcoll_x_t2b_x_c0.8	1,1,0,1		both
+mem_coll_tcoll_x_t2b_x_c0.8_1110	members_collinear	--bfile panel_x --sum_stats1 gwas_tcoll_x.txt --sum_stats2 gwas_t2b_x.txt --init_h4 100 --collinear 0.8		coll_tcoll_x_t2b_x_c0.8	1,1,1,0		both
+mem_combo_03_0001	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		combo_03	0,0,0,1		one2
+mem_combo_03_0010	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		combo_03	0,0,1,0		one2
+mem_combo_03_0100	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		combo_03	0,1,0,0		one2
+mem_combo_03_0101	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		combo_03	0,1,0,1		one2
+mem_combo_03_0110	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		combo_03	0,1,1,0		one2
+mem_combo_03_0111	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		combo_03	0,1,1,1		one2
+mem_combo_03_1000	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		combo_03	1,0,0,0	A:0000	one2
+mem_combo_03_1001	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		combo_03	1,0,0,1	mem_combo_03_0001	one2
+mem_combo_03_1010	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		combo_03	1,0,1,0	mem_combo_03_0010	one2
+mem_combo_03_1011	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		combo_03	1,0,1,1	A:0011	one2
+mem_combo_03_1101	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		combo_03	1,1,0,1	mem_combo_03_0101	one2
+mem_combo_03_1110	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --ld_window 30 --p_cutoff2 1e-12 --top_snp 2 --p_cutoff 1e-10 --init_h4 50		combo_03	1,1,1,0	mem_combo_03_0110	one2
+mem_combo_04_0001	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		combo_04	0,0,0,1		both
+mem_combo_04_0010	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		combo_04	0,0,1,0		both
+mem_combo_04_0100	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		combo_04	0,1,0,0		both
+mem_combo_04_0101	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		combo_04	0,1,0,1		both
+mem_combo_04_0110	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		combo_04	0,1,1,0		both
+mem_combo_04_0111	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		combo_04	0,1,1,1		both
+mem_combo_04_1000	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		combo_04	1,0,0,0		both
+mem_combo_04_1001	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		combo_04	1,0,0,1		both
+mem_combo_04_1010	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		combo_04	1,0,1,0		both
+mem_combo_04_1011	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		combo_04	1,0,1,1		both
+mem_combo_04_1101	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		combo_04	1,1,0,1		both
+mem_combo_04_1110	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 50 --ld_window 80 --out_cond		combo_04	1,1,1,0		both
+mem_combo_11_0001	members_combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		combo_11	0,0,0,1		one1
+mem_combo_11_0010	members_combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		combo_11	0,0,1,0		one1
+mem_combo_11_0100	members_combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		combo_11	0,1,0,0	A:0000	one1
+mem_combo_11_0101	members_combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		combo_11	0,1,0,1	mem_combo_11_0001	one1
+mem_combo_11_0110	members_combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		combo_11	0,1,1,0	mem_combo_11_0010	one1
+mem_combo_11_0111	members_combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		combo_11	0,1,1,1	A:0011	one1
+mem_combo_11_1000	members_combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		combo_11	1,0,0,0		one1
+mem_combo_11_1001	members_combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		combo_11	1,0,0,1		one1
+mem_combo_11_1010	members_combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		combo_11	1,0,1,0		one1
+mem_combo_11_1011	members_combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		combo_11	1,0,1,1		one1
+mem_combo_11_1101	members_combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		combo_11	1,1,0,1	mem_combo_11_1001	one1
+mem_combo_11_1110	members_combination	--bfile panel_chr2 --sum_stats1 gwas_t2a.txt --sum_stats2 gwas_t2b.txt --init_h4 100 --freq_threshold 0.1 --chr 1 --collinear 0.99 --out_cond		combo_11	1,1,1,0	mem_combo_11_1010	one1
+mem_combo_16_0001	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		combo_16	0,0,0,1		one1
+mem_combo_16_0010	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		combo_16	0,0,1,0		one1
+mem_combo_16_0100	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		combo_16	0,1,0,0	A:0000	one1
+mem_combo_16_0101	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		combo_16	0,1,0,1	mem_combo_16_0001	one1
+mem_combo_16_0110	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		combo_16	0,1,1,0	mem_combo_16_0010	one1
+mem_combo_16_0111	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		combo_16	0,1,1,1	A:0011	one1
+mem_combo_16_1000	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		combo_16	1,0,0,0		one1
+mem_combo_16_1001	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		combo_16	1,0,0,1		one1
+mem_combo_16_1010	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		combo_16	1,0,1,0		one1
+mem_combo_16_1011	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		combo_16	1,0,1,1		one1
+mem_combo_16_1101	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		combo_16	1,1,0,1	mem_combo_16_1001	one1
+mem_combo_16_1110	members_combination	--bfile panel_miss --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --collinear 0.99 --n2 2000 --coloc_pp 1e-3 1e-3 1e-4		combo_16	1,1,1,0	mem_combo_16_1010	one1
+mem_combo_18_0001	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		combo_18	0,0,0,1		one2
+mem_combo_18_0010	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		combo_18	0,0,1,0		one2
+mem_combo_18_0100	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		combo_18	0,1,0,0		one2
+mem_combo_18_0101	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		combo_18	0,1,0,1		one2
+mem_combo_18_0110	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		combo_18	0,1,1,0		one2
+mem_combo_18_0111	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		combo_18	0,1,1,1		one2
+mem_combo_18_1000	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		combo_18	1,0,0,0	A:0000	one2
+mem_combo_18_1001	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		combo_18	1,0,0,1	mem_combo_18_0001	one2
+mem_combo_18_1010	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		combo_18	1,0,1,0	mem_combo_18_0010	one2
+mem_combo_18_1011	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		combo_18	1,0,1,1	A:0011	one2
+mem_combo_18_1101	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		combo_18	1,1,0,1	mem_combo_18_0101	one2
+mem_combo_18_1110	members_combination	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t2a.txt --init_h4 100 --freq_threshold 0.1 --collinear 0.99 --n1 1000 --ld_window 30		combo_18	1,1,1,0	mem_combo_18_0110	one2
+mem_combo_30_0001	members_combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		combo_30	0,0,0,1		both
+mem_combo_30_0010	members_combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		combo_30	0,0,1,0		both
+mem_combo_30_0100	members_combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		combo_30	0,1,0,0		both
+mem_combo_30_0101	members_combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		combo_30	0,1,0,1		both
+mem_combo_30_0110	members_combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		combo_30	0,1,1,0		both
+mem_combo_30_0111	members_combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		combo_30	0,1,1,1		both
+mem_combo_30_1000	members_combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		combo_30	1,0,0,0		both
+mem_combo_30_1001	members_combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		combo_30	1,0,0,1		both
+mem_combo_30_1010	members_combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		combo_30	1,0,1,0		both
+mem_combo_30_1011	members_combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		combo_30	1,0,1,1		both
+mem_combo_30_1101	members_combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		combo_30	1,1,0,1		both
+mem_combo_30_1110	members_combination	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1 --p_cutoff2 1e-12		combo_30	1,1,1,0		both
+mem_fold_1x1_0001	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		fold_1x1	0,0,0,1		folder
+mem_fold_1x1_0010	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		fold_1x1	0,0,1,0		folder
+mem_fold_1x1_0100	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		fold_1x1	0,1,0,0		folder
+mem_fold_1x1_0101	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		fold_1x1	0,1,0,1		folder
+mem_fold_1x1_0110	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		fold_1x1	0,1,1,0		folder
+mem_fold_1x1_0111	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		fold_1x1	0,1,1,1		folder
+mem_fold_1x1_1000	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		fold_1x1	1,0,0,0		folder
+mem_fold_1x1_1001	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		fold_1x1	1,0,0,1		folder
+mem_fold_1x1_1010	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		fold_1x1	1,0,1,0		folder
+mem_fold_1x1_1011	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		fold_1x1	1,0,1,1		folder
+mem_fold_1x1_1101	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		fold_1x1	1,1,0,1		folder
+mem_fold_1x1_1110	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100		fold_1x1	1,1,1,0		folder
+mem_fold_1x1_outcond_0001	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		fold_1x1_outcond	0,0,0,1		folder
+mem_fold_1x1_outcond_0010	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		fold_1x1_outcond	0,0,1,0		folder
+mem_fold_1x1_outcond_0100	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		fold_1x1_outcond	0,1,0,0		folder
+mem_fold_1x1_outcond_0101	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		fold_1x1_outcond	0,1,0,1		folder
+mem_fold_1x1_outcond_0110	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		fold_1x1_outcond	0,1,1,0		folder
+mem_fold_1x1_outcond_0111	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		fold_1x1_outcond	0,1,1,1		folder
+mem_fold_1x1_outcond_1000	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		fold_1x1_outcond	1,0,0,0		folder
+mem_fold_1x1_outcond_1001	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		fold_1x1_outcond	1,0,0,1		folder
+mem_fold_1x1_outcond_1010	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		fold_1x1_outcond	1,0,1,0		folder
+mem_fold_1x1_outcond_1011	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		fold_1x1_outcond	1,0,1,1		folder
+mem_fold_1x1_outcond_1101	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		fold_1x1_outcond	1,1,0,1		folder
+mem_fold_1x1_outcond_1110	members_folder	--bfile panel --sum_stats1 fold1_a --sum_stats2 fold1_b --init_h4 100 --out_cond		fold_1x1_outcond	1,1,1,0		folder
+mem_fq_shift_a_default_0001	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_a_default	0,0,0,1		both
+mem_fq_shift_a_default_0010	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_a_default	0,0,1,0		both
+mem_fq_shift_a_default_0100	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_a_default	0,1,0,0		both
+mem_fq_shift_a_default_0101	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_a_default	0,1,0,1		both
+mem_fq_shift_a_default_0110	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_a_default	0,1,1,0		both
+mem_fq_shift_a_default_0111	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_a_default	0,1,1,1		both
+mem_fq_shift_a_default_1000	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_a_default	1,0,0,0		both
+mem_fq_shift_a_default_1001	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_a_default	1,0,0,1		both
+mem_fq_shift_a_default_1010	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_a_default	1,0,1,0		both
+mem_fq_shift_a_default_1011	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_a_default	1,0,1,1		both
+mem_fq_shift_a_default_1101	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_a_default	1,1,0,1		both
+mem_fq_shift_a_default_1110	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_a_default	1,1,1,0		both
+mem_fq_shift_a_thr0.3_0001	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_a_thr0.3	0,0,0,1		freq
+mem_fq_shift_a_thr0.3_0010	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_a_thr0.3	0,0,1,0		freq
+mem_fq_shift_a_thr0.3_0100	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_a_thr0.3	0,1,0,0		freq
+mem_fq_shift_a_thr0.3_0101	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_a_thr0.3	0,1,0,1		freq
+mem_fq_shift_a_thr0.3_0110	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_a_thr0.3	0,1,1,0		freq
+mem_fq_shift_a_thr0.3_0111	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_a_thr0.3	0,1,1,1		freq
+mem_fq_shift_a_thr0.3_1000	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_a_thr0.3	1,0,0,0		freq
+mem_fq_shift_a_thr0.3_1001	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_a_thr0.3	1,0,0,1		freq
+mem_fq_shift_a_thr0.3_1010	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_a_thr0.3	1,0,1,0		freq
+mem_fq_shift_a_thr0.3_1011	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_a_thr0.3	1,0,1,1		freq
+mem_fq_shift_a_thr0.3_1101	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_a_thr0.3	1,1,0,1		freq
+mem_fq_shift_a_thr0.3_1110	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_a_thr0.3	1,1,1,0		freq
+mem_fq_shift_a_thr1_0001	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_a_thr1	0,0,0,1	A:0000	freq
+mem_fq_shift_a_thr1_0010	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_a_thr1	0,0,1,0	A:0000	freq
+mem_fq_shift_a_thr1_0100	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_a_thr1	0,1,0,0		freq
+mem_fq_shift_a_thr1_0101	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_a_thr1	0,1,0,1	mem_fq_shift_a_thr1_0100	freq
+mem_fq_shift_a_thr1_0110	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_a_thr1	0,1,1,0	mem_fq_shift_a_thr1_0100	freq
+mem_fq_shift_a_thr1_0111	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_a_thr1	0,1,1,1	mem_fq_shift_a_thr1_0100	freq
+mem_fq_shift_a_thr1_1000	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_a_thr1	1,0,0,0		freq
+mem_fq_shift_a_thr1_1001	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_a_thr1	1,0,0,1	mem_fq_shift_a_thr1_1000	freq
+mem_fq_shift_a_thr1_1010	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_a_thr1	1,0,1,0	mem_fq_shift_a_thr1_1000	freq
+mem_fq_shift_a_thr1_1011	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_a_thr1	1,0,1,1	mem_fq_shift_a_thr1_1000	freq
+mem_fq_shift_a_thr1_1101	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_a_thr1	1,1,0,1	A:1100	freq
+mem_fq_shift_a_thr1_1110	members_frequency	--bfile panel --sum_stats1 fq_shift_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_a_thr1	1,1,1,0	A:1100	freq
+mem_fq_shift_b_thr0.1_0001	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_b_thr0.1	0,0,0,1		freq
+mem_fq_shift_b_thr0.1_0010	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_b_thr0.1	0,0,1,0		freq
+mem_fq_shift_b_thr0.1_0100	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_b_thr0.1	0,1,0,0		freq
+mem_fq_shift_b_thr0.1_0101	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_b_thr0.1	0,1,0,1		freq
+mem_fq_shift_b_thr0.1_0110	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_b_thr0.1	0,1,1,0		freq
+mem_fq_shift_b_thr0.1_0111	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_b_thr0.1	0,1,1,1		freq
+mem_fq_shift_b_thr0.1_1000	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_b_thr0.1	1,0,0,0		freq
+mem_fq_shift_b_thr0.1_1001	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_b_thr0.1	1,0,0,1		freq
+mem_fq_shift_b_thr0.1_1010	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_b_thr0.1	1,0,1,0		freq
+mem_fq_shift_b_thr0.1_1011	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_b_thr0.1	1,0,1,1		freq
+mem_fq_shift_b_thr0.1_1101	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_b_thr0.1	1,1,0,1		freq
+mem_fq_shift_b_thr0.1_1110	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_b_thr0.1	1,1,1,0		freq
+mem_fq_shift_many_a_default_0001	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_many_a_default	0,0,0,1		freq
+mem_fq_shift_many_a_default_0010	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_many_a_default	0,0,1,0		freq
+mem_fq_shift_many_a_default_0100	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_many_a_default	0,1,0,0		freq
+mem_fq_shift_many_a_default_0101	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_many_a_default	0,1,0,1		freq
+mem_fq_shift_many_a_default_0110	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_many_a_default	0,1,1,0		freq
+mem_fq_shift_many_a_default_0111	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_many_a_default	0,1,1,1		freq
+mem_fq_shift_many_a_default_1000	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_many_a_default	1,0,0,0		freq
+mem_fq_shift_many_a_default_1001	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_many_a_default	1,0,0,1		freq
+mem_fq_shift_many_a_default_1010	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_many_a_default	1,0,1,0		freq
+mem_fq_shift_many_a_default_1011	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_many_a_default	1,0,1,1		freq
+mem_fq_shift_many_a_default_1101	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_many_a_default	1,1,0,1		freq
+mem_fq_shift_many_a_default_1110	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100		fq_shift_many_a_default	1,1,1,0		freq
+mem_fq_shift_many_a_thr0.1_0001	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_a_thr0.1	0,0,0,1		freq
+mem_fq_shift_many_a_thr0.1_0010	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_a_thr0.1	0,0,1,0		freq
+mem_fq_shift_many_a_thr0.1_0100	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_a_thr0.1	0,1,0,0		freq
+mem_fq_shift_many_a_thr0.1_0101	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_a_thr0.1	0,1,0,1		freq
+mem_fq_shift_many_a_thr0.1_0110	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_a_thr0.1	0,1,1,0		freq
+mem_fq_shift_many_a_thr0.1_0111	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_a_thr0.1	0,1,1,1		freq
+mem_fq_shift_many_a_thr0.1_1000	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_a_thr0.1	1,0,0,0		freq
+mem_fq_shift_many_a_thr0.1_1001	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_a_thr0.1	1,0,0,1		freq
+mem_fq_shift_many_a_thr0.1_1010	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_a_thr0.1	1,0,1,0		freq
+mem_fq_shift_many_a_thr0.1_1011	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_a_thr0.1	1,0,1,1		freq
+mem_fq_shift_many_a_thr0.1_1101	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_a_thr0.1	1,1,0,1		freq
+mem_fq_shift_many_a_thr0.1_1110	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_a_thr0.1	1,1,1,0		freq
+mem_fq_shift_many_a_thr0.3_0001	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_a_thr0.3	0,0,0,1		freq
+mem_fq_shift_many_a_thr0.3_0010	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_a_thr0.3	0,0,1,0		freq
+mem_fq_shift_many_a_thr0.3_0100	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_a_thr0.3	0,1,0,0		freq
+mem_fq_shift_many_a_thr0.3_0101	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_a_thr0.3	0,1,0,1		freq
+mem_fq_shift_many_a_thr0.3_0110	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_a_thr0.3	0,1,1,0		freq
+mem_fq_shift_many_a_thr0.3_0111	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_a_thr0.3	0,1,1,1		freq
+mem_fq_shift_many_a_thr0.3_1000	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_a_thr0.3	1,0,0,0		freq
+mem_fq_shift_many_a_thr0.3_1001	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_a_thr0.3	1,0,0,1		freq
+mem_fq_shift_many_a_thr0.3_1010	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_a_thr0.3	1,0,1,0		freq
+mem_fq_shift_many_a_thr0.3_1011	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_a_thr0.3	1,0,1,1		freq
+mem_fq_shift_many_a_thr0.3_1101	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_a_thr0.3	1,1,0,1		freq
+mem_fq_shift_many_a_thr0.3_1110	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_a_thr0.3	1,1,1,0		freq
+mem_fq_shift_many_a_thr1_0001	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_many_a_thr1	0,0,0,1	A:0000	both
+mem_fq_shift_many_a_thr1_0010	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_many_a_thr1	0,0,1,0	A:0000	both
+mem_fq_shift_many_a_thr1_0100	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_many_a_thr1	0,1,0,0		both
+mem_fq_shift_many_a_thr1_0101	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_many_a_thr1	0,1,0,1	mem_fq_shift_many_a_thr1_0100	both
+mem_fq_shift_many_a_thr1_0110	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_many_a_thr1	0,1,1,0	mem_fq_shift_many_a_thr1_0100	both
+mem_fq_shift_many_a_thr1_0111	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_many_a_thr1	0,1,1,1	mem_fq_shift_many_a_thr1_0100	both
+mem_fq_shift_many_a_thr1_1000	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_many_a_thr1	1,0,0,0		both
+mem_fq_shift_many_a_thr1_1001	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_many_a_thr1	1,0,0,1	mem_fq_shift_many_a_thr1_1000	both
+mem_fq_shift_many_a_thr1_1010	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_many_a_thr1	1,0,1,0	mem_fq_shift_many_a_thr1_1000	both
+mem_fq_shift_many_a_thr1_1011	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_many_a_thr1	1,0,1,1	mem_fq_shift_many_a_thr1_1000	both
+mem_fq_shift_many_a_thr1_1101	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_many_a_thr1	1,1,0,1	A:1100	both
+mem_fq_shift_many_a_thr1_1110	members_frequency	--bfile panel --sum_stats1 fq_shift_many_a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 1		fq_shift_many_a_thr1	1,1,1,0	A:1100	both
+mem_fq_shift_many_b_default_0001	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		fq_shift_many_b_default	0,0,0,1		freq
+mem_fq_shift_many_b_default_0010	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		fq_shift_many_b_default	0,0,1,0		freq
+mem_fq_shift_many_b_default_0100	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		fq_shift_many_b_default	0,1,0,0		freq
+mem_fq_shift_many_b_default_0101	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		fq_shift_many_b_default	0,1,0,1		freq
+mem_fq_shift_many_b_default_0110	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		fq_shift_many_b_default	0,1,1,0		freq
+mem_fq_shift_many_b_default_0111	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		fq_shift_many_b_default	0,1,1,1		freq
+mem_fq_shift_many_b_default_1000	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		fq_shift_many_b_default	1,0,0,0		freq
+mem_fq_shift_many_b_default_1001	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		fq_shift_many_b_default	1,0,0,1		freq
+mem_fq_shift_many_b_default_1010	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		fq_shift_many_b_default	1,0,1,0		freq
+mem_fq_shift_many_b_default_1011	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		fq_shift_many_b_default	1,0,1,1		freq
+mem_fq_shift_many_b_default_1101	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		fq_shift_many_b_default	1,1,0,1		freq
+mem_fq_shift_many_b_default_1110	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100		fq_shift_many_b_default	1,1,1,0		freq
+mem_fq_shift_many_b_thr0.1_0001	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_b_thr0.1	0,0,0,1		both
+mem_fq_shift_many_b_thr0.1_0010	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_b_thr0.1	0,0,1,0		both
+mem_fq_shift_many_b_thr0.1_0100	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_b_thr0.1	0,1,0,0		both
+mem_fq_shift_many_b_thr0.1_0101	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_b_thr0.1	0,1,0,1		both
+mem_fq_shift_many_b_thr0.1_0110	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_b_thr0.1	0,1,1,0		both
+mem_fq_shift_many_b_thr0.1_0111	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_b_thr0.1	0,1,1,1		both
+mem_fq_shift_many_b_thr0.1_1000	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_b_thr0.1	1,0,0,0		both
+mem_fq_shift_many_b_thr0.1_1001	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_b_thr0.1	1,0,0,1		both
+mem_fq_shift_many_b_thr0.1_1010	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_b_thr0.1	1,0,1,0		both
+mem_fq_shift_many_b_thr0.1_1011	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_b_thr0.1	1,0,1,1		both
+mem_fq_shift_many_b_thr0.1_1101	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_b_thr0.1	1,1,0,1		both
+mem_fq_shift_many_b_thr0.1_1110	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.1		fq_shift_many_b_thr0.1	1,1,1,0		both
+mem_fq_shift_many_b_thr0.3_0001	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_b_thr0.3	0,0,0,1		freq
+mem_fq_shift_many_b_thr0.3_0010	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_b_thr0.3	0,0,1,0		freq
+mem_fq_shift_many_b_thr0.3_0100	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_b_thr0.3	0,1,0,0		freq
+mem_fq_shift_many_b_thr0.3_0101	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_b_thr0.3	0,1,0,1		freq
+mem_fq_shift_many_b_thr0.3_0110	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_b_thr0.3	0,1,1,0		freq
+mem_fq_shift_many_b_thr0.3_0111	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_b_thr0.3	0,1,1,1		freq
+mem_fq_shift_many_b_thr0.3_1000	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_b_thr0.3	1,0,0,0		freq
+mem_fq_shift_many_b_thr0.3_1001	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_b_thr0.3	1,0,0,1		freq
+mem_fq_shift_many_b_thr0.3_1010	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_b_thr0.3	1,0,1,0		freq
+mem_fq_shift_many_b_thr0.3_1011	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_b_thr0.3	1,0,1,1		freq
+mem_fq_shift_many_b_thr0.3_1101	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_b_thr0.3	1,1,0,1		freq
+mem_fq_shift_many_b_thr0.3_1110	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fq_shift_many_b.txt --init_h4 100 --freq_threshold 0.3		fq_shift_many_b_thr0.3	1,1,1,0		freq
+mem_inp_fmt_header_lower_b_0001	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		inp_fmt_header_lower_b	0,0,0,1		both
+mem_inp_fmt_header_lower_b_0010	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		inp_fmt_header_lower_b	0,0,1,0		both
+mem_inp_fmt_header_lower_b_0100	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		inp_fmt_header_lower_b	0,1,0,0		both
+mem_inp_fmt_header_lower_b_0101	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		inp_fmt_header_lower_b	0,1,0,1		both
+mem_inp_fmt_header_lower_b_0110	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		inp_fmt_header_lower_b	0,1,1,0		both
+mem_inp_fmt_header_lower_b_0111	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		inp_fmt_header_lower_b	0,1,1,1		both
+mem_inp_fmt_header_lower_b_1000	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		inp_fmt_header_lower_b	1,0,0,0		both
+mem_inp_fmt_header_lower_b_1001	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		inp_fmt_header_lower_b	1,0,0,1		both
+mem_inp_fmt_header_lower_b_1010	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		inp_fmt_header_lower_b	1,0,1,0		both
+mem_inp_fmt_header_lower_b_1011	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		inp_fmt_header_lower_b	1,0,1,1		both
+mem_inp_fmt_header_lower_b_1101	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		inp_fmt_header_lower_b	1,1,0,1		both
+mem_inp_fmt_header_lower_b_1110	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_header_lower.txt --init_h4 100		inp_fmt_header_lower_b	1,1,1,0		both
+mem_inp_fmt_upper_alleles_mixed_b_0001	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		inp_fmt_upper_alleles_mixed_b	0,0,0,1		both
+mem_inp_fmt_upper_alleles_mixed_b_0010	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		inp_fmt_upper_alleles_mixed_b	0,0,1,0		both
+mem_inp_fmt_upper_alleles_mixed_b_0100	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		inp_fmt_upper_alleles_mixed_b	0,1,0,0		both
+mem_inp_fmt_upper_alleles_mixed_b_0101	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		inp_fmt_upper_alleles_mixed_b	0,1,0,1		both
+mem_inp_fmt_upper_alleles_mixed_b_0110	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		inp_fmt_upper_alleles_mixed_b	0,1,1,0		both
+mem_inp_fmt_upper_alleles_mixed_b_0111	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		inp_fmt_upper_alleles_mixed_b	0,1,1,1		both
+mem_inp_fmt_upper_alleles_mixed_b_1000	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		inp_fmt_upper_alleles_mixed_b	1,0,0,0		both
+mem_inp_fmt_upper_alleles_mixed_b_1001	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		inp_fmt_upper_alleles_mixed_b	1,0,0,1		both
+mem_inp_fmt_upper_alleles_mixed_b_1010	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		inp_fmt_upper_alleles_mixed_b	1,0,1,0		both
+mem_inp_fmt_upper_alleles_mixed_b_1011	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		inp_fmt_upper_alleles_mixed_b	1,0,1,1		both
+mem_inp_fmt_upper_alleles_mixed_b_1101	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		inp_fmt_upper_alleles_mixed_b	1,1,0,1		both
+mem_inp_fmt_upper_alleles_mixed_b_1110	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 fmt_upper_alleles_mixed.txt --init_h4 100		inp_fmt_upper_alleles_mixed_b	1,1,1,0		both
+mem_inp_nine_gtn_0001	members_input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nine_gtn	0,0,0,1		both
+mem_inp_nine_gtn_0010	members_input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nine_gtn	0,0,1,0		both
+mem_inp_nine_gtn_0100	members_input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nine_gtn	0,1,0,0		both
+mem_inp_nine_gtn_0101	members_input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nine_gtn	0,1,0,1		both
+mem_inp_nine_gtn_0110	members_input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nine_gtn	0,1,1,0		both
+mem_inp_nine_gtn_0111	members_input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nine_gtn	0,1,1,1		both
+mem_inp_nine_gtn_1000	members_input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nine_gtn	1,0,0,0	A:0000	both
+mem_inp_nine_gtn_1001	members_input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nine_gtn	1,0,0,1	mem_inp_nine_gtn_0001	both
+mem_inp_nine_gtn_1010	members_input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nine_gtn	1,0,1,0	mem_inp_nine_gtn_0010	both
+mem_inp_nine_gtn_1011	members_input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nine_gtn	1,0,1,1	A:0011	both
+mem_inp_nine_gtn_1101	members_input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nine_gtn	1,1,0,1	mem_inp_nine_gtn_0101	both
+mem_inp_nine_gtn_1110	members_input	--bfile panel --sum_stats1 fmt_nine_cols_gtn.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nine_gtn	1,1,1,0	mem_inp_nine_gtn_0110	both
+mem_inp_nm_b_sub_a_0001	members_input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nm_b_sub_a	0,0,0,1		both
+mem_inp_nm_b_sub_a_0010	members_input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nm_b_sub_a	0,0,1,0	A:0000	both
+mem_inp_nm_b_sub_a_0100	members_input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nm_b_sub_a	0,1,0,0		both
+mem_inp_nm_b_sub_a_0101	members_input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nm_b_sub_a	0,1,0,1		both
+mem_inp_nm_b_sub_a_0110	members_input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nm_b_sub_a	0,1,1,0	mem_inp_nm_b_sub_a_0100	both
+mem_inp_nm_b_sub_a_0111	members_input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nm_b_sub_a	0,1,1,1	mem_inp_nm_b_sub_a_0101	both
+mem_inp_nm_b_sub_a_1000	members_input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nm_b_sub_a	1,0,0,0		both
+mem_inp_nm_b_sub_a_1001	members_input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nm_b_sub_a	1,0,0,1		both
+mem_inp_nm_b_sub_a_1010	members_input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nm_b_sub_a	1,0,1,0	mem_inp_nm_b_sub_a_1000	both
+mem_inp_nm_b_sub_a_1011	members_input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nm_b_sub_a	1,0,1,1	mem_inp_nm_b_sub_a_1001	both
+mem_inp_nm_b_sub_a_1101	members_input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nm_b_sub_a	1,1,0,1		both
+mem_inp_nm_b_sub_a_1110	members_input	--bfile panel --sum_stats1 nm_b_sub.txt --sum_stats2 gwas_t3b.txt --init_h4 100		inp_nm_b_sub_a	1,1,1,0	A:1100	both
+mem_inp_num_freq_big400_b_0001	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		inp_num_freq_big400_b	0,0,0,1		both
+mem_inp_num_freq_big400_b_0010	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		inp_num_freq_big400_b	0,0,1,0		both
+mem_inp_num_freq_big400_b_0100	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		inp_num_freq_big400_b	0,1,0,0		both
+mem_inp_num_freq_big400_b_0101	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		inp_num_freq_big400_b	0,1,0,1		both
+mem_inp_num_freq_big400_b_0110	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		inp_num_freq_big400_b	0,1,1,0		both
+mem_inp_num_freq_big400_b_0111	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		inp_num_freq_big400_b	0,1,1,1		both
+mem_inp_num_freq_big400_b_1000	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		inp_num_freq_big400_b	1,0,0,0		both
+mem_inp_num_freq_big400_b_1001	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		inp_num_freq_big400_b	1,0,0,1		both
+mem_inp_num_freq_big400_b_1010	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		inp_num_freq_big400_b	1,0,1,0		both
+mem_inp_num_freq_big400_b_1011	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		inp_num_freq_big400_b	1,0,1,1		both
+mem_inp_num_freq_big400_b_1101	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		inp_num_freq_big400_b	1,1,0,1		both
+mem_inp_num_freq_big400_b_1110	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 num_freq_big400.txt --init_h4 100		inp_num_freq_big400_b	1,1,1,0		both
+mem_inp_val_tinyz_b_0001	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		inp_val_tinyz_b	0,0,0,1		one1
+mem_inp_val_tinyz_b_0010	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		inp_val_tinyz_b	0,0,1,0		one1
+mem_inp_val_tinyz_b_0100	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		inp_val_tinyz_b	0,1,0,0	A:0000	one1
+mem_inp_val_tinyz_b_0101	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		inp_val_tinyz_b	0,1,0,1	mem_inp_val_tinyz_b_0001	one1
+mem_inp_val_tinyz_b_0110	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		inp_val_tinyz_b	0,1,1,0	mem_inp_val_tinyz_b_0010	one1
+mem_inp_val_tinyz_b_0111	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		inp_val_tinyz_b	0,1,1,1	A:0011	one1
+mem_inp_val_tinyz_b_1000	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		inp_val_tinyz_b	1,0,0,0		one1
+mem_inp_val_tinyz_b_1001	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		inp_val_tinyz_b	1,0,0,1		one1
+mem_inp_val_tinyz_b_1010	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		inp_val_tinyz_b	1,0,1,0		one1
+mem_inp_val_tinyz_b_1011	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		inp_val_tinyz_b	1,0,1,1		one1
+mem_inp_val_tinyz_b_1101	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		inp_val_tinyz_b	1,1,0,1	mem_inp_val_tinyz_b_1001	one1
+mem_inp_val_tinyz_b_1110	members_input	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 val_tinyz.txt --init_h4 100		inp_val_tinyz_b	1,1,1,0	mem_inp_val_tinyz_b_1010	one1
+mem_maf_edge_0.101_0001	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		maf_edge_0.101	0,0,0,1	A:0000	freq
+mem_maf_edge_0.101_0010	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		maf_edge_0.101	0,0,1,0	A:0000	freq
+mem_maf_edge_0.101_0100	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		maf_edge_0.101	0,1,0,0		freq
+mem_maf_edge_0.101_0101	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		maf_edge_0.101	0,1,0,1	mem_maf_edge_0.101_0100	freq
+mem_maf_edge_0.101_0110	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		maf_edge_0.101	0,1,1,0	mem_maf_edge_0.101_0100	freq
+mem_maf_edge_0.101_0111	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		maf_edge_0.101	0,1,1,1	mem_maf_edge_0.101_0100	freq
+mem_maf_edge_0.101_1000	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		maf_edge_0.101	1,0,0,0		freq
+mem_maf_edge_0.101_1001	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		maf_edge_0.101	1,0,0,1	mem_maf_edge_0.101_1000	freq
+mem_maf_edge_0.101_1010	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		maf_edge_0.101	1,0,1,0	mem_maf_edge_0.101_1000	freq
+mem_maf_edge_0.101_1011	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		maf_edge_0.101	1,0,1,1	mem_maf_edge_0.101_1000	freq
+mem_maf_edge_0.101_1101	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		maf_edge_0.101	1,1,0,1	A:1100	freq
+mem_maf_edge_0.101_1110	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.101		maf_edge_0.101	1,1,1,0	A:1100	freq
+mem_maf_edge_0.1_0001	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		maf_edge_0.1	0,0,0,1		freq
+mem_maf_edge_0.1_0010	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		maf_edge_0.1	0,0,1,0		freq
+mem_maf_edge_0.1_0100	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		maf_edge_0.1	0,1,0,0		freq
+mem_maf_edge_0.1_0101	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		maf_edge_0.1	0,1,0,1		freq
+mem_maf_edge_0.1_0110	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		maf_edge_0.1	0,1,1,0		freq
+mem_maf_edge_0.1_0111	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		maf_edge_0.1	0,1,1,1		freq
+mem_maf_edge_0.1_1000	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		maf_edge_0.1	1,0,0,0		freq
+mem_maf_edge_0.1_1001	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		maf_edge_0.1	1,0,0,1		freq
+mem_maf_edge_0.1_1010	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		maf_edge_0.1	1,0,1,0		freq
+mem_maf_edge_0.1_1011	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		maf_edge_0.1	1,0,1,1		freq
+mem_maf_edge_0.1_1101	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		maf_edge_0.1	1,1,0,1		freq
+mem_maf_edge_0.1_1110	members_frequency	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --maf 0.1		maf_edge_0.1	1,1,1,0		freq
+mem_opt_coll_1.5_0001	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		opt_coll_1.5	0,0,0,1		both
+mem_opt_coll_1.5_0010	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		opt_coll_1.5	0,0,1,0		both
+mem_opt_coll_1.5_0100	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		opt_coll_1.5	0,1,0,0		both
+mem_opt_coll_1.5_0101	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		opt_coll_1.5	0,1,0,1		both
+mem_opt_coll_1.5_0110	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		opt_coll_1.5	0,1,1,0		both
+mem_opt_coll_1.5_0111	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		opt_coll_1.5	0,1,1,1		both
+mem_opt_coll_1.5_1000	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		opt_coll_1.5	1,0,0,0		both
+mem_opt_coll_1.5_1001	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		opt_coll_1.5	1,0,0,1		both
+mem_opt_coll_1.5_1010	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		opt_coll_1.5	1,0,1,0		both
+mem_opt_coll_1.5_1011	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		opt_coll_1.5	1,0,1,1		both
+mem_opt_coll_1.5_1101	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		opt_coll_1.5	1,1,0,1		both
+mem_opt_coll_1.5_1110	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --collinear 1.5		opt_coll_1.5	1,1,1,0		both
+mem_opt_freqthr_0.2_0001	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		opt_freqthr_0.2	0,0,0,1		both
+mem_opt_freqthr_0.2_0010	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		opt_freqthr_0.2	0,0,1,0		both
+mem_opt_freqthr_0.2_0100	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		opt_freqthr_0.2	0,1,0,0		both
+mem_opt_freqthr_0.2_0101	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		opt_freqthr_0.2	0,1,0,1		both
+mem_opt_freqthr_0.2_0110	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		opt_freqthr_0.2	0,1,1,0		both
+mem_opt_freqthr_0.2_0111	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		opt_freqthr_0.2	0,1,1,1		both
+mem_opt_freqthr_0.2_1000	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		opt_freqthr_0.2	1,0,0,0		both
+mem_opt_freqthr_0.2_1001	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		opt_freqthr_0.2	1,0,0,1		both
+mem_opt_freqthr_0.2_1010	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		opt_freqthr_0.2	1,0,1,0		both
+mem_opt_freqthr_0.2_1011	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		opt_freqthr_0.2	1,0,1,1		both
+mem_opt_freqthr_0.2_1101	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		opt_freqthr_0.2	1,1,0,1		both
+mem_opt_freqthr_0.2_1110	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --freq_threshold 0.2		opt_freqthr_0.2	1,1,1,0		both
+mem_opt_n1case_0_0001	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		opt_n1case_0	0,0,0,1		both
+mem_opt_n1case_0_0010	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		opt_n1case_0	0,0,1,0		both
+mem_opt_n1case_0_0100	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		opt_n1case_0	0,1,0,0		both
+mem_opt_n1case_0_0101	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		opt_n1case_0	0,1,0,1		both
+mem_opt_n1case_0_0110	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		opt_n1case_0	0,1,1,0		both
+mem_opt_n1case_0_0111	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		opt_n1case_0	0,1,1,1		both
+mem_opt_n1case_0_1000	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		opt_n1case_0	1,0,0,0		both
+mem_opt_n1case_0_1001	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		opt_n1case_0	1,0,0,1		both
+mem_opt_n1case_0_1010	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		opt_n1case_0	1,0,1,0		both
+mem_opt_n1case_0_1011	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		opt_n1case_0	1,0,1,1		both
+mem_opt_n1case_0_1101	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		opt_n1case_0	1,1,0,1		both
+mem_opt_n1case_0_1110	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --n1_case 0		opt_n1case_0	1,1,1,0		both
+mem_opt_pcut1_0.01_0001	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		opt_pcut1_0.01	0,0,0,1		both
+mem_opt_pcut1_0.01_0010	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		opt_pcut1_0.01	0,0,1,0		both
+mem_opt_pcut1_0.01_0100	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		opt_pcut1_0.01	0,1,0,0		both
+mem_opt_pcut1_0.01_0101	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		opt_pcut1_0.01	0,1,0,1		both
+mem_opt_pcut1_0.01_0110	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		opt_pcut1_0.01	0,1,1,0		both
+mem_opt_pcut1_0.01_0111	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		opt_pcut1_0.01	0,1,1,1		both
+mem_opt_pcut1_0.01_1000	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		opt_pcut1_0.01	1,0,0,0		both
+mem_opt_pcut1_0.01_1001	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		opt_pcut1_0.01	1,0,0,1		both
+mem_opt_pcut1_0.01_1010	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		opt_pcut1_0.01	1,0,1,0		both
+mem_opt_pcut1_0.01_1011	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		opt_pcut1_0.01	1,0,1,1		both
+mem_opt_pcut1_0.01_1101	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		opt_pcut1_0.01	1,1,0,1		both
+mem_opt_pcut1_0.01_1110	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff1 0.01 --top_snp 3		opt_pcut1_0.01	1,1,1,0		both
+mem_opt_pcut_5e-8_0001	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		opt_pcut_5e-8	0,0,0,1		both
+mem_opt_pcut_5e-8_0010	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		opt_pcut_5e-8	0,0,1,0		both
+mem_opt_pcut_5e-8_0100	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		opt_pcut_5e-8	0,1,0,0		both
+mem_opt_pcut_5e-8_0101	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		opt_pcut_5e-8	0,1,0,1		both
+mem_opt_pcut_5e-8_0110	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		opt_pcut_5e-8	0,1,1,0		both
+mem_opt_pcut_5e-8_0111	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		opt_pcut_5e-8	0,1,1,1		both
+mem_opt_pcut_5e-8_1000	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		opt_pcut_5e-8	1,0,0,0		both
+mem_opt_pcut_5e-8_1001	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		opt_pcut_5e-8	1,0,0,1		both
+mem_opt_pcut_5e-8_1010	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		opt_pcut_5e-8	1,0,1,0		both
+mem_opt_pcut_5e-8_1011	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		opt_pcut_5e-8	1,0,1,1		both
+mem_opt_pcut_5e-8_1101	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		opt_pcut_5e-8	1,1,0,1		both
+mem_opt_pcut_5e-8_1110	members_option	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --p_cutoff 5e-8		opt_pcut_5e-8	1,1,1,0		both
+mem_panel_chr2_pair_0001	members_panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_chr2_pair	0,0,0,1		outcond
+mem_panel_chr2_pair_0010	members_panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_chr2_pair	0,0,1,0		outcond
+mem_panel_chr2_pair_0100	members_panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_chr2_pair	0,1,0,0		outcond
+mem_panel_chr2_pair_0101	members_panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_chr2_pair	0,1,0,1		outcond
+mem_panel_chr2_pair_0110	members_panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_chr2_pair	0,1,1,0		outcond
+mem_panel_chr2_pair_0111	members_panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_chr2_pair	0,1,1,1		outcond
+mem_panel_chr2_pair_1000	members_panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_chr2_pair	1,0,0,0		outcond
+mem_panel_chr2_pair_1001	members_panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_chr2_pair	1,0,0,1		outcond
+mem_panel_chr2_pair_1010	members_panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_chr2_pair	1,0,1,0		outcond
+mem_panel_chr2_pair_1011	members_panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_chr2_pair	1,0,1,1		outcond
+mem_panel_chr2_pair_1101	members_panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_chr2_pair	1,1,0,1		outcond
+mem_panel_chr2_pair_1110	members_panel	--bfile panel_chr2 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_chr2_pair	1,1,1,0		outcond
+mem_panel_chrx_pair_small_sig_0001	members_panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		panel_chrx_pair_small_sig	0,0,0,1		one2
+mem_panel_chrx_pair_small_sig_0010	members_panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		panel_chrx_pair_small_sig	0,0,1,0		one2
+mem_panel_chrx_pair_small_sig_0100	members_panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		panel_chrx_pair_small_sig	0,1,0,0		one2
+mem_panel_chrx_pair_small_sig_0101	members_panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		panel_chrx_pair_small_sig	0,1,0,1		one2
+mem_panel_chrx_pair_small_sig_0110	members_panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		panel_chrx_pair_small_sig	0,1,1,0		one2
+mem_panel_chrx_pair_small_sig_0111	members_panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		panel_chrx_pair_small_sig	0,1,1,1		one2
+mem_panel_chrx_pair_small_sig_1000	members_panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		panel_chrx_pair_small_sig	1,0,0,0	A:0000	one2
+mem_panel_chrx_pair_small_sig_1001	members_panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		panel_chrx_pair_small_sig	1,0,0,1	mem_panel_chrx_pair_small_sig_0001	one2
+mem_panel_chrx_pair_small_sig_1010	members_panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		panel_chrx_pair_small_sig	1,0,1,0	mem_panel_chrx_pair_small_sig_0010	one2
+mem_panel_chrx_pair_small_sig_1011	members_panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		panel_chrx_pair_small_sig	1,0,1,1	A:0011	one2
+mem_panel_chrx_pair_small_sig_1101	members_panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		panel_chrx_pair_small_sig	1,1,0,1	mem_panel_chrx_pair_small_sig_0101	one2
+mem_panel_chrx_pair_small_sig_1110	members_panel	--bfile panel_chrx --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100		panel_chrx_pair_small_sig	1,1,1,0	mem_panel_chrx_pair_small_sig_0110	one2
+mem_panel_mono_pair_0001	members_panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_mono_pair	0,0,0,1		outcond
+mem_panel_mono_pair_0010	members_panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_mono_pair	0,0,1,0		outcond
+mem_panel_mono_pair_0100	members_panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_mono_pair	0,1,0,0		outcond
+mem_panel_mono_pair_0101	members_panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_mono_pair	0,1,0,1		outcond
+mem_panel_mono_pair_0110	members_panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_mono_pair	0,1,1,0		outcond
+mem_panel_mono_pair_0111	members_panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_mono_pair	0,1,1,1		outcond
+mem_panel_mono_pair_1000	members_panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_mono_pair	1,0,0,0		outcond
+mem_panel_mono_pair_1001	members_panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_mono_pair	1,0,0,1		outcond
+mem_panel_mono_pair_1010	members_panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_mono_pair	1,0,1,0		outcond
+mem_panel_mono_pair_1011	members_panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_mono_pair	1,0,1,1		outcond
+mem_panel_mono_pair_1101	members_panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_mono_pair	1,1,0,1		outcond
+mem_panel_mono_pair_1110	members_panel	--bfile panel_mono --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_mono_pair	1,1,1,0		outcond
+mem_panel_n3_pair_0001	members_panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_n3_pair	0,0,0,1		outcond
+mem_panel_n3_pair_0010	members_panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_n3_pair	0,0,1,0		outcond
+mem_panel_n3_pair_0100	members_panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_n3_pair	0,1,0,0		outcond
+mem_panel_n3_pair_0101	members_panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_n3_pair	0,1,0,1		outcond
+mem_panel_n3_pair_0110	members_panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_n3_pair	0,1,1,0		outcond
+mem_panel_n3_pair_0111	members_panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_n3_pair	0,1,1,1		outcond
+mem_panel_n3_pair_1000	members_panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_n3_pair	1,0,0,0		outcond
+mem_panel_n3_pair_1001	members_panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_n3_pair	1,0,0,1		outcond
+mem_panel_n3_pair_1010	members_panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_n3_pair	1,0,1,0		outcond
+mem_panel_n3_pair_1011	members_panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_n3_pair	1,0,1,1		outcond
+mem_panel_n3_pair_1101	members_panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_n3_pair	1,1,0,1		outcond
+mem_panel_n3_pair_1110	members_panel	--bfile panel_n3 --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_n3_pair	1,1,1,0		outcond
+mem_panel_x_pair_0001	members_panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_x_pair	0,0,0,1		both
+mem_panel_x_pair_0010	members_panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_x_pair	0,0,1,0		both
+mem_panel_x_pair_0100	members_panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_x_pair	0,1,0,0		both
+mem_panel_x_pair_0101	members_panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_x_pair	0,1,0,1		both
+mem_panel_x_pair_0110	members_panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_x_pair	0,1,1,0		both
+mem_panel_x_pair_0111	members_panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_x_pair	0,1,1,1		both
+mem_panel_x_pair_1000	members_panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_x_pair	1,0,0,0		both
+mem_panel_x_pair_1001	members_panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_x_pair	1,0,0,1		both
+mem_panel_x_pair_1010	members_panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_x_pair	1,0,1,0		both
+mem_panel_x_pair_1011	members_panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_x_pair	1,0,1,1		both
+mem_panel_x_pair_1101	members_panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_x_pair	1,1,0,1		both
+mem_panel_x_pair_1110	members_panel	--bfile panel_x --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --out_cond		panel_x_pair	1,1,1,0		both
+mem_sig_t0_t1a_0001	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		sig_t0_t1a	0,0,0,1		one2
+mem_sig_t0_t1a_0010	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		sig_t0_t1a	0,0,1,0		one2
+mem_sig_t0_t1a_0100	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		sig_t0_t1a	0,1,0,0		one2
+mem_sig_t0_t1a_0101	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		sig_t0_t1a	0,1,0,1		one2
+mem_sig_t0_t1a_0110	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		sig_t0_t1a	0,1,1,0		one2
+mem_sig_t0_t1a_0111	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		sig_t0_t1a	0,1,1,1		one2
+mem_sig_t0_t1a_1000	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		sig_t0_t1a	1,0,0,0	A:0000	one2
+mem_sig_t0_t1a_1001	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		sig_t0_t1a	1,0,0,1	mem_sig_t0_t1a_0001	one2
+mem_sig_t0_t1a_1010	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		sig_t0_t1a	1,0,1,0	mem_sig_t0_t1a_0010	one2
+mem_sig_t0_t1a_1011	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		sig_t0_t1a	1,0,1,1	A:0011	one2
+mem_sig_t0_t1a_1101	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		sig_t0_t1a	1,1,0,1	mem_sig_t0_t1a_0101	one2
+mem_sig_t0_t1a_1110	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt --init_h4 100		sig_t0_t1a	1,1,1,0	mem_sig_t0_t1a_0110	one2
+mem_sig_t0_t1a_default_0001	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		sig_t0_t1a_default	0,0,0,1		one2
+mem_sig_t0_t1a_default_0010	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		sig_t0_t1a_default	0,0,1,0		one2
+mem_sig_t0_t1a_default_0100	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		sig_t0_t1a_default	0,1,0,0		one2
+mem_sig_t0_t1a_default_0101	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		sig_t0_t1a_default	0,1,0,1		one2
+mem_sig_t0_t1a_default_0110	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		sig_t0_t1a_default	0,1,1,0		one2
+mem_sig_t0_t1a_default_0111	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		sig_t0_t1a_default	0,1,1,1		one2
+mem_sig_t0_t1a_default_1000	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		sig_t0_t1a_default	1,0,0,0	A:0000	one2
+mem_sig_t0_t1a_default_1001	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		sig_t0_t1a_default	1,0,0,1	mem_sig_t0_t1a_default_0001	one2
+mem_sig_t0_t1a_default_1010	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		sig_t0_t1a_default	1,0,1,0	mem_sig_t0_t1a_default_0010	one2
+mem_sig_t0_t1a_default_1011	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		sig_t0_t1a_default	1,0,1,1	A:0011	one2
+mem_sig_t0_t1a_default_1101	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		sig_t0_t1a_default	1,1,0,1	mem_sig_t0_t1a_default_0101	one2
+mem_sig_t0_t1a_default_1110	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t1a.txt		sig_t0_t1a_default	1,1,1,0	mem_sig_t0_t1a_default_0110	one2
+mem_sig_t0_t3a_default_0001	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		sig_t0_t3a_default	0,0,0,1		one2
+mem_sig_t0_t3a_default_0010	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		sig_t0_t3a_default	0,0,1,0		one2
+mem_sig_t0_t3a_default_0100	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		sig_t0_t3a_default	0,1,0,0		one2
+mem_sig_t0_t3a_default_0101	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		sig_t0_t3a_default	0,1,0,1		one2
+mem_sig_t0_t3a_default_0110	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		sig_t0_t3a_default	0,1,1,0		one2
+mem_sig_t0_t3a_default_0111	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		sig_t0_t3a_default	0,1,1,1		one2
+mem_sig_t0_t3a_default_1000	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		sig_t0_t3a_default	1,0,0,0	A:0000	one2
+mem_sig_t0_t3a_default_1001	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		sig_t0_t3a_default	1,0,0,1	mem_sig_t0_t3a_default_0001	one2
+mem_sig_t0_t3a_default_1010	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		sig_t0_t3a_default	1,0,1,0	mem_sig_t0_t3a_default_0010	one2
+mem_sig_t0_t3a_default_1011	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		sig_t0_t3a_default	1,0,1,1	A:0011	one2
+mem_sig_t0_t3a_default_1101	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		sig_t0_t3a_default	1,1,0,1	mem_sig_t0_t3a_default_0101	one2
+mem_sig_t0_t3a_default_1110	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt		sig_t0_t3a_default	1,1,1,0	mem_sig_t0_t3a_default_0110	one2
+mem_sig_t0_t3a_outcond_0001	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		sig_t0_t3a_outcond	0,0,0,1		outcond
+mem_sig_t0_t3a_outcond_0010	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		sig_t0_t3a_outcond	0,0,1,0		outcond
+mem_sig_t0_t3a_outcond_0100	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		sig_t0_t3a_outcond	0,1,0,0		outcond
+mem_sig_t0_t3a_outcond_0101	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		sig_t0_t3a_outcond	0,1,0,1		outcond
+mem_sig_t0_t3a_outcond_0110	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		sig_t0_t3a_outcond	0,1,1,0		outcond
+mem_sig_t0_t3a_outcond_0111	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		sig_t0_t3a_outcond	0,1,1,1		outcond
+mem_sig_t0_t3a_outcond_1000	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		sig_t0_t3a_outcond	1,0,0,0	A:0000	outcond
+mem_sig_t0_t3a_outcond_1001	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		sig_t0_t3a_outcond	1,0,0,1	mem_sig_t0_t3a_outcond_0001	outcond
+mem_sig_t0_t3a_outcond_1010	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		sig_t0_t3a_outcond	1,0,1,0	mem_sig_t0_t3a_outcond_0010	outcond
+mem_sig_t0_t3a_outcond_1011	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		sig_t0_t3a_outcond	1,0,1,1	A:0011	outcond
+mem_sig_t0_t3a_outcond_1101	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		sig_t0_t3a_outcond	1,1,0,1	mem_sig_t0_t3a_outcond_0101	outcond
+mem_sig_t0_t3a_outcond_1110	members_signal	--bfile panel --sum_stats1 gwas_t0.txt --sum_stats2 gwas_t3a.txt --init_h4 100 --out_cond		sig_t0_t3a_outcond	1,1,1,0	mem_sig_t0_t3a_outcond_0110	outcond
+mem_sig_t1a_t0_0001	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t1a_t0	0,0,0,1		one1
+mem_sig_t1a_t0_0010	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t1a_t0	0,0,1,0		one1
+mem_sig_t1a_t0_0100	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t1a_t0	0,1,0,0	A:0000	one1
+mem_sig_t1a_t0_0101	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t1a_t0	0,1,0,1	mem_sig_t1a_t0_0001	one1
+mem_sig_t1a_t0_0110	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t1a_t0	0,1,1,0	mem_sig_t1a_t0_0010	one1
+mem_sig_t1a_t0_0111	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t1a_t0	0,1,1,1	A:0011	one1
+mem_sig_t1a_t0_1000	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t1a_t0	1,0,0,0		one1
+mem_sig_t1a_t0_1001	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t1a_t0	1,0,0,1		one1
+mem_sig_t1a_t0_1010	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t1a_t0	1,0,1,0		one1
+mem_sig_t1a_t0_1011	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t1a_t0	1,0,1,1		one1
+mem_sig_t1a_t0_1101	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t1a_t0	1,1,0,1	mem_sig_t1a_t0_1001	one1
+mem_sig_t1a_t0_1110	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t1a_t0	1,1,1,0	mem_sig_t1a_t0_1010	one1
+mem_sig_t1a_t0_default_0001	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		sig_t1a_t0_default	0,0,0,1		one1
+mem_sig_t1a_t0_default_0010	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		sig_t1a_t0_default	0,0,1,0		one1
+mem_sig_t1a_t0_default_0100	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		sig_t1a_t0_default	0,1,0,0	A:0000	one1
+mem_sig_t1a_t0_default_0101	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		sig_t1a_t0_default	0,1,0,1	mem_sig_t1a_t0_default_0001	one1
+mem_sig_t1a_t0_default_0110	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		sig_t1a_t0_default	0,1,1,0	mem_sig_t1a_t0_default_0010	one1
+mem_sig_t1a_t0_default_0111	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		sig_t1a_t0_default	0,1,1,1	A:0011	one1
+mem_sig_t1a_t0_default_1000	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		sig_t1a_t0_default	1,0,0,0		one1
+mem_sig_t1a_t0_default_1001	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		sig_t1a_t0_default	1,0,0,1		one1
+mem_sig_t1a_t0_default_1010	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		sig_t1a_t0_default	1,0,1,0		one1
+mem_sig_t1a_t0_default_1011	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		sig_t1a_t0_default	1,0,1,1		one1
+mem_sig_t1a_t0_default_1101	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		sig_t1a_t0_default	1,1,0,1	mem_sig_t1a_t0_default_1001	one1
+mem_sig_t1a_t0_default_1110	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t0.txt		sig_t1a_t0_default	1,1,1,0	mem_sig_t1a_t0_default_1010	one1
+mem_sig_t1a_t1c_outcond_0001	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		sig_t1a_t1c_outcond	0,0,0,1		outcond
+mem_sig_t1a_t1c_outcond_0010	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		sig_t1a_t1c_outcond	0,0,1,0		outcond
+mem_sig_t1a_t1c_outcond_0100	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		sig_t1a_t1c_outcond	0,1,0,0		outcond
+mem_sig_t1a_t1c_outcond_0101	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		sig_t1a_t1c_outcond	0,1,0,1		outcond
+mem_sig_t1a_t1c_outcond_0110	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		sig_t1a_t1c_outcond	0,1,1,0		outcond
+mem_sig_t1a_t1c_outcond_0111	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		sig_t1a_t1c_outcond	0,1,1,1		outcond
+mem_sig_t1a_t1c_outcond_1000	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		sig_t1a_t1c_outcond	1,0,0,0		outcond
+mem_sig_t1a_t1c_outcond_1001	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		sig_t1a_t1c_outcond	1,0,0,1		outcond
+mem_sig_t1a_t1c_outcond_1010	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		sig_t1a_t1c_outcond	1,0,1,0		outcond
+mem_sig_t1a_t1c_outcond_1011	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		sig_t1a_t1c_outcond	1,0,1,1		outcond
+mem_sig_t1a_t1c_outcond_1101	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		sig_t1a_t1c_outcond	1,1,0,1		outcond
+mem_sig_t1a_t1c_outcond_1110	members_signal	--bfile panel --sum_stats1 gwas_t1a.txt --sum_stats2 gwas_t1c.txt --init_h4 100 --out_cond		sig_t1a_t1c_outcond	1,1,1,0		outcond
+mem_sig_t3a_t0_0001	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t3a_t0	0,0,0,1		one1
+mem_sig_t3a_t0_0010	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t3a_t0	0,0,1,0		one1
+mem_sig_t3a_t0_0100	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t3a_t0	0,1,0,0	A:0000	one1
+mem_sig_t3a_t0_0101	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t3a_t0	0,1,0,1	mem_sig_t3a_t0_0001	one1
+mem_sig_t3a_t0_0110	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t3a_t0	0,1,1,0	mem_sig_t3a_t0_0010	one1
+mem_sig_t3a_t0_0111	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t3a_t0	0,1,1,1	A:0011	one1
+mem_sig_t3a_t0_1000	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t3a_t0	1,0,0,0		one1
+mem_sig_t3a_t0_1001	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t3a_t0	1,0,0,1		one1
+mem_sig_t3a_t0_1010	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t3a_t0	1,0,1,0		one1
+mem_sig_t3a_t0_1011	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t3a_t0	1,0,1,1		one1
+mem_sig_t3a_t0_1101	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t3a_t0	1,1,0,1	mem_sig_t3a_t0_1001	one1
+mem_sig_t3a_t0_1110	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100		sig_t3a_t0	1,1,1,0	mem_sig_t3a_t0_1010	one1
+mem_sig_t3a_t0_default_0001	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		sig_t3a_t0_default	0,0,0,1		one1
+mem_sig_t3a_t0_default_0010	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		sig_t3a_t0_default	0,0,1,0		one1
+mem_sig_t3a_t0_default_0100	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		sig_t3a_t0_default	0,1,0,0	A:0000	one1
+mem_sig_t3a_t0_default_0101	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		sig_t3a_t0_default	0,1,0,1	mem_sig_t3a_t0_default_0001	one1
+mem_sig_t3a_t0_default_0110	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		sig_t3a_t0_default	0,1,1,0	mem_sig_t3a_t0_default_0010	one1
+mem_sig_t3a_t0_default_0111	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		sig_t3a_t0_default	0,1,1,1	A:0011	one1
+mem_sig_t3a_t0_default_1000	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		sig_t3a_t0_default	1,0,0,0		one1
+mem_sig_t3a_t0_default_1001	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		sig_t3a_t0_default	1,0,0,1		one1
+mem_sig_t3a_t0_default_1010	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		sig_t3a_t0_default	1,0,1,0		one1
+mem_sig_t3a_t0_default_1011	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		sig_t3a_t0_default	1,0,1,1		one1
+mem_sig_t3a_t0_default_1101	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		sig_t3a_t0_default	1,1,0,1	mem_sig_t3a_t0_default_1001	one1
+mem_sig_t3a_t0_default_1110	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt		sig_t3a_t0_default	1,1,1,0	mem_sig_t3a_t0_default_1010	one1
+mem_sig_t3a_t0_outcond_0001	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		sig_t3a_t0_outcond	0,0,0,1		one1
+mem_sig_t3a_t0_outcond_0010	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		sig_t3a_t0_outcond	0,0,1,0		one1
+mem_sig_t3a_t0_outcond_0100	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		sig_t3a_t0_outcond	0,1,0,0	A:0000	one1
+mem_sig_t3a_t0_outcond_0101	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		sig_t3a_t0_outcond	0,1,0,1	mem_sig_t3a_t0_outcond_0001	one1
+mem_sig_t3a_t0_outcond_0110	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		sig_t3a_t0_outcond	0,1,1,0	mem_sig_t3a_t0_outcond_0010	one1
+mem_sig_t3a_t0_outcond_0111	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		sig_t3a_t0_outcond	0,1,1,1	A:0011	one1
+mem_sig_t3a_t0_outcond_1000	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		sig_t3a_t0_outcond	1,0,0,0		one1
+mem_sig_t3a_t0_outcond_1001	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		sig_t3a_t0_outcond	1,0,0,1		one1
+mem_sig_t3a_t0_outcond_1010	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		sig_t3a_t0_outcond	1,0,1,0		one1
+mem_sig_t3a_t0_outcond_1011	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		sig_t3a_t0_outcond	1,0,1,1		one1
+mem_sig_t3a_t0_outcond_1101	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		sig_t3a_t0_outcond	1,1,0,1	mem_sig_t3a_t0_outcond_1001	one1
+mem_sig_t3a_t0_outcond_1110	members_signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t0.txt --init_h4 100 --out_cond		sig_t3a_t0_outcond	1,1,1,0	mem_sig_t3a_t0_outcond_1010	one1
+mem_sig_t6a_t6b_topsnp2_0001	members_signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		sig_t6a_t6b_topsnp2	0,0,0,1		both
+mem_sig_t6a_t6b_topsnp2_0010	members_signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		sig_t6a_t6b_topsnp2	0,0,1,0		both
+mem_sig_t6a_t6b_topsnp2_0100	members_signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		sig_t6a_t6b_topsnp2	0,1,0,0		both
+mem_sig_t6a_t6b_topsnp2_0101	members_signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		sig_t6a_t6b_topsnp2	0,1,0,1		both
+mem_sig_t6a_t6b_topsnp2_0110	members_signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		sig_t6a_t6b_topsnp2	0,1,1,0		both
+mem_sig_t6a_t6b_topsnp2_0111	members_signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		sig_t6a_t6b_topsnp2	0,1,1,1		both
+mem_sig_t6a_t6b_topsnp2_1000	members_signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		sig_t6a_t6b_topsnp2	1,0,0,0		both
+mem_sig_t6a_t6b_topsnp2_1001	members_signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		sig_t6a_t6b_topsnp2	1,0,0,1		both
+mem_sig_t6a_t6b_topsnp2_1010	members_signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		sig_t6a_t6b_topsnp2	1,0,1,0		both
+mem_sig_t6a_t6b_topsnp2_1011	members_signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		sig_t6a_t6b_topsnp2	1,0,1,1		both
+mem_sig_t6a_t6b_topsnp2_1101	members_signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		sig_t6a_t6b_topsnp2	1,1,0,1		both
+mem_sig_t6a_t6b_topsnp2_1110	members_signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		sig_t6a_t6b_topsnp2	1,1,1,0		both
+mem_sig_tweak_t2a_0001	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		sig_tweak_t2a	0,0,0,1		one2
+mem_sig_tweak_t2a_0010	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		sig_tweak_t2a	0,0,1,0		one2
+mem_sig_tweak_t2a_0100	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		sig_tweak_t2a	0,1,0,0		one2
+mem_sig_tweak_t2a_0101	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		sig_tweak_t2a	0,1,0,1		one2
+mem_sig_tweak_t2a_0110	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		sig_tweak_t2a	0,1,1,0		one2
+mem_sig_tweak_t2a_0111	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		sig_tweak_t2a	0,1,1,1		one2
+mem_sig_tweak_t2a_1000	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		sig_tweak_t2a	1,0,0,0	A:0000	one2
+mem_sig_tweak_t2a_1001	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		sig_tweak_t2a	1,0,0,1	mem_sig_tweak_t2a_0001	one2
+mem_sig_tweak_t2a_1010	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		sig_tweak_t2a	1,0,1,0	mem_sig_tweak_t2a_0010	one2
+mem_sig_tweak_t2a_1011	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		sig_tweak_t2a	1,0,1,1	A:0011	one2
+mem_sig_tweak_t2a_1101	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		sig_tweak_t2a	1,1,0,1	mem_sig_tweak_t2a_0101	one2
+mem_sig_tweak_t2a_1110	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt --init_h4 100		sig_tweak_t2a	1,1,1,0	mem_sig_tweak_t2a_0110	one2
+mem_sig_tweak_t2a_default_0001	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		sig_tweak_t2a_default	0,0,0,1		one2
+mem_sig_tweak_t2a_default_0010	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		sig_tweak_t2a_default	0,0,1,0		one2
+mem_sig_tweak_t2a_default_0100	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		sig_tweak_t2a_default	0,1,0,0		one2
+mem_sig_tweak_t2a_default_0101	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		sig_tweak_t2a_default	0,1,0,1		one2
+mem_sig_tweak_t2a_default_0110	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		sig_tweak_t2a_default	0,1,1,0		one2
+mem_sig_tweak_t2a_default_0111	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		sig_tweak_t2a_default	0,1,1,1		one2
+mem_sig_tweak_t2a_default_1000	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		sig_tweak_t2a_default	1,0,0,0	A:0000	one2
+mem_sig_tweak_t2a_default_1001	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		sig_tweak_t2a_default	1,0,0,1	mem_sig_tweak_t2a_default_0001	one2
+mem_sig_tweak_t2a_default_1010	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		sig_tweak_t2a_default	1,0,1,0	mem_sig_tweak_t2a_default_0010	one2
+mem_sig_tweak_t2a_default_1011	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		sig_tweak_t2a_default	1,0,1,1	A:0011	one2
+mem_sig_tweak_t2a_default_1101	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		sig_tweak_t2a_default	1,1,0,1	mem_sig_tweak_t2a_default_0101	one2
+mem_sig_tweak_t2a_default_1110	members_signal	--bfile panel --sum_stats1 gwas_tweak.txt --sum_stats2 gwas_t2a.txt		sig_tweak_t2a_default	1,1,1,0	mem_sig_tweak_t2a_default_0110	one2

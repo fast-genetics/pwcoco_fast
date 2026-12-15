@@ -1,0 +1,1675 @@
+case	cases_file	exact_members	result	reason
+al_flip_a_b_differ_outcond	cases.tsv		identical	
+al_flip_a_outcond	cases.tsv		identical	
+al_flip_all_a	cases.tsv		identical	
+al_flip_all_b	cases.tsv		identical	
+al_flip_all_both	cases.tsv		identical	
+al_flip_b_outcond	cases.tsv		identical	
+al_flip_leads_a	cases.tsv		identical	
+al_flip_leads_b	cases.tsv		identical	
+al_flip_leads_both	cases.tsv		identical	
+al_flip_some_a	cases.tsv		identical	
+al_flip_some_b	cases.tsv		identical	
+al_flip_some_both	cases.tsv		identical	
+al_indel	cases.tsv		identical	
+al_mismatch	cases.tsv		identical	
+al_mismatch_one	cases.tsv		identical	
+al_missing_a2	cases.tsv		identical	
+al_multi	cases.tsv		identical	
+al_numeric	cases.tsv		identical	
+al_same	cases.tsv		identical	
+al_strand_flip	cases.tsv		identical	
+al_swap_no_beta	cases.tsv		identical	
+coll_no_failure_panel	cases.tsv		identical	
+coll_t0_tcoll_c0.5	cases.tsv		identical	
+coll_t0_tcoll_c0.9	cases.tsv		identical	
+coll_t0_tcoll_c0.99	cases.tsv		identical	
+coll_t2a_x_t2b_x_c0.1	cases.tsv		identical	
+coll_t2a_x_t2b_x_c0.5	cases.tsv		identical	
+coll_t2a_x_t2b_x_c0.8	cases.tsv		identical	
+coll_t2a_x_t2b_x_c0.9	cases.tsv		identical	
+coll_t2a_x_t2b_x_c0.95	cases.tsv		identical	
+coll_t2a_x_t2b_x_c0.99	cases.tsv		identical	
+coll_t2a_x_tcoll_x_c0.1	cases.tsv		identical	
+coll_t2a_x_tcoll_x_c0.5	cases.tsv		identical	
+coll_t2a_x_tcoll_x_c0.8	cases.tsv		identical	
+coll_t2a_x_tcoll_x_c0.9	cases.tsv		identical	
+coll_t2a_x_tcoll_x_c0.95	cases.tsv		identical	
+coll_t2a_x_tcoll_x_c0.99	cases.tsv		identical	
+coll_tcoll2_x_tcoll_x_c0.1	cases.tsv		identical	
+coll_tcoll2_x_tcoll_x_c0.5	cases.tsv		identical	
+coll_tcoll2_x_tcoll_x_c0.8	cases.tsv		identical	
+coll_tcoll2_x_tcoll_x_c0.9	cases.tsv		identical	
+coll_tcoll2_x_tcoll_x_c0.95	cases.tsv		identical	
+coll_tcoll2_x_tcoll_x_c0.99	cases.tsv		identical	
+coll_tcoll_t0_c0.5	cases.tsv		identical	
+coll_tcoll_t0_c0.9	cases.tsv		identical	
+coll_tcoll_t0_c0.99	cases.tsv		identical	
+coll_tcoll_x_t2b_x_c0.1	cases.tsv		identical	
+coll_tcoll_x_t2b_x_c0.5	cases.tsv		identical	
+coll_tcoll_x_t2b_x_c0.8	cases.tsv		identical	
+coll_tcoll_x_t2b_x_c0.9	cases.tsv		identical	
+coll_tcoll_x_t2b_x_c0.95	cases.tsv		identical	
+coll_tcoll_x_t2b_x_c0.99	cases.tsv		identical	
+coll_tcoll_x_tcoll_x_c0.1	cases.tsv		identical	
+coll_tcoll_x_tcoll_x_c0.5	cases.tsv		identical	
+coll_tcoll_x_tcoll_x_c0.8	cases.tsv		identical	
+coll_tcoll_x_tcoll_x_c0.9	cases.tsv		identical	
+coll_tcoll_x_tcoll_x_c0.95	cases.tsv		identical	
+coll_tcoll_x_tcoll_x_c0.99	cases.tsv		identical	
+combo_00	cases.tsv		identical	
+combo_01	cases.tsv		identical	
+combo_02	cases.tsv		identical	
+combo_03	cases.tsv		identical	
+combo_04	cases.tsv		identical	
+combo_05	cases.tsv		identical	
+combo_06	cases.tsv		identical	
+combo_07	cases.tsv		identical	
+combo_08	cases.tsv		identical	
+combo_09	cases.tsv		identical	
+combo_10	cases.tsv		identical	
+combo_11	cases.tsv		identical	
+combo_12	cases.tsv		identical	
+combo_13	cases.tsv		identical	
+combo_14	cases.tsv		identical	
+combo_15	cases.tsv		identical	
+combo_16	cases.tsv		identical	
+combo_17	cases.tsv		identical	
+combo_18	cases.tsv		identical	
+combo_19	cases.tsv		identical	
+combo_20	cases.tsv		identical	
+combo_21	cases.tsv		identical	
+combo_22	cases.tsv		identical	
+combo_23	cases.tsv		identical	
+combo_24	cases.tsv		identical	
+combo_25	cases.tsv		identical	
+combo_26	cases.tsv		identical	
+combo_27	cases.tsv		identical	
+combo_28	cases.tsv		identical	
+combo_29	cases.tsv		identical	
+combo_30	cases.tsv		identical	
+combo_31	cases.tsv		identical	
+combo_32	cases.tsv		identical	
+combo_33	cases.tsv		identical	
+combo_34	cases.tsv		identical	
+combo_35	cases.tsv		identical	
+combo_36	cases.tsv		identical	
+combo_37	cases.tsv		identical	
+combo_38	cases.tsv		identical	
+combo_39	cases.tsv		identical	
+combo_everything	cases.tsv		identical	
+f_bfile_4chars	cases.tsv		stop	the original crashes (exit 134): --bfile shorter than 5 characters: std::string::substr throws std::out_of_range, uncaught
+f_bfile_5chars	cases.tsv		identical	
+f_bfile_empty	cases.tsv		stop	the original crashes (exit 134): --bfile shorter than 5 characters: std::string::substr throws std::out_of_range, uncaught
+f_bfile_is_bed_file	cases.tsv		identical	
+f_bfile_last	cases.tsv		stop	the original crashes (exit 139): an option without its value: std::string is assigned from argv[argc], a null pointer (segmentation fault)
+f_bfile_nothing	cases.tsv		identical	
+f_bfile_nothing_early	cases.tsv		identical	
+f_bfile_short	cases.tsv		stop	the original crashes (exit 134): --bfile shorter than 5 characters: std::string::substr throws std::out_of_range, uncaught
+f_chr_big	cases.tsv		identical	
+f_chr_empty	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "", uncaught
+f_chr_inf	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "inf", uncaught
+f_chr_nan	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "nan", uncaught
+f_chr_not_in_panel	cases.tsv		identical	
+f_chr_text	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "abc", uncaught
+f_collinear_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_collinear_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_coloc_pp_one	cases.tsv		stop	the original crashes (exit 134): an option without its value: std::string is constructed from argv[argc], a null pointer (std::logic_error, uncaught)
+f_coloc_pp_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "a", uncaught
+f_coloc_pp_two	cases.tsv		stop	the original crashes (exit 134): an option without its value: std::string is constructed from argv[argc], a null pointer (std::logic_error, uncaught)
+f_equals_form	cases.tsv		identical	
+f_freq_threshold_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_freq_threshold_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_help	cases.tsv		identical	
+f_help_run	cases.tsv		identical	
+f_init_h4_big	cases.tsv		stop	the original crashes (exit 134): std::stod throws OutOfRange on "1e999", uncaught
+f_init_h4_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_init_h4_inf	cases.tsv		identical	
+f_init_h4_nan	cases.tsv		identical	
+f_init_h4_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_ld_window_big	cases.tsv		identical	
+f_ld_window_empty	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "", uncaught
+f_ld_window_inf	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "inf", uncaught
+f_ld_window_nan	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "nan", uncaught
+f_ld_window_text	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "abc", uncaught
+f_log_last	cases.tsv		stop	the original crashes (exit 139): an option without its value: std::string is assigned from argv[argc], a null pointer (segmentation fault)
+f_log_unwritable	cases.tsv		identical	
+f_maf_big	cases.tsv		stop	the original crashes (exit 134): std::stod throws OutOfRange on "1e999", uncaught
+f_maf_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_maf_inf	cases.tsv		identical	
+f_maf_last	cases.tsv		stop	the original crashes (exit 134): an option without its value: std::string is constructed from argv[argc], a null pointer (std::logic_error, uncaught)
+f_maf_nan	cases.tsv		identical	
+f_maf_removes_all	cases.tsv		identical	
+f_maf_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_n1_big	cases.tsv		stop	the original crashes (exit 134): std::stod throws OutOfRange on "1e999", uncaught
+f_n1_case_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_n1_case_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_n1_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_n1_inf	cases.tsv		identical	
+f_n1_nan	cases.tsv		identical	
+f_n1_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_n2_case_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_n2_case_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_n2_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_n2_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_no_args	cases.tsv		identical	
+f_no_bfile	cases.tsv		identical	
+f_no_signal_in_both_default	cases.tsv		identical	
+f_no_snps_matching_panel	cases.tsv		identical	
+f_no_ss	cases.tsv		identical	
+f_no_ss1	cases.tsv		identical	
+f_no_ss2	cases.tsv		identical	
+f_nothing_common_between	cases.tsv		identical	
+f_out_is_dir	cases.tsv		identical	
+f_out_last	cases.tsv		stop	the original crashes (exit 139): an option without its value: std::string is assigned from argv[argc], a null pointer (segmentation fault)
+f_out_unwritable	cases.tsv		identical	
+f_p_cutoff1_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_p_cutoff1_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_p_cutoff2_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_p_cutoff2_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_p_cutoff_big	cases.tsv		stop	the original crashes (exit 134): std::stod throws OutOfRange on "1e999", uncaught
+f_p_cutoff_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_p_cutoff_inf	cases.tsv		stop	the original crashes (exit 139): every candidate failed the collinearity test (or none was left): min_element of an empty vector is dereferenced
+f_p_cutoff_nan	cases.tsv		stop	the original crashes (exit 139): every candidate failed the collinearity test (or none was left): min_element of an empty vector is dereferenced
+f_p_cutoff_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_positional	cases.tsv		identical	
+f_pve1_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_pve1_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_pve2_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_pve2_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_pve_file_dir	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+f_single_dash	cases.tsv		identical	
+f_ss1_dir_ss2_missing	cases.tsv		identical	
+f_ss1_is_dir	cases.tsv		identical	
+f_ss1_last	cases.tsv		stop	the original crashes (exit 139): an option without its value: std::string is assigned from argv[argc], a null pointer (segmentation fault)
+f_ss1_missing	cases.tsv		identical	
+f_ss1_ss2_swapped_with_bfile	cases.tsv		identical	
+f_ss2_is_dir	cases.tsv		identical	
+f_ss2_missing	cases.tsv		identical	
+f_ss_both_missing	cases.tsv		identical	
+f_ss_dot	cases.tsv		stop	the original crashes (exit 139): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+f_ss_unreadable_dir_mix	cases.tsv		identical	
+f_threads_big	cases.tsv		identical	
+f_threads_empty	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "", uncaught
+f_threads_inf	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "inf", uncaught
+f_threads_nan	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "nan", uncaught
+f_threads_text	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "abc", uncaught
+f_top_snp_big	cases.tsv		stop	the original crashes (exit 134): std::stod throws OutOfRange on "1e999", uncaught
+f_top_snp_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
+f_top_snp_inf	cases.tsv		identical	
+f_top_snp_nan	cases.tsv		identical	
+f_top_snp_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
+f_unknown_flag	cases.tsv		identical	
+f_unknown_option	cases.tsv		identical	
+f_version	cases.tsv		identical	
+f_version_run	cases.tsv		identical	
+fold_1x1	cases.tsv		identical	
+fold_1x1_outcond	cases.tsv		identical	
+fold_1x1_pairwise	cases.tsv		identical	
+fold_2x3	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+fold_2x3_condssize	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+fold_2x3_maf	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+fold_2x3_outcond	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+fold_2x3_pairwise	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+fold_append	cases.tsv		identical	
+fold_bad_file_b	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+fold_chr	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+fold_early_pairwise_default	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+fold_early_stop_mixed	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+fold_early_stop_mixed_default	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+fold_empty_a	cases.tsv		identical	
+fold_empty_b	cases.tsv		identical	
+fold_panel_missing_files	cases.tsv		identical	
+fold_panel_trunc	cases.tsv		identical	
+fold_same_folder	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+fold_same_folder_pairwise	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+fold_same_names	cases.tsv		identical	
+fold_same_names_pairwise	cases.tsv		identical	
+fold_ss1_dir_ss2_file	cases.tsv		identical	
+fold_ss1_file_ss2_dir	cases.tsv		identical	
+fold_sub	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+fold_sub_pairwise	cases.tsv		stop	the original crashes (exit 139): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
+fq_all_half	cases.tsv		identical	
+fq_all_half_a	cases.tsv		identical	
+fq_rare	cases.tsv		identical	
+fq_shift_a_default	cases.tsv		identical	
+fq_shift_a_thr0	cases.tsv		stop	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced
+fq_shift_a_thr0.1	cases.tsv		identical	
+fq_shift_a_thr0.19	cases.tsv		identical	
+fq_shift_a_thr0.2	cases.tsv		identical	
+fq_shift_a_thr0.3	cases.tsv		identical	
+fq_shift_a_thr1	cases.tsv		identical	
+fq_shift_b_default	cases.tsv		identical	
+fq_shift_b_thr0	cases.tsv		stop	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced
+fq_shift_b_thr0.1	cases.tsv		identical	
+fq_shift_b_thr0.19	cases.tsv		identical	
+fq_shift_b_thr0.2	cases.tsv		identical	
+fq_shift_b_thr0.3	cases.tsv		identical	
+fq_shift_b_thr1	cases.tsv		identical	
+fq_shift_leads_b_default	cases.tsv		identical	
+fq_shift_leads_b_verbose	cases.tsv		identical	
+fq_shift_many_a_default	cases.tsv		identical	
+fq_shift_many_a_thr0	cases.tsv		stop	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced
+fq_shift_many_a_thr0.1	cases.tsv		identical	
+fq_shift_many_a_thr0.19	cases.tsv		identical	
+fq_shift_many_a_thr0.2	cases.tsv		identical	
+fq_shift_many_a_thr0.3	cases.tsv		identical	
+fq_shift_many_a_thr1	cases.tsv		identical	
+fq_shift_many_b_default	cases.tsv		identical	
+fq_shift_many_b_thr0	cases.tsv		stop	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced
+fq_shift_many_b_thr0.1	cases.tsv		identical	
+fq_shift_many_b_thr0.19	cases.tsv		identical	
+fq_shift_many_b_thr0.2	cases.tsv		identical	
+fq_shift_many_b_thr0.3	cases.tsv		identical	
+fq_shift_many_b_thr1	cases.tsv		identical	
+inp_dup_first_wins_b	cases.tsv		identical	
+inp_dup_lead_dup_a1_b	cases.tsv		identical	
+inp_dup_rows_other_a	cases.tsv		identical	
+inp_dup_rows_other_b	cases.tsv		identical	
+inp_dup_rows_same_b	cases.tsv		identical	
+inp_eight_a_nine_b	cases.tsv		identical	
+inp_empty_both	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_4cols_a	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_4cols_b	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_6cols_a	cases.tsv		identical	
+inp_fmt_6cols_b	cases.tsv		identical	
+inp_fmt_7cols_a	cases.tsv		identical	
+inp_fmt_7cols_b	cases.tsv		identical	
+inp_fmt_blank_end_a	cases.tsv		identical	
+inp_fmt_blank_end_b	cases.tsv		identical	
+inp_fmt_blank_mid_a	cases.tsv		identical	
+inp_fmt_blank_mid_b	cases.tsv		identical	
+inp_fmt_blank_spaces_line_a	cases.tsv		identical	
+inp_fmt_blank_spaces_line_b	cases.tsv		identical	
+inp_fmt_comma_a	cases.tsv		identical	
+inp_fmt_comma_b	cases.tsv		identical	
+inp_fmt_cr_only_a	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_cr_only_b	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_crlf_a	cases.tsv		identical	
+inp_fmt_crlf_b	cases.tsv		identical	
+inp_fmt_empty_a	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_empty_b	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_extra_cols_a	cases.tsv		identical	
+inp_fmt_extra_cols_b	cases.tsv		identical	
+inp_fmt_garbage_a	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_garbage_b	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_header_lower_a	cases.tsv		identical	
+inp_fmt_header_lower_b	cases.tsv		identical	
+inp_fmt_header_mid_a	cases.tsv		identical	
+inp_fmt_header_mid_b	cases.tsv		identical	
+inp_fmt_header_only_a	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_header_only_b	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_header_other_a	cases.tsv		identical	
+inp_fmt_header_other_b	cases.tsv		identical	
+inp_fmt_header_snp_elsewhere_a	cases.tsv		identical	
+inp_fmt_header_snp_elsewhere_b	cases.tsv		identical	
+inp_fmt_header_twice_a	cases.tsv		identical	
+inp_fmt_header_twice_b	cases.tsv		identical	
+inp_fmt_leading_tab_a	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_leading_tab_b	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_long_names_a	cases.tsv		identical	
+inp_fmt_long_names_b	cases.tsv		identical	
+inp_fmt_mixed_a	cases.tsv		identical	
+inp_fmt_mixed_b	cases.tsv		identical	
+inp_fmt_nine_cols_all_a	cases.tsv		identical	
+inp_fmt_nine_cols_all_b	cases.tsv		identical	
+inp_fmt_nine_cols_gtn_a	cases.tsv		identical	
+inp_fmt_nine_cols_gtn_b	cases.tsv		identical	
+inp_fmt_nine_cols_some_a	cases.tsv		identical	
+inp_fmt_nine_cols_some_b	cases.tsv		identical	
+inp_fmt_nine_cols_zero_a	cases.tsv		identical	
+inp_fmt_nine_cols_zero_b	cases.tsv		identical	
+inp_fmt_no_delim_line_a	cases.tsv		identical	
+inp_fmt_no_delim_line_b	cases.tsv		identical	
+inp_fmt_no_final_newline_a	cases.tsv		identical	
+inp_fmt_no_final_newline_b	cases.tsv		identical	
+inp_fmt_noheader_a	cases.tsv		identical	
+inp_fmt_noheader_b	cases.tsv		identical	
+inp_fmt_one_col_a	cases.tsv		identical	
+inp_fmt_one_col_b	cases.tsv		identical	
+inp_fmt_one_row_a	cases.tsv		identical	
+inp_fmt_one_row_b	cases.tsv		identical	
+inp_fmt_quoted_a	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_quoted_b	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_sci_notation_a	cases.tsv		identical	
+inp_fmt_sci_notation_b	cases.tsv		identical	
+inp_fmt_semicolon_a	cases.tsv		identical	
+inp_fmt_semicolon_b	cases.tsv		identical	
+inp_fmt_space_a	cases.tsv		identical	
+inp_fmt_space_b	cases.tsv		identical	
+inp_fmt_tab_space_a	cases.tsv		stop	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced
+inp_fmt_tab_space_b	cases.tsv		stop	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced
+inp_fmt_trailing_tab_a	cases.tsv		identical	
+inp_fmt_trailing_tab_b	cases.tsv		identical	
+inp_fmt_two_rows_a	cases.tsv		identical	
+inp_fmt_two_rows_b	cases.tsv		identical	
+inp_fmt_two_spaces_a	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_two_spaces_b	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+inp_fmt_upper_alleles_mixed_a	cases.tsv		identical	
+inp_fmt_upper_alleles_mixed_b	cases.tsv		identical	
+inp_fmt_utf8_bom_a	cases.tsv		identical	
+inp_fmt_utf8_bom_b	cases.tsv		identical	
+inp_in_A1_dot_a	cases.tsv		identical	
+inp_in_A1_dot_b	cases.tsv		identical	
+inp_in_A1_empty_b	cases.tsv		identical	
+inp_in_A1_na_a	cases.tsv		identical	
+inp_in_A1_na_b	cases.tsv		identical	
+inp_in_A2_dot_b	cases.tsv		identical	
+inp_in_A2_empty_b	cases.tsv		identical	
+inp_in_A2_na_b	cases.tsv		identical	
+inp_in_SNP_dot_b	cases.tsv		identical	
+inp_in_SNP_empty_b	cases.tsv		identical	
+inp_in_SNP_na_b	cases.tsv		identical	
+inp_in_beta_dot_b	cases.tsv		identical	
+inp_in_beta_empty_b	cases.tsv		identical	
+inp_in_beta_na_b	cases.tsv		identical	
+inp_in_freq_dot_b	cases.tsv		identical	
+inp_in_freq_empty_b	cases.tsv		identical	
+inp_in_freq_na_b	cases.tsv		identical	
+inp_in_n_dot_b	cases.tsv		identical	
+inp_in_n_empty_a	cases.tsv		identical	
+inp_in_n_empty_b	cases.tsv		identical	
+inp_in_n_na_b	cases.tsv		identical	
+inp_in_p_dot_b	cases.tsv		identical	
+inp_in_p_empty_b	cases.tsv		identical	
+inp_in_p_na_b	cases.tsv		identical	
+inp_in_se_dot_a	cases.tsv		identical	
+inp_in_se_dot_b	cases.tsv		identical	
+inp_in_se_empty_b	cases.tsv		identical	
+inp_in_se_na_a	cases.tsv		identical	
+inp_in_se_na_b	cases.tsv		identical	
+inp_n1_in_file_and_cmd	cases.tsv		identical	
+inp_nine_a_eight_b	cases.tsv		identical	
+inp_nine_both_ncases	cases.tsv		identical	
+inp_nine_both_nn	cases.tsv		identical	
+inp_nine_gtn	cases.tsv		identical	
+inp_nine_n1_case_zero	cases.tsv		identical	
+inp_nm_a_sub_b	cases.tsv		identical	
+inp_nm_b_sub_a	cases.tsv		identical	
+inp_nm_b_sub_b	cases.tsv		identical	
+inp_nm_case_a	cases.tsv		identical	
+inp_nm_case_b	cases.tsv		identical	
+inp_nm_extra_not_in_panel_b	cases.tsv		identical	
+inp_nm_few_common_a	cases.tsv		identical	
+inp_nm_few_common_b	cases.tsv		identical	
+inp_nm_half_missing_b	cases.tsv		identical	
+inp_nm_in_both_equal_b	cases.tsv		identical	
+inp_nm_none_common_b	cases.tsv		identical	
+inp_nm_numeric_b	cases.tsv		identical	
+inp_nm_one_common_a	cases.tsv		identical	
+inp_nm_one_common_b	cases.tsv		identical	
+inp_nm_prefix_changed_b	cases.tsv		identical	
+inp_nm_sorted_random_a	cases.tsv		identical	
+inp_nm_sorted_random_b	cases.tsv		identical	
+inp_nm_sorted_reverse_a	cases.tsv		identical	
+inp_nm_sorted_reverse_b	cases.tsv		identical	
+inp_nm_space_in_name_b	cases.tsv		identical	
+inp_num_beta_big400_a	cases.tsv		identical	
+inp_num_beta_big400_b	cases.tsv		identical	
+inp_num_beta_d_a	cases.tsv		identical	
+inp_num_beta_d_b	cases.tsv		identical	
+inp_num_beta_dotonly_b	cases.tsv		identical	
+inp_num_beta_e400_b	cases.tsv		identical	
+inp_num_beta_hex_a	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+inp_num_beta_hex_b	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+inp_num_beta_inf_b	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+inp_num_beta_minus_a	cases.tsv		identical	
+inp_num_beta_minus_b	cases.tsv		identical	
+inp_num_beta_nan_b	cases.tsv		identical	
+inp_num_beta_neg0_b	cases.tsv		identical	
+inp_num_beta_ok_b	cases.tsv		identical	
+inp_num_beta_plus_b	cases.tsv		identical	
+inp_num_beta_sp_b	cases.tsv		identical	
+inp_num_beta_trail_b	cases.tsv		identical	
+inp_num_freq_big400_a	cases.tsv		identical	
+inp_num_freq_big400_b	cases.tsv		identical	
+inp_num_freq_d_a	cases.tsv		identical	
+inp_num_freq_d_b	cases.tsv		identical	
+inp_num_freq_dotonly_b	cases.tsv		identical	
+inp_num_freq_e400_b	cases.tsv		identical	
+inp_num_freq_hex_a	cases.tsv		identical	
+inp_num_freq_hex_b	cases.tsv		identical	
+inp_num_freq_inf_b	cases.tsv		identical	
+inp_num_freq_minus_a	cases.tsv		identical	
+inp_num_freq_minus_b	cases.tsv		identical	
+inp_num_freq_nan_b	cases.tsv		identical	
+inp_num_freq_neg0_b	cases.tsv		identical	
+inp_num_freq_ok_b	cases.tsv		identical	
+inp_num_freq_plus_b	cases.tsv		identical	
+inp_num_freq_sp_b	cases.tsv		identical	
+inp_num_freq_trail_b	cases.tsv		identical	
+inp_num_n_big400_b	cases.tsv		identical	
+inp_num_n_d_b	cases.tsv		identical	
+inp_num_n_dotonly_a	cases.tsv		identical	
+inp_num_n_dotonly_b	cases.tsv		identical	
+inp_num_n_e400_a	cases.tsv		identical	
+inp_num_n_e400_b	cases.tsv		identical	
+inp_num_n_hex_b	cases.tsv		identical	
+inp_num_n_inf_b	cases.tsv		identical	
+inp_num_n_minus_b	cases.tsv		identical	
+inp_num_n_nan_b	cases.tsv		identical	
+inp_num_n_neg0_b	cases.tsv		identical	
+inp_num_n_ok_b	cases.tsv		identical	
+inp_num_n_plus_b	cases.tsv		identical	
+inp_num_n_sp_b	cases.tsv		identical	
+inp_num_n_trail_a	cases.tsv		identical	
+inp_num_n_trail_b	cases.tsv		identical	
+inp_num_se_big400_b	cases.tsv		identical	
+inp_num_se_d_b	cases.tsv		identical	
+inp_num_se_dotonly_b	cases.tsv		identical	
+inp_num_se_e400_b	cases.tsv		identical	
+inp_num_se_hex_b	cases.tsv		identical	
+inp_num_se_inf_a	cases.tsv		identical	
+inp_num_se_inf_b	cases.tsv		identical	
+inp_num_se_minus_b	cases.tsv		identical	
+inp_num_se_nan_a	cases.tsv		identical	
+inp_num_se_nan_b	cases.tsv		identical	
+inp_num_se_neg0_a	cases.tsv		identical	
+inp_num_se_neg0_b	cases.tsv		identical	
+inp_num_se_ok_a	cases.tsv		identical	
+inp_num_se_ok_b	cases.tsv		identical	
+inp_num_se_plus_a	cases.tsv		identical	
+inp_num_se_plus_b	cases.tsv		identical	
+inp_num_se_sp_a	cases.tsv		identical	
+inp_num_se_sp_b	cases.tsv		identical	
+inp_num_se_trail_b	cases.tsv		identical	
+inp_one_row_both	cases.tsv		identical	
+inp_p_all_zero_b	cases.tsv		identical	
+inp_p_empty_col_a	cases.tsv		identical	
+inp_p_empty_col_b	cases.tsv		identical	
+inp_p_wrong_b	cases.tsv		identical	
+inp_same_file	cases.tsv		identical	
+inp_same_file_default	cases.tsv		identical	
+inp_two_rows_a	cases.tsv		identical	
+inp_two_rows_both	cases.tsv		identical	
+inp_val_beta0_a	cases.tsv		identical	
+inp_val_beta0_b	cases.tsv		identical	
+inp_val_beta1_a	cases.tsv		identical	
+inp_val_beta1_b	cases.tsv		identical	
+inp_val_beta1_float_a	cases.tsv		identical	
+inp_val_beta1_float_b	cases.tsv		identical	
+inp_val_betaneg_huge_a	cases.tsv		identical	
+inp_val_betaneg_huge_b	cases.tsv		identical	
+inp_val_freq0_a	cases.tsv		identical	
+inp_val_freq0_b	cases.tsv		identical	
+inp_val_freq1_a	cases.tsv		identical	
+inp_val_freq1_b	cases.tsv		identical	
+inp_val_freq_gt1_a	cases.tsv		identical	
+inp_val_freq_gt1_b	cases.tsv		identical	
+inp_val_freq_neg_a	cases.tsv		identical	
+inp_val_freq_neg_b	cases.tsv		identical	
+inp_val_hugez4_a	cases.tsv		identical	
+inp_val_hugez4_a_a	cases.tsv		identical	
+inp_val_hugez4_a_b	cases.tsv		identical	
+inp_val_hugez4_b	cases.tsv		identical	
+inp_val_hugez_a	cases.tsv		identical	
+inp_val_hugez_b	cases.tsv		identical	
+inp_val_lower_a	cases.tsv		identical	
+inp_val_lower_b	cases.tsv		identical	
+inp_val_n0_a	cases.tsv		identical	
+inp_val_n0_b	cases.tsv		identical	
+inp_val_n1_a	cases.tsv		identical	
+inp_val_n1_b	cases.tsv		identical	
+inp_val_n2_a	cases.tsv		identical	
+inp_val_n2_b	cases.tsv		identical	
+inp_val_nfloat_a	cases.tsv		identical	
+inp_val_nfloat_b	cases.tsv		identical	
+inp_val_nneg_a	cases.tsv		identical	
+inp_val_nneg_b	cases.tsv		identical	
+inp_val_nsmall_a	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+inp_val_nsmall_b	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+inp_val_nvary_a	cases.tsv		identical	
+inp_val_nvary_b	cases.tsv		identical	
+inp_val_p0_a	cases.tsv		identical	
+inp_val_p0_b	cases.tsv		identical	
+inp_val_pbad_a	cases.tsv		identical	
+inp_val_pbad_b	cases.tsv		identical	
+inp_val_se0_a	cases.tsv		identical	
+inp_val_se0_b	cases.tsv		identical	
+inp_val_se1_a	cases.tsv		identical	
+inp_val_se1_b	cases.tsv		identical	
+inp_val_senegative_a	cases.tsv		identical	
+inp_val_senegative_b	cases.tsv		identical	
+inp_val_sensmall_a	cases.tsv		identical	
+inp_val_sensmall_b	cases.tsv		identical	
+inp_val_tinyz_a	cases.tsv		identical	
+inp_val_tinyz_b	cases.tsv		identical	
+maf_edge_0.099	cases.tsv		identical	
+maf_edge_0.0999	cases.tsv		identical	
+maf_edge_0.1	cases.tsv		identical	
+maf_edge_0.101	cases.tsv		identical	
+maf_edge_0.9	cases.tsv		identical	
+mem_al_flip_a_outcond_0001	cases_members.tsv	0,0,0,1	identical	
+mem_al_flip_a_outcond_0010	cases_members.tsv	0,0,1,0	identical	
+mem_al_flip_a_outcond_0100	cases_members.tsv	0,1,0,0	identical	
+mem_al_flip_a_outcond_0101	cases_members.tsv	0,1,0,1	identical	
+mem_al_flip_a_outcond_0110	cases_members.tsv	0,1,1,0	identical	
+mem_al_flip_a_outcond_0111	cases_members.tsv	0,1,1,1	identical	
+mem_al_flip_a_outcond_1000	cases_members.tsv	1,0,0,0	identical	
+mem_al_flip_a_outcond_1001	cases_members.tsv	1,0,0,1	identical	
+mem_al_flip_a_outcond_1010	cases_members.tsv	1,0,1,0	identical	
+mem_al_flip_a_outcond_1011	cases_members.tsv	1,0,1,1	identical	
+mem_al_flip_a_outcond_1101	cases_members.tsv	1,1,0,1	identical	
+mem_al_flip_a_outcond_1110	cases_members.tsv	1,1,1,0	identical	
+mem_al_flip_some_both_0001	cases_members.tsv	0,0,0,1	identical	
+mem_al_flip_some_both_0010	cases_members.tsv	0,0,1,0	identical	
+mem_al_flip_some_both_0100	cases_members.tsv	0,1,0,0	identical	
+mem_al_flip_some_both_0101	cases_members.tsv	0,1,0,1	identical	
+mem_al_flip_some_both_0110	cases_members.tsv	0,1,1,0	identical	
+mem_al_flip_some_both_0111	cases_members.tsv	0,1,1,1	identical	
+mem_al_flip_some_both_1000	cases_members.tsv	1,0,0,0	identical	
+mem_al_flip_some_both_1001	cases_members.tsv	1,0,0,1	identical	
+mem_al_flip_some_both_1010	cases_members.tsv	1,0,1,0	identical	
+mem_al_flip_some_both_1011	cases_members.tsv	1,0,1,1	identical	
+mem_al_flip_some_both_1101	cases_members.tsv	1,1,0,1	identical	
+mem_al_flip_some_both_1110	cases_members.tsv	1,1,1,0	identical	
+mem_al_indel_0001	cases_members.tsv	0,0,0,1	identical	
+mem_al_indel_0010	cases_members.tsv	0,0,1,0	identical	
+mem_al_indel_0100	cases_members.tsv	0,1,0,0	identical	
+mem_al_indel_0101	cases_members.tsv	0,1,0,1	identical	
+mem_al_indel_0110	cases_members.tsv	0,1,1,0	identical	
+mem_al_indel_0111	cases_members.tsv	0,1,1,1	identical	
+mem_al_indel_1000	cases_members.tsv	1,0,0,0	identical	
+mem_al_indel_1001	cases_members.tsv	1,0,0,1	identical	
+mem_al_indel_1010	cases_members.tsv	1,0,1,0	identical	
+mem_al_indel_1011	cases_members.tsv	1,0,1,1	identical	
+mem_al_indel_1101	cases_members.tsv	1,1,0,1	identical	
+mem_al_indel_1110	cases_members.tsv	1,1,1,0	identical	
+mem_al_mismatch_one_0001	cases_members.tsv	0,0,0,1	identical	
+mem_al_mismatch_one_0010	cases_members.tsv	0,0,1,0	identical	
+mem_al_mismatch_one_0100	cases_members.tsv	0,1,0,0	identical	
+mem_al_mismatch_one_0101	cases_members.tsv	0,1,0,1	identical	
+mem_al_mismatch_one_0110	cases_members.tsv	0,1,1,0	identical	
+mem_al_mismatch_one_0111	cases_members.tsv	0,1,1,1	identical	
+mem_al_mismatch_one_1000	cases_members.tsv	1,0,0,0	identical	
+mem_al_mismatch_one_1001	cases_members.tsv	1,0,0,1	identical	
+mem_al_mismatch_one_1010	cases_members.tsv	1,0,1,0	identical	
+mem_al_mismatch_one_1011	cases_members.tsv	1,0,1,1	identical	
+mem_al_mismatch_one_1101	cases_members.tsv	1,1,0,1	identical	
+mem_al_mismatch_one_1110	cases_members.tsv	1,1,1,0	identical	
+mem_al_numeric_0001	cases_members.tsv	0,0,0,1	identical	
+mem_al_numeric_0010	cases_members.tsv	0,0,1,0	identical	
+mem_al_numeric_0100	cases_members.tsv	0,1,0,0	identical	
+mem_al_numeric_0101	cases_members.tsv	0,1,0,1	identical	
+mem_al_numeric_0110	cases_members.tsv	0,1,1,0	identical	
+mem_al_numeric_0111	cases_members.tsv	0,1,1,1	identical	
+mem_al_numeric_1000	cases_members.tsv	1,0,0,0	identical	
+mem_al_numeric_1001	cases_members.tsv	1,0,0,1	identical	
+mem_al_numeric_1010	cases_members.tsv	1,0,1,0	identical	
+mem_al_numeric_1011	cases_members.tsv	1,0,1,1	identical	
+mem_al_numeric_1101	cases_members.tsv	1,1,0,1	identical	
+mem_al_numeric_1110	cases_members.tsv	1,1,1,0	identical	
+mem_al_same_0001	cases_members.tsv	0,0,0,1	identical	
+mem_al_same_0010	cases_members.tsv	0,0,1,0	identical	
+mem_al_same_0100	cases_members.tsv	0,1,0,0	identical	
+mem_al_same_0101	cases_members.tsv	0,1,0,1	identical	
+mem_al_same_0110	cases_members.tsv	0,1,1,0	identical	
+mem_al_same_0111	cases_members.tsv	0,1,1,1	identical	
+mem_al_same_1000	cases_members.tsv	1,0,0,0	identical	
+mem_al_same_1001	cases_members.tsv	1,0,0,1	identical	
+mem_al_same_1010	cases_members.tsv	1,0,1,0	identical	
+mem_al_same_1011	cases_members.tsv	1,0,1,1	identical	
+mem_al_same_1101	cases_members.tsv	1,1,0,1	identical	
+mem_al_same_1110	cases_members.tsv	1,1,1,0	identical	
+mem_coll_no_failure_panel_0001	cases_members.tsv	0,0,0,1	identical	
+mem_coll_no_failure_panel_0010	cases_members.tsv	0,0,1,0	identical	
+mem_coll_no_failure_panel_0100	cases_members.tsv	0,1,0,0	identical	
+mem_coll_no_failure_panel_0101	cases_members.tsv	0,1,0,1	identical	
+mem_coll_no_failure_panel_0110	cases_members.tsv	0,1,1,0	identical	
+mem_coll_no_failure_panel_0111	cases_members.tsv	0,1,1,1	identical	
+mem_coll_no_failure_panel_1000	cases_members.tsv	1,0,0,0	identical	
+mem_coll_no_failure_panel_1001	cases_members.tsv	1,0,0,1	identical	
+mem_coll_no_failure_panel_1010	cases_members.tsv	1,0,1,0	identical	
+mem_coll_no_failure_panel_1011	cases_members.tsv	1,0,1,1	identical	
+mem_coll_no_failure_panel_1101	cases_members.tsv	1,1,0,1	identical	
+mem_coll_no_failure_panel_1110	cases_members.tsv	1,1,1,0	identical	
+mem_coll_t0_tcoll_c0.5_0001	cases_members.tsv	0,0,0,1	identical	
+mem_coll_t0_tcoll_c0.5_0010	cases_members.tsv	0,0,1,0	identical	
+mem_coll_t0_tcoll_c0.5_0100	cases_members.tsv	0,1,0,0	identical	
+mem_coll_t0_tcoll_c0.5_0101	cases_members.tsv	0,1,0,1	identical	
+mem_coll_t0_tcoll_c0.5_0110	cases_members.tsv	0,1,1,0	identical	
+mem_coll_t0_tcoll_c0.5_0111	cases_members.tsv	0,1,1,1	identical	
+mem_coll_t0_tcoll_c0.5_1000	cases_members.tsv	1,0,0,0	identical	
+mem_coll_t0_tcoll_c0.5_1001	cases_members.tsv	1,0,0,1	identical	
+mem_coll_t0_tcoll_c0.5_1010	cases_members.tsv	1,0,1,0	identical	
+mem_coll_t0_tcoll_c0.5_1011	cases_members.tsv	1,0,1,1	same_as_port	
+mem_coll_t0_tcoll_c0.5_1101	cases_members.tsv	1,1,0,1	identical	
+mem_coll_t0_tcoll_c0.5_1110	cases_members.tsv	1,1,1,0	identical	
+mem_coll_tcoll_t0_c0.5_0001	cases_members.tsv	0,0,0,1	identical	
+mem_coll_tcoll_t0_c0.5_0010	cases_members.tsv	0,0,1,0	identical	
+mem_coll_tcoll_t0_c0.5_0100	cases_members.tsv	0,1,0,0	identical	
+mem_coll_tcoll_t0_c0.5_0101	cases_members.tsv	0,1,0,1	identical	
+mem_coll_tcoll_t0_c0.5_0110	cases_members.tsv	0,1,1,0	identical	
+mem_coll_tcoll_t0_c0.5_0111	cases_members.tsv	0,1,1,1	same_as_port	
+mem_coll_tcoll_t0_c0.5_1000	cases_members.tsv	1,0,0,0	identical	
+mem_coll_tcoll_t0_c0.5_1001	cases_members.tsv	1,0,0,1	identical	
+mem_coll_tcoll_t0_c0.5_1010	cases_members.tsv	1,0,1,0	identical	
+mem_coll_tcoll_t0_c0.5_1011	cases_members.tsv	1,0,1,1	identical	
+mem_coll_tcoll_t0_c0.5_1101	cases_members.tsv	1,1,0,1	identical	
+mem_coll_tcoll_t0_c0.5_1110	cases_members.tsv	1,1,1,0	identical	
+mem_coll_tcoll_x_t2b_x_c0.8_0001	cases_members.tsv	0,0,0,1	identical	
+mem_coll_tcoll_x_t2b_x_c0.8_0010	cases_members.tsv	0,0,1,0	identical	
+mem_coll_tcoll_x_t2b_x_c0.8_0100	cases_members.tsv	0,1,0,0	identical	
+mem_coll_tcoll_x_t2b_x_c0.8_0101	cases_members.tsv	0,1,0,1	identical	
+mem_coll_tcoll_x_t2b_x_c0.8_0110	cases_members.tsv	0,1,1,0	identical	
+mem_coll_tcoll_x_t2b_x_c0.8_0111	cases_members.tsv	0,1,1,1	identical	
+mem_coll_tcoll_x_t2b_x_c0.8_1000	cases_members.tsv	1,0,0,0	identical	
+mem_coll_tcoll_x_t2b_x_c0.8_1001	cases_members.tsv	1,0,0,1	identical	
+mem_coll_tcoll_x_t2b_x_c0.8_1010	cases_members.tsv	1,0,1,0	identical	
+mem_coll_tcoll_x_t2b_x_c0.8_1011	cases_members.tsv	1,0,1,1	identical	
+mem_coll_tcoll_x_t2b_x_c0.8_1101	cases_members.tsv	1,1,0,1	identical	
+mem_coll_tcoll_x_t2b_x_c0.8_1110	cases_members.tsv	1,1,1,0	identical	
+mem_combo_03_0001	cases_members.tsv	0,0,0,1	identical	
+mem_combo_03_0010	cases_members.tsv	0,0,1,0	identical	
+mem_combo_03_0100	cases_members.tsv	0,1,0,0	identical	
+mem_combo_03_0101	cases_members.tsv	0,1,0,1	identical	
+mem_combo_03_0110	cases_members.tsv	0,1,1,0	identical	
+mem_combo_03_0111	cases_members.tsv	0,1,1,1	identical	
+mem_combo_03_1000	cases_members.tsv	1,0,0,0	identical	
+mem_combo_03_1001	cases_members.tsv	1,0,0,1	identical	
+mem_combo_03_1010	cases_members.tsv	1,0,1,0	identical	
+mem_combo_03_1011	cases_members.tsv	1,0,1,1	same_as_port	
+mem_combo_03_1101	cases_members.tsv	1,1,0,1	identical	
+mem_combo_03_1110	cases_members.tsv	1,1,1,0	identical	
+mem_combo_04_0001	cases_members.tsv	0,0,0,1	identical	
+mem_combo_04_0010	cases_members.tsv	0,0,1,0	identical	
+mem_combo_04_0100	cases_members.tsv	0,1,0,0	identical	
+mem_combo_04_0101	cases_members.tsv	0,1,0,1	identical	
+mem_combo_04_0110	cases_members.tsv	0,1,1,0	identical	
+mem_combo_04_0111	cases_members.tsv	0,1,1,1	identical	
+mem_combo_04_1000	cases_members.tsv	1,0,0,0	identical	
+mem_combo_04_1001	cases_members.tsv	1,0,0,1	identical	
+mem_combo_04_1010	cases_members.tsv	1,0,1,0	identical	
+mem_combo_04_1011	cases_members.tsv	1,0,1,1	identical	
+mem_combo_04_1101	cases_members.tsv	1,1,0,1	identical	
+mem_combo_04_1110	cases_members.tsv	1,1,1,0	identical	
+mem_combo_11_0001	cases_members.tsv	0,0,0,1	identical	
+mem_combo_11_0010	cases_members.tsv	0,0,1,0	identical	
+mem_combo_11_0100	cases_members.tsv	0,1,0,0	identical	
+mem_combo_11_0101	cases_members.tsv	0,1,0,1	identical	
+mem_combo_11_0110	cases_members.tsv	0,1,1,0	identical	
+mem_combo_11_0111	cases_members.tsv	0,1,1,1	same_as_port	
+mem_combo_11_1000	cases_members.tsv	1,0,0,0	identical	
+mem_combo_11_1001	cases_members.tsv	1,0,0,1	identical	
+mem_combo_11_1010	cases_members.tsv	1,0,1,0	identical	
+mem_combo_11_1011	cases_members.tsv	1,0,1,1	identical	
+mem_combo_11_1101	cases_members.tsv	1,1,0,1	identical	
+mem_combo_11_1110	cases_members.tsv	1,1,1,0	identical	
+mem_combo_16_0001	cases_members.tsv	0,0,0,1	identical	
+mem_combo_16_0010	cases_members.tsv	0,0,1,0	identical	
+mem_combo_16_0100	cases_members.tsv	0,1,0,0	identical	
+mem_combo_16_0101	cases_members.tsv	0,1,0,1	identical	
+mem_combo_16_0110	cases_members.tsv	0,1,1,0	identical	
+mem_combo_16_0111	cases_members.tsv	0,1,1,1	same_as_port	
+mem_combo_16_1000	cases_members.tsv	1,0,0,0	identical	
+mem_combo_16_1001	cases_members.tsv	1,0,0,1	identical	
+mem_combo_16_1010	cases_members.tsv	1,0,1,0	identical	
+mem_combo_16_1011	cases_members.tsv	1,0,1,1	identical	
+mem_combo_16_1101	cases_members.tsv	1,1,0,1	identical	
+mem_combo_16_1110	cases_members.tsv	1,1,1,0	identical	
+mem_combo_18_0001	cases_members.tsv	0,0,0,1	identical	
+mem_combo_18_0010	cases_members.tsv	0,0,1,0	identical	
+mem_combo_18_0100	cases_members.tsv	0,1,0,0	identical	
+mem_combo_18_0101	cases_members.tsv	0,1,0,1	identical	
+mem_combo_18_0110	cases_members.tsv	0,1,1,0	identical	
+mem_combo_18_0111	cases_members.tsv	0,1,1,1	identical	
+mem_combo_18_1000	cases_members.tsv	1,0,0,0	identical	
+mem_combo_18_1001	cases_members.tsv	1,0,0,1	identical	
+mem_combo_18_1010	cases_members.tsv	1,0,1,0	identical	
+mem_combo_18_1011	cases_members.tsv	1,0,1,1	same_as_port	
+mem_combo_18_1101	cases_members.tsv	1,1,0,1	identical	
+mem_combo_18_1110	cases_members.tsv	1,1,1,0	identical	
+mem_combo_30_0001	cases_members.tsv	0,0,0,1	identical	
+mem_combo_30_0010	cases_members.tsv	0,0,1,0	identical	
+mem_combo_30_0100	cases_members.tsv	0,1,0,0	identical	
+mem_combo_30_0101	cases_members.tsv	0,1,0,1	identical	
+mem_combo_30_0110	cases_members.tsv	0,1,1,0	identical	
+mem_combo_30_0111	cases_members.tsv	0,1,1,1	identical	
+mem_combo_30_1000	cases_members.tsv	1,0,0,0	identical	
+mem_combo_30_1001	cases_members.tsv	1,0,0,1	identical	
+mem_combo_30_1010	cases_members.tsv	1,0,1,0	identical	
+mem_combo_30_1011	cases_members.tsv	1,0,1,1	identical	
+mem_combo_30_1101	cases_members.tsv	1,1,0,1	identical	
+mem_combo_30_1110	cases_members.tsv	1,1,1,0	identical	
+mem_fold_1x1_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fold_1x1_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fold_1x1_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fold_1x1_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fold_1x1_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fold_1x1_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fold_1x1_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fold_1x1_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fold_1x1_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fold_1x1_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fold_1x1_1101	cases_members.tsv	1,1,0,1	identical	
+mem_fold_1x1_1110	cases_members.tsv	1,1,1,0	identical	
+mem_fold_1x1_outcond_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fold_1x1_outcond_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fold_1x1_outcond_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fold_1x1_outcond_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fold_1x1_outcond_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fold_1x1_outcond_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fold_1x1_outcond_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fold_1x1_outcond_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fold_1x1_outcond_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fold_1x1_outcond_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fold_1x1_outcond_1101	cases_members.tsv	1,1,0,1	identical	
+mem_fold_1x1_outcond_1110	cases_members.tsv	1,1,1,0	identical	
+mem_fq_shift_a_default_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fq_shift_a_default_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fq_shift_a_default_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fq_shift_a_default_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fq_shift_a_default_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fq_shift_a_default_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fq_shift_a_default_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fq_shift_a_default_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fq_shift_a_default_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fq_shift_a_default_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fq_shift_a_default_1101	cases_members.tsv	1,1,0,1	identical	
+mem_fq_shift_a_default_1110	cases_members.tsv	1,1,1,0	identical	
+mem_fq_shift_a_thr0.3_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fq_shift_a_thr0.3_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fq_shift_a_thr0.3_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fq_shift_a_thr0.3_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fq_shift_a_thr0.3_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fq_shift_a_thr0.3_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fq_shift_a_thr0.3_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fq_shift_a_thr0.3_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fq_shift_a_thr0.3_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fq_shift_a_thr0.3_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fq_shift_a_thr0.3_1101	cases_members.tsv	1,1,0,1	identical	
+mem_fq_shift_a_thr0.3_1110	cases_members.tsv	1,1,1,0	identical	
+mem_fq_shift_a_thr1_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fq_shift_a_thr1_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fq_shift_a_thr1_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fq_shift_a_thr1_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fq_shift_a_thr1_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fq_shift_a_thr1_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fq_shift_a_thr1_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fq_shift_a_thr1_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fq_shift_a_thr1_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fq_shift_a_thr1_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fq_shift_a_thr1_1101	cases_members.tsv	1,1,0,1	same_as_port	
+mem_fq_shift_a_thr1_1110	cases_members.tsv	1,1,1,0	same_as_port	
+mem_fq_shift_b_thr0.1_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fq_shift_b_thr0.1_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fq_shift_b_thr0.1_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fq_shift_b_thr0.1_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fq_shift_b_thr0.1_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fq_shift_b_thr0.1_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fq_shift_b_thr0.1_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fq_shift_b_thr0.1_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fq_shift_b_thr0.1_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fq_shift_b_thr0.1_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fq_shift_b_thr0.1_1101	cases_members.tsv	1,1,0,1	identical	
+mem_fq_shift_b_thr0.1_1110	cases_members.tsv	1,1,1,0	identical	
+mem_fq_shift_many_a_default_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fq_shift_many_a_default_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fq_shift_many_a_default_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fq_shift_many_a_default_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fq_shift_many_a_default_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fq_shift_many_a_default_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fq_shift_many_a_default_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fq_shift_many_a_default_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fq_shift_many_a_default_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fq_shift_many_a_default_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fq_shift_many_a_default_1101	cases_members.tsv	1,1,0,1	identical	
+mem_fq_shift_many_a_default_1110	cases_members.tsv	1,1,1,0	identical	
+mem_fq_shift_many_a_thr0.1_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fq_shift_many_a_thr0.1_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fq_shift_many_a_thr0.1_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fq_shift_many_a_thr0.1_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fq_shift_many_a_thr0.1_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fq_shift_many_a_thr0.1_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fq_shift_many_a_thr0.1_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fq_shift_many_a_thr0.1_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fq_shift_many_a_thr0.1_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fq_shift_many_a_thr0.1_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fq_shift_many_a_thr0.1_1101	cases_members.tsv	1,1,0,1	identical	
+mem_fq_shift_many_a_thr0.1_1110	cases_members.tsv	1,1,1,0	identical	
+mem_fq_shift_many_a_thr0.3_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fq_shift_many_a_thr0.3_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fq_shift_many_a_thr0.3_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fq_shift_many_a_thr0.3_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fq_shift_many_a_thr0.3_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fq_shift_many_a_thr0.3_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fq_shift_many_a_thr0.3_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fq_shift_many_a_thr0.3_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fq_shift_many_a_thr0.3_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fq_shift_many_a_thr0.3_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fq_shift_many_a_thr0.3_1101	cases_members.tsv	1,1,0,1	identical	
+mem_fq_shift_many_a_thr0.3_1110	cases_members.tsv	1,1,1,0	identical	
+mem_fq_shift_many_a_thr1_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fq_shift_many_a_thr1_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fq_shift_many_a_thr1_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fq_shift_many_a_thr1_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fq_shift_many_a_thr1_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fq_shift_many_a_thr1_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fq_shift_many_a_thr1_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fq_shift_many_a_thr1_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fq_shift_many_a_thr1_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fq_shift_many_a_thr1_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fq_shift_many_a_thr1_1101	cases_members.tsv	1,1,0,1	same_as_port	
+mem_fq_shift_many_a_thr1_1110	cases_members.tsv	1,1,1,0	same_as_port	
+mem_fq_shift_many_b_default_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fq_shift_many_b_default_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fq_shift_many_b_default_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fq_shift_many_b_default_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fq_shift_many_b_default_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fq_shift_many_b_default_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fq_shift_many_b_default_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fq_shift_many_b_default_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fq_shift_many_b_default_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fq_shift_many_b_default_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fq_shift_many_b_default_1101	cases_members.tsv	1,1,0,1	identical	
+mem_fq_shift_many_b_default_1110	cases_members.tsv	1,1,1,0	identical	
+mem_fq_shift_many_b_thr0.1_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fq_shift_many_b_thr0.1_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fq_shift_many_b_thr0.1_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fq_shift_many_b_thr0.1_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fq_shift_many_b_thr0.1_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fq_shift_many_b_thr0.1_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fq_shift_many_b_thr0.1_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fq_shift_many_b_thr0.1_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fq_shift_many_b_thr0.1_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fq_shift_many_b_thr0.1_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fq_shift_many_b_thr0.1_1101	cases_members.tsv	1,1,0,1	identical	
+mem_fq_shift_many_b_thr0.1_1110	cases_members.tsv	1,1,1,0	identical	
+mem_fq_shift_many_b_thr0.3_0001	cases_members.tsv	0,0,0,1	identical	
+mem_fq_shift_many_b_thr0.3_0010	cases_members.tsv	0,0,1,0	identical	
+mem_fq_shift_many_b_thr0.3_0100	cases_members.tsv	0,1,0,0	identical	
+mem_fq_shift_many_b_thr0.3_0101	cases_members.tsv	0,1,0,1	identical	
+mem_fq_shift_many_b_thr0.3_0110	cases_members.tsv	0,1,1,0	identical	
+mem_fq_shift_many_b_thr0.3_0111	cases_members.tsv	0,1,1,1	identical	
+mem_fq_shift_many_b_thr0.3_1000	cases_members.tsv	1,0,0,0	identical	
+mem_fq_shift_many_b_thr0.3_1001	cases_members.tsv	1,0,0,1	identical	
+mem_fq_shift_many_b_thr0.3_1010	cases_members.tsv	1,0,1,0	identical	
+mem_fq_shift_many_b_thr0.3_1011	cases_members.tsv	1,0,1,1	identical	
+mem_fq_shift_many_b_thr0.3_1101	cases_members.tsv	1,1,0,1	identical	
+mem_fq_shift_many_b_thr0.3_1110	cases_members.tsv	1,1,1,0	identical	
+mem_inp_fmt_header_lower_b_0001	cases_members.tsv	0,0,0,1	identical	
+mem_inp_fmt_header_lower_b_0010	cases_members.tsv	0,0,1,0	identical	
+mem_inp_fmt_header_lower_b_0100	cases_members.tsv	0,1,0,0	identical	
+mem_inp_fmt_header_lower_b_0101	cases_members.tsv	0,1,0,1	identical	
+mem_inp_fmt_header_lower_b_0110	cases_members.tsv	0,1,1,0	identical	
+mem_inp_fmt_header_lower_b_0111	cases_members.tsv	0,1,1,1	identical	
+mem_inp_fmt_header_lower_b_1000	cases_members.tsv	1,0,0,0	identical	
+mem_inp_fmt_header_lower_b_1001	cases_members.tsv	1,0,0,1	identical	
+mem_inp_fmt_header_lower_b_1010	cases_members.tsv	1,0,1,0	identical	
+mem_inp_fmt_header_lower_b_1011	cases_members.tsv	1,0,1,1	identical	
+mem_inp_fmt_header_lower_b_1101	cases_members.tsv	1,1,0,1	identical	
+mem_inp_fmt_header_lower_b_1110	cases_members.tsv	1,1,1,0	identical	
+mem_inp_fmt_upper_alleles_mixed_b_0001	cases_members.tsv	0,0,0,1	identical	
+mem_inp_fmt_upper_alleles_mixed_b_0010	cases_members.tsv	0,0,1,0	identical	
+mem_inp_fmt_upper_alleles_mixed_b_0100	cases_members.tsv	0,1,0,0	identical	
+mem_inp_fmt_upper_alleles_mixed_b_0101	cases_members.tsv	0,1,0,1	identical	
+mem_inp_fmt_upper_alleles_mixed_b_0110	cases_members.tsv	0,1,1,0	identical	
+mem_inp_fmt_upper_alleles_mixed_b_0111	cases_members.tsv	0,1,1,1	identical	
+mem_inp_fmt_upper_alleles_mixed_b_1000	cases_members.tsv	1,0,0,0	identical	
+mem_inp_fmt_upper_alleles_mixed_b_1001	cases_members.tsv	1,0,0,1	identical	
+mem_inp_fmt_upper_alleles_mixed_b_1010	cases_members.tsv	1,0,1,0	identical	
+mem_inp_fmt_upper_alleles_mixed_b_1011	cases_members.tsv	1,0,1,1	identical	
+mem_inp_fmt_upper_alleles_mixed_b_1101	cases_members.tsv	1,1,0,1	identical	
+mem_inp_fmt_upper_alleles_mixed_b_1110	cases_members.tsv	1,1,1,0	identical	
+mem_inp_nine_gtn_0001	cases_members.tsv	0,0,0,1	identical	
+mem_inp_nine_gtn_0010	cases_members.tsv	0,0,1,0	identical	
+mem_inp_nine_gtn_0100	cases_members.tsv	0,1,0,0	identical	
+mem_inp_nine_gtn_0101	cases_members.tsv	0,1,0,1	identical	
+mem_inp_nine_gtn_0110	cases_members.tsv	0,1,1,0	identical	
+mem_inp_nine_gtn_0111	cases_members.tsv	0,1,1,1	identical	
+mem_inp_nine_gtn_1000	cases_members.tsv	1,0,0,0	identical	
+mem_inp_nine_gtn_1001	cases_members.tsv	1,0,0,1	identical	
+mem_inp_nine_gtn_1010	cases_members.tsv	1,0,1,0	identical	
+mem_inp_nine_gtn_1011	cases_members.tsv	1,0,1,1	same_as_port	
+mem_inp_nine_gtn_1101	cases_members.tsv	1,1,0,1	identical	
+mem_inp_nine_gtn_1110	cases_members.tsv	1,1,1,0	identical	
+mem_inp_nm_b_sub_a_0001	cases_members.tsv	0,0,0,1	identical	
+mem_inp_nm_b_sub_a_0010	cases_members.tsv	0,0,1,0	identical	
+mem_inp_nm_b_sub_a_0100	cases_members.tsv	0,1,0,0	identical	
+mem_inp_nm_b_sub_a_0101	cases_members.tsv	0,1,0,1	identical	
+mem_inp_nm_b_sub_a_0110	cases_members.tsv	0,1,1,0	identical	
+mem_inp_nm_b_sub_a_0111	cases_members.tsv	0,1,1,1	identical	
+mem_inp_nm_b_sub_a_1000	cases_members.tsv	1,0,0,0	identical	
+mem_inp_nm_b_sub_a_1001	cases_members.tsv	1,0,0,1	identical	
+mem_inp_nm_b_sub_a_1010	cases_members.tsv	1,0,1,0	identical	
+mem_inp_nm_b_sub_a_1011	cases_members.tsv	1,0,1,1	identical	
+mem_inp_nm_b_sub_a_1101	cases_members.tsv	1,1,0,1	identical	
+mem_inp_nm_b_sub_a_1110	cases_members.tsv	1,1,1,0	same_as_port	
+mem_inp_num_freq_big400_b_0001	cases_members.tsv	0,0,0,1	identical	
+mem_inp_num_freq_big400_b_0010	cases_members.tsv	0,0,1,0	identical	
+mem_inp_num_freq_big400_b_0100	cases_members.tsv	0,1,0,0	identical	
+mem_inp_num_freq_big400_b_0101	cases_members.tsv	0,1,0,1	identical	
+mem_inp_num_freq_big400_b_0110	cases_members.tsv	0,1,1,0	identical	
+mem_inp_num_freq_big400_b_0111	cases_members.tsv	0,1,1,1	identical	
+mem_inp_num_freq_big400_b_1000	cases_members.tsv	1,0,0,0	identical	
+mem_inp_num_freq_big400_b_1001	cases_members.tsv	1,0,0,1	identical	
+mem_inp_num_freq_big400_b_1010	cases_members.tsv	1,0,1,0	identical	
+mem_inp_num_freq_big400_b_1011	cases_members.tsv	1,0,1,1	identical	
+mem_inp_num_freq_big400_b_1101	cases_members.tsv	1,1,0,1	identical	
+mem_inp_num_freq_big400_b_1110	cases_members.tsv	1,1,1,0	identical	
+mem_inp_val_tinyz_b_0001	cases_members.tsv	0,0,0,1	identical	
+mem_inp_val_tinyz_b_0010	cases_members.tsv	0,0,1,0	identical	
+mem_inp_val_tinyz_b_0100	cases_members.tsv	0,1,0,0	identical	
+mem_inp_val_tinyz_b_0101	cases_members.tsv	0,1,0,1	identical	
+mem_inp_val_tinyz_b_0110	cases_members.tsv	0,1,1,0	identical	
+mem_inp_val_tinyz_b_0111	cases_members.tsv	0,1,1,1	same_as_port	
+mem_inp_val_tinyz_b_1000	cases_members.tsv	1,0,0,0	identical	
+mem_inp_val_tinyz_b_1001	cases_members.tsv	1,0,0,1	identical	
+mem_inp_val_tinyz_b_1010	cases_members.tsv	1,0,1,0	identical	
+mem_inp_val_tinyz_b_1011	cases_members.tsv	1,0,1,1	identical	
+mem_inp_val_tinyz_b_1101	cases_members.tsv	1,1,0,1	identical	
+mem_inp_val_tinyz_b_1110	cases_members.tsv	1,1,1,0	identical	
+mem_maf_edge_0.101_0001	cases_members.tsv	0,0,0,1	identical	
+mem_maf_edge_0.101_0010	cases_members.tsv	0,0,1,0	identical	
+mem_maf_edge_0.101_0100	cases_members.tsv	0,1,0,0	identical	
+mem_maf_edge_0.101_0101	cases_members.tsv	0,1,0,1	identical	
+mem_maf_edge_0.101_0110	cases_members.tsv	0,1,1,0	identical	
+mem_maf_edge_0.101_0111	cases_members.tsv	0,1,1,1	identical	
+mem_maf_edge_0.101_1000	cases_members.tsv	1,0,0,0	identical	
+mem_maf_edge_0.101_1001	cases_members.tsv	1,0,0,1	identical	
+mem_maf_edge_0.101_1010	cases_members.tsv	1,0,1,0	identical	
+mem_maf_edge_0.101_1011	cases_members.tsv	1,0,1,1	identical	
+mem_maf_edge_0.101_1101	cases_members.tsv	1,1,0,1	same_as_port	
+mem_maf_edge_0.101_1110	cases_members.tsv	1,1,1,0	same_as_port	
+mem_maf_edge_0.1_0001	cases_members.tsv	0,0,0,1	identical	
+mem_maf_edge_0.1_0010	cases_members.tsv	0,0,1,0	identical	
+mem_maf_edge_0.1_0100	cases_members.tsv	0,1,0,0	identical	
+mem_maf_edge_0.1_0101	cases_members.tsv	0,1,0,1	identical	
+mem_maf_edge_0.1_0110	cases_members.tsv	0,1,1,0	identical	
+mem_maf_edge_0.1_0111	cases_members.tsv	0,1,1,1	identical	
+mem_maf_edge_0.1_1000	cases_members.tsv	1,0,0,0	identical	
+mem_maf_edge_0.1_1001	cases_members.tsv	1,0,0,1	identical	
+mem_maf_edge_0.1_1010	cases_members.tsv	1,0,1,0	identical	
+mem_maf_edge_0.1_1011	cases_members.tsv	1,0,1,1	identical	
+mem_maf_edge_0.1_1101	cases_members.tsv	1,1,0,1	identical	
+mem_maf_edge_0.1_1110	cases_members.tsv	1,1,1,0	identical	
+mem_opt_coll_1.5_0001	cases_members.tsv	0,0,0,1	identical	
+mem_opt_coll_1.5_0010	cases_members.tsv	0,0,1,0	identical	
+mem_opt_coll_1.5_0100	cases_members.tsv	0,1,0,0	identical	
+mem_opt_coll_1.5_0101	cases_members.tsv	0,1,0,1	identical	
+mem_opt_coll_1.5_0110	cases_members.tsv	0,1,1,0	identical	
+mem_opt_coll_1.5_0111	cases_members.tsv	0,1,1,1	identical	
+mem_opt_coll_1.5_1000	cases_members.tsv	1,0,0,0	identical	
+mem_opt_coll_1.5_1001	cases_members.tsv	1,0,0,1	identical	
+mem_opt_coll_1.5_1010	cases_members.tsv	1,0,1,0	identical	
+mem_opt_coll_1.5_1011	cases_members.tsv	1,0,1,1	identical	
+mem_opt_coll_1.5_1101	cases_members.tsv	1,1,0,1	identical	
+mem_opt_coll_1.5_1110	cases_members.tsv	1,1,1,0	identical	
+mem_opt_freqthr_0.2_0001	cases_members.tsv	0,0,0,1	identical	
+mem_opt_freqthr_0.2_0010	cases_members.tsv	0,0,1,0	identical	
+mem_opt_freqthr_0.2_0100	cases_members.tsv	0,1,0,0	identical	
+mem_opt_freqthr_0.2_0101	cases_members.tsv	0,1,0,1	identical	
+mem_opt_freqthr_0.2_0110	cases_members.tsv	0,1,1,0	identical	
+mem_opt_freqthr_0.2_0111	cases_members.tsv	0,1,1,1	identical	
+mem_opt_freqthr_0.2_1000	cases_members.tsv	1,0,0,0	identical	
+mem_opt_freqthr_0.2_1001	cases_members.tsv	1,0,0,1	identical	
+mem_opt_freqthr_0.2_1010	cases_members.tsv	1,0,1,0	identical	
+mem_opt_freqthr_0.2_1011	cases_members.tsv	1,0,1,1	identical	
+mem_opt_freqthr_0.2_1101	cases_members.tsv	1,1,0,1	identical	
+mem_opt_freqthr_0.2_1110	cases_members.tsv	1,1,1,0	identical	
+mem_opt_n1case_0_0001	cases_members.tsv	0,0,0,1	identical	
+mem_opt_n1case_0_0010	cases_members.tsv	0,0,1,0	identical	
+mem_opt_n1case_0_0100	cases_members.tsv	0,1,0,0	identical	
+mem_opt_n1case_0_0101	cases_members.tsv	0,1,0,1	identical	
+mem_opt_n1case_0_0110	cases_members.tsv	0,1,1,0	identical	
+mem_opt_n1case_0_0111	cases_members.tsv	0,1,1,1	identical	
+mem_opt_n1case_0_1000	cases_members.tsv	1,0,0,0	identical	
+mem_opt_n1case_0_1001	cases_members.tsv	1,0,0,1	identical	
+mem_opt_n1case_0_1010	cases_members.tsv	1,0,1,0	identical	
+mem_opt_n1case_0_1011	cases_members.tsv	1,0,1,1	identical	
+mem_opt_n1case_0_1101	cases_members.tsv	1,1,0,1	identical	
+mem_opt_n1case_0_1110	cases_members.tsv	1,1,1,0	identical	
+mem_opt_pcut1_0.01_0001	cases_members.tsv	0,0,0,1	identical	
+mem_opt_pcut1_0.01_0010	cases_members.tsv	0,0,1,0	identical	
+mem_opt_pcut1_0.01_0100	cases_members.tsv	0,1,0,0	identical	
+mem_opt_pcut1_0.01_0101	cases_members.tsv	0,1,0,1	identical	
+mem_opt_pcut1_0.01_0110	cases_members.tsv	0,1,1,0	identical	
+mem_opt_pcut1_0.01_0111	cases_members.tsv	0,1,1,1	identical	
+mem_opt_pcut1_0.01_1000	cases_members.tsv	1,0,0,0	identical	
+mem_opt_pcut1_0.01_1001	cases_members.tsv	1,0,0,1	identical	
+mem_opt_pcut1_0.01_1010	cases_members.tsv	1,0,1,0	identical	
+mem_opt_pcut1_0.01_1011	cases_members.tsv	1,0,1,1	identical	
+mem_opt_pcut1_0.01_1101	cases_members.tsv	1,1,0,1	identical	
+mem_opt_pcut1_0.01_1110	cases_members.tsv	1,1,1,0	identical	
+mem_opt_pcut_5e-8_0001	cases_members.tsv	0,0,0,1	identical	
+mem_opt_pcut_5e-8_0010	cases_members.tsv	0,0,1,0	identical	
+mem_opt_pcut_5e-8_0100	cases_members.tsv	0,1,0,0	identical	
+mem_opt_pcut_5e-8_0101	cases_members.tsv	0,1,0,1	identical	
+mem_opt_pcut_5e-8_0110	cases_members.tsv	0,1,1,0	identical	
+mem_opt_pcut_5e-8_0111	cases_members.tsv	0,1,1,1	identical	
+mem_opt_pcut_5e-8_1000	cases_members.tsv	1,0,0,0	identical	
+mem_opt_pcut_5e-8_1001	cases_members.tsv	1,0,0,1	identical	
+mem_opt_pcut_5e-8_1010	cases_members.tsv	1,0,1,0	identical	
+mem_opt_pcut_5e-8_1011	cases_members.tsv	1,0,1,1	identical	
+mem_opt_pcut_5e-8_1101	cases_members.tsv	1,1,0,1	identical	
+mem_opt_pcut_5e-8_1110	cases_members.tsv	1,1,1,0	identical	
+mem_panel_chr2_pair_0001	cases_members.tsv	0,0,0,1	identical	
+mem_panel_chr2_pair_0010	cases_members.tsv	0,0,1,0	identical	
+mem_panel_chr2_pair_0100	cases_members.tsv	0,1,0,0	identical	
+mem_panel_chr2_pair_0101	cases_members.tsv	0,1,0,1	identical	
+mem_panel_chr2_pair_0110	cases_members.tsv	0,1,1,0	identical	
+mem_panel_chr2_pair_0111	cases_members.tsv	0,1,1,1	identical	
+mem_panel_chr2_pair_1000	cases_members.tsv	1,0,0,0	identical	
+mem_panel_chr2_pair_1001	cases_members.tsv	1,0,0,1	identical	
+mem_panel_chr2_pair_1010	cases_members.tsv	1,0,1,0	identical	
+mem_panel_chr2_pair_1011	cases_members.tsv	1,0,1,1	identical	
+mem_panel_chr2_pair_1101	cases_members.tsv	1,1,0,1	identical	
+mem_panel_chr2_pair_1110	cases_members.tsv	1,1,1,0	identical	
+mem_panel_chrx_pair_small_sig_0001	cases_members.tsv	0,0,0,1	identical	
+mem_panel_chrx_pair_small_sig_0010	cases_members.tsv	0,0,1,0	identical	
+mem_panel_chrx_pair_small_sig_0100	cases_members.tsv	0,1,0,0	identical	
+mem_panel_chrx_pair_small_sig_0101	cases_members.tsv	0,1,0,1	identical	
+mem_panel_chrx_pair_small_sig_0110	cases_members.tsv	0,1,1,0	identical	
+mem_panel_chrx_pair_small_sig_0111	cases_members.tsv	0,1,1,1	identical	
+mem_panel_chrx_pair_small_sig_1000	cases_members.tsv	1,0,0,0	identical	
+mem_panel_chrx_pair_small_sig_1001	cases_members.tsv	1,0,0,1	identical	
+mem_panel_chrx_pair_small_sig_1010	cases_members.tsv	1,0,1,0	identical	
+mem_panel_chrx_pair_small_sig_1011	cases_members.tsv	1,0,1,1	same_as_port	
+mem_panel_chrx_pair_small_sig_1101	cases_members.tsv	1,1,0,1	identical	
+mem_panel_chrx_pair_small_sig_1110	cases_members.tsv	1,1,1,0	identical	
+mem_panel_mono_pair_0001	cases_members.tsv	0,0,0,1	identical	
+mem_panel_mono_pair_0010	cases_members.tsv	0,0,1,0	identical	
+mem_panel_mono_pair_0100	cases_members.tsv	0,1,0,0	identical	
+mem_panel_mono_pair_0101	cases_members.tsv	0,1,0,1	identical	
+mem_panel_mono_pair_0110	cases_members.tsv	0,1,1,0	identical	
+mem_panel_mono_pair_0111	cases_members.tsv	0,1,1,1	identical	
+mem_panel_mono_pair_1000	cases_members.tsv	1,0,0,0	identical	
+mem_panel_mono_pair_1001	cases_members.tsv	1,0,0,1	identical	
+mem_panel_mono_pair_1010	cases_members.tsv	1,0,1,0	identical	
+mem_panel_mono_pair_1011	cases_members.tsv	1,0,1,1	identical	
+mem_panel_mono_pair_1101	cases_members.tsv	1,1,0,1	identical	
+mem_panel_mono_pair_1110	cases_members.tsv	1,1,1,0	identical	
+mem_panel_n3_pair_0001	cases_members.tsv	0,0,0,1	identical	
+mem_panel_n3_pair_0010	cases_members.tsv	0,0,1,0	identical	
+mem_panel_n3_pair_0100	cases_members.tsv	0,1,0,0	identical	
+mem_panel_n3_pair_0101	cases_members.tsv	0,1,0,1	identical	
+mem_panel_n3_pair_0110	cases_members.tsv	0,1,1,0	identical	
+mem_panel_n3_pair_0111	cases_members.tsv	0,1,1,1	identical	
+mem_panel_n3_pair_1000	cases_members.tsv	1,0,0,0	identical	
+mem_panel_n3_pair_1001	cases_members.tsv	1,0,0,1	identical	
+mem_panel_n3_pair_1010	cases_members.tsv	1,0,1,0	identical	
+mem_panel_n3_pair_1011	cases_members.tsv	1,0,1,1	identical	
+mem_panel_n3_pair_1101	cases_members.tsv	1,1,0,1	identical	
+mem_panel_n3_pair_1110	cases_members.tsv	1,1,1,0	identical	
+mem_panel_x_pair_0001	cases_members.tsv	0,0,0,1	identical	
+mem_panel_x_pair_0010	cases_members.tsv	0,0,1,0	identical	
+mem_panel_x_pair_0100	cases_members.tsv	0,1,0,0	identical	
+mem_panel_x_pair_0101	cases_members.tsv	0,1,0,1	identical	
+mem_panel_x_pair_0110	cases_members.tsv	0,1,1,0	identical	
+mem_panel_x_pair_0111	cases_members.tsv	0,1,1,1	identical	
+mem_panel_x_pair_1000	cases_members.tsv	1,0,0,0	identical	
+mem_panel_x_pair_1001	cases_members.tsv	1,0,0,1	identical	
+mem_panel_x_pair_1010	cases_members.tsv	1,0,1,0	identical	
+mem_panel_x_pair_1011	cases_members.tsv	1,0,1,1	identical	
+mem_panel_x_pair_1101	cases_members.tsv	1,1,0,1	identical	
+mem_panel_x_pair_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_t0_t1a_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_t0_t1a_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_t0_t1a_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_t0_t1a_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_t0_t1a_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_t0_t1a_0111	cases_members.tsv	0,1,1,1	identical	
+mem_sig_t0_t1a_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_t0_t1a_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_t0_t1a_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_t0_t1a_1011	cases_members.tsv	1,0,1,1	same_as_port	
+mem_sig_t0_t1a_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_t0_t1a_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_t0_t1a_default_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_t0_t1a_default_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_t0_t1a_default_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_t0_t1a_default_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_t0_t1a_default_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_t0_t1a_default_0111	cases_members.tsv	0,1,1,1	identical	
+mem_sig_t0_t1a_default_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_t0_t1a_default_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_t0_t1a_default_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_t0_t1a_default_1011	cases_members.tsv	1,0,1,1	same_as_port	
+mem_sig_t0_t1a_default_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_t0_t1a_default_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_t0_t3a_default_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_t0_t3a_default_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_t0_t3a_default_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_t0_t3a_default_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_t0_t3a_default_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_t0_t3a_default_0111	cases_members.tsv	0,1,1,1	identical	
+mem_sig_t0_t3a_default_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_t0_t3a_default_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_t0_t3a_default_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_t0_t3a_default_1011	cases_members.tsv	1,0,1,1	same_as_port	
+mem_sig_t0_t3a_default_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_t0_t3a_default_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_t0_t3a_outcond_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_t0_t3a_outcond_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_t0_t3a_outcond_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_t0_t3a_outcond_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_t0_t3a_outcond_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_t0_t3a_outcond_0111	cases_members.tsv	0,1,1,1	identical	
+mem_sig_t0_t3a_outcond_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_t0_t3a_outcond_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_t0_t3a_outcond_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_t0_t3a_outcond_1011	cases_members.tsv	1,0,1,1	same_as_port	
+mem_sig_t0_t3a_outcond_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_t0_t3a_outcond_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_t1a_t0_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_t1a_t0_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_t1a_t0_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_t1a_t0_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_t1a_t0_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_t1a_t0_0111	cases_members.tsv	0,1,1,1	same_as_port	
+mem_sig_t1a_t0_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_t1a_t0_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_t1a_t0_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_t1a_t0_1011	cases_members.tsv	1,0,1,1	identical	
+mem_sig_t1a_t0_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_t1a_t0_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_t1a_t0_default_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_t1a_t0_default_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_t1a_t0_default_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_t1a_t0_default_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_t1a_t0_default_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_t1a_t0_default_0111	cases_members.tsv	0,1,1,1	same_as_port	
+mem_sig_t1a_t0_default_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_t1a_t0_default_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_t1a_t0_default_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_t1a_t0_default_1011	cases_members.tsv	1,0,1,1	identical	
+mem_sig_t1a_t0_default_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_t1a_t0_default_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_t1a_t1c_outcond_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_t1a_t1c_outcond_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_t1a_t1c_outcond_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_t1a_t1c_outcond_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_t1a_t1c_outcond_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_t1a_t1c_outcond_0111	cases_members.tsv	0,1,1,1	identical	
+mem_sig_t1a_t1c_outcond_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_t1a_t1c_outcond_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_t1a_t1c_outcond_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_t1a_t1c_outcond_1011	cases_members.tsv	1,0,1,1	identical	
+mem_sig_t1a_t1c_outcond_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_t1a_t1c_outcond_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_t3a_t0_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_t3a_t0_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_t3a_t0_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_t3a_t0_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_t3a_t0_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_t3a_t0_0111	cases_members.tsv	0,1,1,1	same_as_port	
+mem_sig_t3a_t0_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_t3a_t0_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_t3a_t0_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_t3a_t0_1011	cases_members.tsv	1,0,1,1	identical	
+mem_sig_t3a_t0_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_t3a_t0_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_t3a_t0_default_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_t3a_t0_default_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_t3a_t0_default_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_t3a_t0_default_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_t3a_t0_default_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_t3a_t0_default_0111	cases_members.tsv	0,1,1,1	same_as_port	
+mem_sig_t3a_t0_default_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_t3a_t0_default_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_t3a_t0_default_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_t3a_t0_default_1011	cases_members.tsv	1,0,1,1	identical	
+mem_sig_t3a_t0_default_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_t3a_t0_default_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_t3a_t0_outcond_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_t3a_t0_outcond_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_t3a_t0_outcond_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_t3a_t0_outcond_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_t3a_t0_outcond_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_t3a_t0_outcond_0111	cases_members.tsv	0,1,1,1	same_as_port	
+mem_sig_t3a_t0_outcond_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_t3a_t0_outcond_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_t3a_t0_outcond_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_t3a_t0_outcond_1011	cases_members.tsv	1,0,1,1	identical	
+mem_sig_t3a_t0_outcond_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_t3a_t0_outcond_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_t6a_t6b_topsnp2_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_t6a_t6b_topsnp2_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_t6a_t6b_topsnp2_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_t6a_t6b_topsnp2_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_t6a_t6b_topsnp2_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_t6a_t6b_topsnp2_0111	cases_members.tsv	0,1,1,1	identical	
+mem_sig_t6a_t6b_topsnp2_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_t6a_t6b_topsnp2_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_t6a_t6b_topsnp2_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_t6a_t6b_topsnp2_1011	cases_members.tsv	1,0,1,1	identical	
+mem_sig_t6a_t6b_topsnp2_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_t6a_t6b_topsnp2_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_tweak_t2a_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_tweak_t2a_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_tweak_t2a_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_tweak_t2a_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_tweak_t2a_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_tweak_t2a_0111	cases_members.tsv	0,1,1,1	identical	
+mem_sig_tweak_t2a_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_tweak_t2a_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_tweak_t2a_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_tweak_t2a_1011	cases_members.tsv	1,0,1,1	same_as_port	
+mem_sig_tweak_t2a_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_tweak_t2a_1110	cases_members.tsv	1,1,1,0	identical	
+mem_sig_tweak_t2a_default_0001	cases_members.tsv	0,0,0,1	identical	
+mem_sig_tweak_t2a_default_0010	cases_members.tsv	0,0,1,0	identical	
+mem_sig_tweak_t2a_default_0100	cases_members.tsv	0,1,0,0	identical	
+mem_sig_tweak_t2a_default_0101	cases_members.tsv	0,1,0,1	identical	
+mem_sig_tweak_t2a_default_0110	cases_members.tsv	0,1,1,0	identical	
+mem_sig_tweak_t2a_default_0111	cases_members.tsv	0,1,1,1	identical	
+mem_sig_tweak_t2a_default_1000	cases_members.tsv	1,0,0,0	identical	
+mem_sig_tweak_t2a_default_1001	cases_members.tsv	1,0,0,1	identical	
+mem_sig_tweak_t2a_default_1010	cases_members.tsv	1,0,1,0	identical	
+mem_sig_tweak_t2a_default_1011	cases_members.tsv	1,0,1,1	same_as_port	
+mem_sig_tweak_t2a_default_1101	cases_members.tsv	1,1,0,1	identical	
+mem_sig_tweak_t2a_default_1110	cases_members.tsv	1,1,1,0	identical	
+opt_arg_order_1	cases.tsv		identical	
+opt_bfile_dot_slash	cases.tsv		identical	
+opt_bfile_ends_bed	cases.tsv		identical	
+opt_bfile_suffix	cases.tsv		identical	
+opt_chr0	cases.tsv		identical	
+opt_chr1	cases.tsv		identical	
+opt_chr2	cases.tsv		identical	
+opt_chr23	cases.tsv		identical	
+opt_chr24	cases.tsv		identical	
+opt_chr_big	cases.tsv		identical	
+opt_chr_neg	cases.tsv		identical	
+opt_coll_-2	cases.tsv		identical	
+opt_coll_0	cases.tsv		identical	
+opt_coll_0.01	cases.tsv		identical	
+opt_coll_0.1	cases.tsv		identical	
+opt_coll_0.3	cases.tsv		identical	
+opt_coll_0.5	cases.tsv		identical	
+opt_coll_0.7	cases.tsv		identical	
+opt_coll_0.9	cases.tsv		identical	
+opt_coll_0.99	cases.tsv		identical	
+opt_coll_0.995	cases.tsv		identical	
+opt_coll_1	cases.tsv		identical	
+opt_coll_1.5	cases.tsv		identical	
+opt_condssize	cases.tsv		identical	
+opt_defaults_only	cases.tsv		identical	
+opt_freqthr_-1	cases.tsv		stop	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced
+opt_freqthr_0	cases.tsv		stop	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced
+opt_freqthr_0.05	cases.tsv		identical	
+opt_freqthr_0.2	cases.tsv		identical	
+opt_freqthr_0.5	cases.tsv		identical	
+opt_freqthr_1	cases.tsv		identical	
+opt_freqthr_1.5	cases.tsv		identical	
+opt_inith4_-5	cases.tsv		identical	
+opt_inith4_0	cases.tsv		identical	
+opt_inith4_10	cases.tsv		identical	
+opt_inith4_100	cases.tsv		identical	
+opt_inith4_150	cases.tsv		identical	
+opt_inith4_1e-3	cases.tsv		identical	
+opt_inith4_50	cases.tsv		identical	
+opt_inith4_80	cases.tsv		identical	
+opt_inith4_99	cases.tsv		identical	
+opt_ldwin_-3	cases.tsv		identical	
+opt_ldwin_0	cases.tsv		identical	
+opt_ldwin_1	cases.tsv		identical	
+opt_ldwin_10	cases.tsv		identical	
+opt_ldwin_100	cases.tsv		identical	
+opt_ldwin_10000	cases.tsv		identical	
+opt_ldwin_1e3	cases.tsv		identical	
+opt_ldwin_2.5	cases.tsv		identical	
+opt_ldwin_20	cases.tsv		identical	
+opt_ldwin_20000	cases.tsv		identical	
+opt_ldwin_5	cases.tsv		identical	
+opt_ldwin_50	cases.tsv		identical	
+opt_log_empty	cases.tsv		identical	
+opt_log_exists	cases.tsv		identical	
+opt_log_named	cases.tsv		identical	
+opt_log_nested	cases.tsv		identical	
+opt_maf_-1	cases.tsv		identical	
+opt_maf_0	cases.tsv		identical	
+opt_maf_0.01	cases.tsv		identical	
+opt_maf_0.05	cases.tsv		identical	
+opt_maf_0.0999	cases.tsv		identical	
+opt_maf_0.1	cases.tsv		identical	
+opt_maf_0.1001	cases.tsv		identical	
+opt_maf_0.125	cases.tsv		identical	
+opt_maf_0.15	cases.tsv		identical	
+opt_maf_0.2	cases.tsv		identical	
+opt_maf_0.3	cases.tsv		identical	
+opt_maf_0.4	cases.tsv		identical	
+opt_maf_0.5	cases.tsv		identical	
+opt_maf_0.6	cases.tsv		identical	
+opt_n1_-1	cases.tsv		identical	
+opt_n1_0	cases.tsv		identical	
+opt_n1_1	cases.tsv		identical	
+opt_n1_100	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_n1_1000	cases.tsv		identical	
+opt_n1_10000	cases.tsv		identical	
+opt_n1_2	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_n1_30.5	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_n1_3000	cases.tsv		identical	
+opt_n1_5	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_n1_n2	cases.tsv		identical	
+opt_n1case_0	cases.tsv		identical	
+opt_n1case_100	cases.tsv		identical	
+opt_n1case_big	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_n1case_n1	cases.tsv		identical	
+opt_n1case_neg	cases.tsv		identical	
+opt_n2_-1	cases.tsv		identical	
+opt_n2_0	cases.tsv		identical	
+opt_n2_1	cases.tsv		identical	
+opt_n2_100	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_n2_1000	cases.tsv		identical	
+opt_n2_10000	cases.tsv		identical	
+opt_n2_2	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_n2_30.5	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_n2_3000	cases.tsv		identical	
+opt_n2_5	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_n2case_100	cases.tsv		identical	
+opt_n2case_n2	cases.tsv		identical	
+opt_ncase_all	cases.tsv		identical	
+opt_out_append	cases.tsv		identical	
+opt_out_append_early_stop	cases.tsv		identical	
+opt_out_append_empty	cases.tsv		identical	
+opt_out_append_noheader	cases.tsv		identical	
+opt_out_empty	cases.tsv		identical	
+opt_out_included_exists	cases.tsv		identical	
+opt_out_named	cases.tsv		identical	
+opt_out_named_log_named	cases.tsv		identical	
+opt_out_nested	cases.tsv		identical	
+opt_outcond	cases.tsv		identical	
+opt_pairwise	cases.tsv		identical	
+opt_pcut1_0.01	cases.tsv		identical	
+opt_pcut1_1e-12	cases.tsv		identical	
+opt_pcut1_1e-3	cases.tsv		identical	
+opt_pcut1_pcut2	cases.tsv		identical	
+opt_pcut1_then_pcut	cases.tsv		identical	
+opt_pcut2_0.01	cases.tsv		identical	
+opt_pcut2_1e-12	cases.tsv		identical	
+opt_pcut2_1e-3	cases.tsv		identical	
+opt_pcut2_pcut1	cases.tsv		identical	
+opt_pcut_-1	cases.tsv		identical	
+opt_pcut_0	cases.tsv		identical	
+opt_pcut_0.01	cases.tsv		identical	
+opt_pcut_0.05	cases.tsv		identical	
+opt_pcut_0.5	cases.tsv		identical	
+opt_pcut_1	cases.tsv		identical	
+opt_pcut_1e-10	cases.tsv		identical	
+opt_pcut_1e-100	cases.tsv		identical	
+opt_pcut_1e-3	cases.tsv		identical	
+opt_pcut_1e-30	cases.tsv		identical	
+opt_pcut_1e-400	cases.tsv		stop	the original crashes (exit 134): std::stod throws OutOfRange on "1e-400", uncaught
+opt_pcut_1e-5	cases.tsv		identical	
+opt_pcut_5e-8	cases.tsv		identical	
+opt_pcut_then_pcut1	cases.tsv		identical	
+opt_pcut_twice	cases.tsv		identical	
+opt_phen_aliases	cases.tsv		identical	
+opt_pp_-1_-1_-1	cases.tsv		identical	
+opt_pp_0.5_0.5_0.5	cases.tsv		identical	
+opt_pp_0_0_0	cases.tsv		identical	
+opt_pp_1_1_1	cases.tsv		identical	
+opt_pp_1e-2_1e-2_1e-3	cases.tsv		identical	
+opt_pp_1e-3_1e-3_1e-4	cases.tsv		identical	
+opt_pp_1e-4_1e-4_1e-5	cases.tsv		identical	
+opt_pp_1e-4_1e-5_1e-6	cases.tsv		identical	
+opt_pp_1e-60_1e-60_1e-60	cases.tsv		identical	
+opt_pp_1e-6_1e-4_1e-4	cases.tsv		identical	
+opt_pp_2_2_2	cases.tsv		identical	
+opt_pve1_-1	cases.tsv		identical	
+opt_pve1_0	cases.tsv		identical	
+opt_pve1_0.01	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_pve1_0.5	cases.tsv		identical	
+opt_pve1_1	cases.tsv		identical	
+opt_pve1_100	cases.tsv		identical	
+opt_pve1_1e-5	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_pve1_5	cases.tsv		identical	
+opt_pve2_-1	cases.tsv		identical	
+opt_pve2_0	cases.tsv		identical	
+opt_pve2_0.01	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_pve2_0.5	cases.tsv		identical	
+opt_pve2_1	cases.tsv		identical	
+opt_pve2_100	cases.tsv		identical	
+opt_pve2_1e-5	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
+opt_pve2_5	cases.tsv		identical	
+opt_pve_and_file	cases.tsv		identical	
+opt_pve_both	cases.tsv		identical	
+opt_pvefile1	cases.tsv		identical	
+opt_pvefile2	cases.tsv		identical	
+opt_pvefile_both	cases.tsv		identical	
+opt_pvefile_cc	cases.tsv		identical	
+opt_pvefile_empty	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+opt_pvefile_missing	cases.tsv		identical	
+opt_pvefile_nan	cases.tsv		identical	
+opt_pvefile_notable	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+opt_pvefile_odd	cases.tsv		identical	
+opt_pvefile_small	cases.tsv		identical	
+opt_repeat_maf	cases.tsv		identical	
+opt_top_-5	cases.tsv		identical	
+opt_top_0	cases.tsv		identical	
+opt_top_1	cases.tsv		identical	
+opt_top_10	cases.tsv		identical	
+opt_top_10000	cases.tsv		identical	
+opt_top_1e6	cases.tsv		identical	
+opt_top_2	cases.tsv		identical	
+opt_top_2.5	cases.tsv		identical	
+opt_top_3	cases.tsv		identical	
+opt_top_5	cases.tsv		identical	
+opt_verbose	cases.tsv		identical	
+opt_verbose_outcond	cases.tsv		identical	
+panel_chr2_chr1	cases.tsv		identical	
+panel_chr2_chr1_maf	cases.tsv		identical	
+panel_chr2_chr2	cases.tsv		identical	
+panel_chr2_chr23	cases.tsv		identical	
+panel_chr2_chr24	cases.tsv		identical	
+panel_chr2_pair	cases.tsv		identical	
+panel_chr2_pair_small_sig	cases.tsv		identical	
+panel_chrx_chr1	cases.tsv		identical	
+panel_chrx_chr1_maf	cases.tsv		identical	
+panel_chrx_chr2	cases.tsv		identical	
+panel_chrx_chr23	cases.tsv		identical	
+panel_chrx_chr24	cases.tsv		identical	
+panel_chrx_pair	cases.tsv		identical	
+panel_chrx_pair_small_sig	cases.tsv		identical	
+panel_crlf_pair	cases.tsv		identical	
+panel_crlf_pair_small_sig	cases.tsv		identical	
+panel_dupnames_pair	cases.tsv		identical	
+panel_dupnames_pair_small_sig	cases.tsv		identical	
+panel_famlong_pair	cases.tsv		identical	
+panel_famlong_pair_small_sig	cases.tsv		identical	
+panel_few_maf0	cases.tsv		identical	
+panel_few_pair	cases.tsv		identical	
+panel_few_pair_small_sig	cases.tsv		identical	
+panel_miss_maf0	cases.tsv		identical	
+panel_miss_pair	cases.tsv		identical	
+panel_miss_pair_small_sig	cases.tsv		identical	
+panel_mono_maf0	cases.tsv		identical	
+panel_mono_maf0_outcond_verbose	cases.tsv		identical	
+panel_mono_pair	cases.tsv		identical	
+panel_mono_pair_small_sig	cases.tsv		identical	
+panel_n3_pair	cases.tsv		identical	
+panel_n3_pair_small_sig	cases.tsv		identical	
+panel_spaces_pair	cases.tsv		identical	
+panel_spaces_pair_small_sig	cases.tsv		identical	
+panel_x_pair	cases.tsv		identical	
+panel_x_pair_small_sig	cases.tsv		identical	
+panelbad_badmagic	cases.tsv		identical	
+panelbad_badmagic_default_h4	cases.tsv		identical	
+panelbad_bim5	cases.tsv		identical	
+panelbad_bim5_default_h4	cases.tsv		identical	
+panelbad_bimbad	cases.tsv		identical	
+panelbad_bimbad_default_h4	cases.tsv		identical	
+panelbad_bimnoallele	cases.tsv		stop	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced
+panelbad_bimnoallele_default_h4	cases.tsv		identical	
+panelbad_crlf_maf0	cases.tsv		identical	
+panelbad_emptybed	cases.tsv		identical	
+panelbad_emptybed_default_h4	cases.tsv		identical	
+panelbad_famshort	cases.tsv		identical	
+panelbad_famshort_default_h4	cases.tsv		identical	
+panelbad_nobed	cases.tsv		stop	the original crashes (exit 134): the .bed file cannot be opened: the original throws the file name (std::string), uncaught
+panelbad_nobed_default_h4	cases.tsv		identical	
+panelbad_nobim	cases.tsv		identical	
+panelbad_nobim_default_h4	cases.tsv		identical	
+panelbad_nofam	cases.tsv		identical	
+panelbad_nofam_default_h4	cases.tsv		identical	
+panelbad_nothere	cases.tsv		identical	
+panelbad_nothere_default_h4	cases.tsv		identical	
+panelbad_trunc	cases.tsv		identical	
+panelbad_trunc_default_h4	cases.tsv		identical	
+rv_pan_bim7	cases.tsv		identical	
+rv_pan_chr_prefix	cases.tsv		identical	
+rv_pan_complement	cases.tsv		identical	
+rv_pan_indel	cases.tsv		identical	
+rv_pan_lower	cases.tsv		identical	
+rv_pan_pos_big	cases.tsv		stop	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced
+rv_pan_swapped	cases.tsv		identical	
+rv_rep_bfile_first_missing	cases.tsv		identical	
+rv_rep_bfile_last_missing	cases.tsv		identical	
+rv_rep_chr	cases.tsv		identical	
+rv_rep_collinear	cases.tsv		identical	
+rv_rep_coloc_pp	cases.tsv		identical	
+rv_rep_flags	cases.tsv		identical	
+rv_rep_freq_threshold	cases.tsv		identical	
+rv_rep_init_h4	cases.tsv		identical	
+rv_rep_ld_window	cases.tsv		identical	
+rv_rep_log	cases.tsv		identical	
+rv_rep_maf	cases.tsv		identical	
+rv_rep_n1	cases.tsv		identical	
+rv_rep_n1_case	cases.tsv		identical	
+rv_rep_n2	cases.tsv		identical	
+rv_rep_n2_case	cases.tsv		identical	
+rv_rep_out	cases.tsv		identical	
+rv_rep_p_cutoff	cases.tsv		identical	
+rv_rep_p_cutoff1	cases.tsv		identical	
+rv_rep_p_cutoff2	cases.tsv		identical	
+rv_rep_pairwise	cases.tsv		identical	
+rv_rep_phen1_file_alias	cases.tsv		identical	
+rv_rep_pve1	cases.tsv		identical	
+rv_rep_pve2	cases.tsv		identical	
+rv_rep_pve_file1	cases.tsv		identical	
+rv_rep_pve_file2	cases.tsv		identical	
+rv_rep_sum_stats1	cases.tsv		identical	
+rv_rep_sum_stats2	cases.tsv		identical	
+rv_rep_sum_stats2_several	cases.tsv		identical	
+rv_rep_threads	cases.tsv		identical	
+rv_rep_top_snp	cases.tsv		identical	
+rv_ss_binary_b	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
+rv_ss_cut_mid_a	cases.tsv		identical	
+rv_ss_cut_mid_b	cases.tsv		identical	
+rv_ss_huge_n_b	cases.tsv		identical	
+rv_ss_n_text_a	cases.tsv		identical	
+rv_ss_n_text_b	cases.tsv		identical	
+rv_ss_ninth_text_b	cases.tsv		identical	
+rv_ss_p_inconsistent_a	cases.tsv		identical	
+rv_ss_p_inconsistent_b	cases.tsv		identical	
+rv_ss_short_rows_a	cases.tsv		identical	
+rv_ss_short_rows_b	cases.tsv		identical	
+rv_zp_panel_emptybed_maf0_outcond	cases.tsv		stop	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set
+rv_zp_panel_emptybed_maf0_t2	cases.tsv		stop	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set
+rv_zp_panel_famshort_maf0_outcond	cases.tsv		identical	
+rv_zp_panel_famshort_maf0_t2	cases.tsv		identical	
+rv_zp_panel_trunc_maf0_outcond	cases.tsv		identical	
+rv_zp_panel_trunc_maf0_t2	cases.tsv		identical	
+rv_zp_rv_bed_cut_first_maf0_outcond	cases.tsv		stop	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set
+rv_zp_rv_bed_cut_first_maf0_t2	cases.tsv		stop	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set
+rv_zp_rv_bed_cut_quarter_maf0_outcond	cases.tsv		identical	
+rv_zp_rv_bed_cut_quarter_maf0_t2	cases.tsv		stop	the original crashes (exit 134; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set
+rv_zp_rv_bed_magic_only_maf0_outcond	cases.tsv		stop	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set
+rv_zp_rv_bed_magic_only_maf0_t2	cases.tsv		stop	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set
+rv_zp_rv_bed_one_short_maf0_outcond	cases.tsv		identical	
+rv_zp_rv_bed_one_short_maf0_t2	cases.tsv		identical	
+rv_zp_rv_fam_one_col_default_maf	cases.tsv		stop	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set
+rv_zp_rv_fam_one_col_maf0_outcond	cases.tsv		stop	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set
+rv_zp_rv_fam_one_col_maf0_t2	cases.tsv		stop	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set
+sig_t0_t0	cases.tsv		identical	
+sig_t0_t0_default	cases.tsv		identical	
+sig_t0_t1a	cases.tsv		identical	
+sig_t0_t1a_default	cases.tsv		identical	
+sig_t0_t3a	cases.tsv		identical	
+sig_t0_t3a_condssize	cases.tsv		identical	
+sig_t0_t3a_condssize_verbose	cases.tsv		identical	
+sig_t0_t3a_default	cases.tsv		identical	
+sig_t0_t3a_outcond	cases.tsv		identical	
+sig_t0_t3a_verbose	cases.tsv		identical	
+sig_t1a_t0	cases.tsv		identical	
+sig_t1a_t0_default	cases.tsv		identical	
+sig_t1a_t1b	cases.tsv		identical	
+sig_t1a_t1b_default	cases.tsv		identical	
+sig_t1a_t1c	cases.tsv		identical	
+sig_t1a_t1c_condssize	cases.tsv		identical	
+sig_t1a_t1c_condssize_verbose	cases.tsv		identical	
+sig_t1a_t1c_default	cases.tsv		identical	
+sig_t1a_t1c_outcond	cases.tsv		identical	
+sig_t1a_t1c_verbose	cases.tsv		identical	
+sig_t1a_t3a	cases.tsv		identical	
+sig_t1a_t3a_default	cases.tsv		identical	
+sig_t1c_t1a	cases.tsv		identical	
+sig_t1c_t1a_default	cases.tsv		identical	
+sig_t2a_cc_t2a_cc	cases.tsv		identical	
+sig_t2a_cc_t2a_cc_default	cases.tsv		identical	
+sig_t2a_cc_t2b	cases.tsv		identical	
+sig_t2a_cc_t2b_default	cases.tsv		identical	
+sig_t2a_t2b	cases.tsv		identical	
+sig_t2a_t2b_condssize	cases.tsv		identical	
+sig_t2a_t2b_condssize_verbose	cases.tsv		identical	
+sig_t2a_t2b_default	cases.tsv		identical	
+sig_t2a_t2b_outcond	cases.tsv		identical	
+sig_t2a_t2b_verbose	cases.tsv		identical	
+sig_t2a_t2c	cases.tsv		identical	
+sig_t2a_t2c_default	cases.tsv		identical	
+sig_t2a_t6a	cases.tsv		identical	
+sig_t2a_t6a_default	cases.tsv		identical	
+sig_t2a_thuge	cases.tsv		identical	
+sig_t2a_thuge_default	cases.tsv		identical	
+sig_t2b_t2a	cases.tsv		identical	
+sig_t2b_t2a_cc	cases.tsv		identical	
+sig_t2b_t2a_cc_default	cases.tsv		identical	
+sig_t2b_t2a_default	cases.tsv		identical	
+sig_t3a_t0	cases.tsv		identical	
+sig_t3a_t0_condssize	cases.tsv		identical	
+sig_t3a_t0_condssize_verbose	cases.tsv		identical	
+sig_t3a_t0_default	cases.tsv		identical	
+sig_t3a_t0_outcond	cases.tsv		identical	
+sig_t3a_t0_verbose	cases.tsv		identical	
+sig_t3a_t1a	cases.tsv		identical	
+sig_t3a_t1a_default	cases.tsv		identical	
+sig_t3a_t3a	cases.tsv		identical	
+sig_t3a_t3a_default	cases.tsv		identical	
+sig_t3a_t3b	cases.tsv		identical	
+sig_t3a_t3b_condssize	cases.tsv		identical	
+sig_t3a_t3b_condssize_verbose	cases.tsv		identical	
+sig_t3a_t3b_default	cases.tsv		identical	
+sig_t3a_t3b_outcond	cases.tsv		identical	
+sig_t3a_t3b_topsnp1	cases.tsv		identical	
+sig_t3a_t3b_verbose	cases.tsv		identical	
+sig_t3b_t3a	cases.tsv		identical	
+sig_t3b_t3a_default	cases.tsv		identical	
+sig_t6a_t2a	cases.tsv		identical	
+sig_t6a_t2a_default	cases.tsv		identical	
+sig_t6a_t6b	cases.tsv		identical	
+sig_t6a_t6b_condssize	cases.tsv		identical	
+sig_t6a_t6b_condssize_verbose	cases.tsv		identical	
+sig_t6a_t6b_default	cases.tsv		identical	
+sig_t6a_t6b_outcond	cases.tsv		identical	
+sig_t6a_t6b_pc1e-3	cases.tsv		identical	
+sig_t6a_t6b_pc1e12	cases.tsv		identical	
+sig_t6a_t6b_topsnp2	cases.tsv		identical	
+sig_t6a_t6b_topsnp5	cases.tsv		identical	
+sig_t6a_t6b_verbose	cases.tsv		identical	
+sig_t6b_t6a	cases.tsv		identical	
+sig_t6b_t6a_default	cases.tsv		identical	
+sig_thuge_thuge	cases.tsv		identical	
+sig_thuge_thuge2	cases.tsv		identical	
+sig_thuge_thuge2_condssize	cases.tsv		identical	
+sig_thuge_thuge2_condssize_verbose	cases.tsv		identical	
+sig_thuge_thuge2_default	cases.tsv		identical	
+sig_thuge_thuge2_outcond	cases.tsv		identical	
+sig_thuge_thuge2_verbose	cases.tsv		identical	
+sig_thuge_thuge_default	cases.tsv		identical	
+sig_tweak_t2a	cases.tsv		identical	
+sig_tweak_t2a_default	cases.tsv		identical	
+sig_tweak_tweak	cases.tsv		identical	
+sig_tweak_tweak_default	cases.tsv		identical	
+threads_1	cases.tsv		identical	
+threads_16	cases.tsv		identical	
+threads_2	cases.tsv		identical	
+threads_3	cases.tsv		identical	
+threads_4	cases.tsv		identical	
+threads_8	cases.tsv		identical	
+threads_default_no_option	cases.tsv		identical	
+threads_odd_-1	cases.tsv		identical	
+threads_odd_0	cases.tsv		identical	
+threads_odd_1.5	cases.tsv		identical	
+threads_odd_1000	cases.tsv		identical	
+threads_odd_abc	cases.tsv		stop	the original crashes (exit 134): std::stoi throws InvalidArgument on "abc", uncaught
+threads_odd_empty	cases.tsv		stop	the original crashes (exit 134): an option without its value: std::string is constructed from argv[argc], a null pointer (std::logic_error, uncaught)

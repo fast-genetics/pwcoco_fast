@@ -1,0 +1,2 @@
+exit 0
+Note: correction 16 (ranges): --ld_window 20000.0 is outside 0.0 to 10000.0: 10000.0 is used (as the original does, without saying so)

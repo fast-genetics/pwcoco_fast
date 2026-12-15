@@ -1,0 +1,2 @@
+exit 0
+Note: correction 2 (own alleles): 51 variants of al_flip_some_a.txt are shown with its own reference allele in res.al_flip_some_a.txt.<SNP>.cojo (2 files: refA and the orientation of the LD r2 columns); the original uses gwas_t3b.txt's alleles there (bug 2)

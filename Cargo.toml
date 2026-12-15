@@ -1,0 +1,25 @@
+[package]
+name = "pwcoco_fast"
+version = "0.1.0"
+edition = "2021"
+description = "Pair-wise conditional and colocalisation analysis (PWCoCo), giving the bytes PWCoCo 1.1.1 gives"
+license = "GPL-3.0-or-later"
+repository = "https://github.com/fast-genetics/pwcoco_fast"
+rust-version = "1.89"
+
+[dependencies]
+# fast_core 0.25.0
+fast_eigen = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.0" }
+fast_cxx = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.0" }
+fast_dcdflib = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.0" }
+fast_libm = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.0" }
+
+[dev-dependencies]
+flate2 = "1"
+sha2 = "0.10"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+debug = false

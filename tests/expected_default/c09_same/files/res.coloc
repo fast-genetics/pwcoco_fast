@@ -1,0 +1,10 @@
+Dataset1	Dataset2	SNP1	SNP2	nsnps	H0	H1	H2	H3	H4	log_abf_all
+one.txt.exp	one.txt.out	unconditioned	unconditioned	240	6.0721e-36	2.80684e-18	2.13607e-18	0.987392	0.0126081	81.0894
+one.txt.exp	one.txt.out	snp187	snp187	208	6.8136e-40	2.73175e-25	2.49424e-18	9.43354e-09	1	90.1845
+one.txt.exp	one.txt.out	snp187	snp90	208	1.76538e-22	6.582e-13	2.68213e-10	1	5.61391e-12	50.0885
+one.txt.exp	one.txt.out	snp187	unconditioned	209	7.09023e-36	2.84239e-21	2.49448e-18	9.51522e-09	1	80.9343
+one.txt.exp	one.txt.out	snp54	snp187	208	1.32552e-34	2.03302e-15	6.51994e-20	1	6.01669e-16	78.0061
+one.txt.exp	one.txt.out	snp54	snp90	209	4.2918e-32	6.58192e-13	6.52059e-20	1	3.55512e-13	72.226
+one.txt.exp	one.txt.out	snp54	unconditioned	209	8.59162e-31	1.31761e-11	6.52059e-20	1	3.94246e-11	69.2294
+one.txt.exp	one.txt.out	unconditioned	snp187	209	5.83289e-40	2.13531e-18	2.69723e-22	0.987392	0.0126078	90.3399
+one.txt.exp	one.txt.out	unconditioned	snp90	209	1.42328e-30	2.1624e-18	6.58192e-13	1	3.55512e-13	68.7246

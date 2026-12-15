@@ -1,0 +1,2 @@
+exit 0
+Note: correction 9 (folder mode): folder mode: 1 pairs, files in name order, files of the same name paired, each pair run as a two-file run (the original takes the folders' directory order, every pair whatever the names, and reads every pair after the first out of bounds)

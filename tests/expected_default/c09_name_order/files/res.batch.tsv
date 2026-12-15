@@ -1,0 +1,3 @@
+job	origin	sum_stats1	sum_stats2	dataset1	dataset2	out	status	exit	signals1	signals2	rows	seconds	message
+1	pair 1	fold2_a/g1.txt	fold1_b/one.txt	g1.txt	one.txt	res	ok	0	2	2	9	<s>	
+2	pair 2	fold2_a/g2.txt	fold1_b/one.txt	g2.txt	one.txt	res	ok	0	3	2	12	<s>	

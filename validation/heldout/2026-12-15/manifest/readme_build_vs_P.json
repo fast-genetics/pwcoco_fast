@@ -1,0 +1,1237 @@
+[
+ {
+  "run": "r007eb124a9",
+  "readme_exit": 137,
+  "equals_build_A": false,
+  "settings_matching": []
+ },
+ {
+  "run": "r021ba1d0b9",
+  "readme_exit": 139,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r0676caf9a8",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r0c39316bc3",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000",
+   "1010",
+   "1100",
+   "1110"
+  ]
+ },
+ {
+  "run": "r0cca6ac9d5",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000",
+   "1001",
+   "1010",
+   "1011"
+  ]
+ },
+ {
+  "run": "r16757b6b8e",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r1bc9c773f4",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r1c215c010b",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r1d1120acd1",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r22ab5e310e",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r283903e34d",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r28d0230ec7",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r295dd06865",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r29c6bca64a",
+  "readme_exit": 139,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r2df36c3d73",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r302a1e07d5",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r344438bcc9",
+  "readme_exit": 1,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r3670fd62d1",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r3753f5ec8a",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000",
+   "1001",
+   "1010",
+   "1011"
+  ]
+ },
+ {
+  "run": "r375c920b5a",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r388b6552e8",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r3ebc16d3d8",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r40584d3521",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r40bc5e994e",
+  "readme_exit": 139,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r42d3f90874",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r471bac113d",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000",
+   "1001",
+   "1010",
+   "1011"
+  ]
+ },
+ {
+  "run": "r4c420cb596",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r5956f393cc",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r5e4a7fa40c",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r60288b276d",
+  "readme_exit": 139,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r636bacc5a1",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r65c2cb8ef1",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r6a08e711d6",
+  "readme_exit": 134,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0100",
+   "0101",
+   "1000",
+   "1001",
+   "1100",
+   "1101"
+  ]
+ },
+ {
+  "run": "r6d3bb43a4a",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r6e0f63f3b7",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r6e733da7f6",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r6e880df23c",
+  "readme_exit": 1,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r736cbd8459",
+  "readme_exit": 139,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r7829f0e12a",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r79ef245ca2",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r7c3208ff47",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r7c5413dc5e",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r83e291e3ca",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r87534cf613",
+  "readme_exit": 137,
+  "equals_build_A": false,
+  "settings_matching": []
+ },
+ {
+  "run": "r87b70e521a",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r8ecb489f4f",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r92dcc7a9d5",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0100",
+   "1000",
+   "1100"
+  ]
+ },
+ {
+  "run": "r95589b0c72",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000",
+   "1001",
+   "1010",
+   "1011"
+  ]
+ },
+ {
+  "run": "r9746bf7b8d",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r9b08cf4edd",
+  "readme_exit": 139,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r9b7c3ca5d0",
+  "readme_exit": 139,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r9bdf4496cb",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r9bea0b47e9",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "r9c4aec2d24",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "ra35e17dbec",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "0100",
+   "0101",
+   "0110",
+   "0111"
+  ]
+ },
+ {
+  "run": "ra3c9cc3eee",
+  "readme_exit": 134,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "ra5d56d4dbe",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "ra71d77825e",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000"
+  ]
+ },
+ {
+  "run": "ra7d6613254",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "0100",
+   "0101",
+   "1100",
+   "1101"
+  ]
+ },
+ {
+  "run": "ra9e02f93cd",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "0100",
+   "0101",
+   "1100",
+   "1101"
+  ]
+ },
+ {
+  "run": "rb31579ffa6",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rb5187b68d3",
+  "readme_exit": 1,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rbbf55630b9",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rbefa544ce1",
+  "readme_exit": 139,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rc883966e86",
+  "readme_exit": 139,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rc89b2ba9d8",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "0001",
+   "0101",
+   "1001",
+   "1101"
+  ]
+ },
+ {
+  "run": "rc924d31bcf",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rccfc5abb97",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rcd98811958",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rd1c23f1364",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rd89611c686",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rd8f76677f8",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rda7ba3eeb0",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "0100",
+   "0101",
+   "1100",
+   "1101"
+  ]
+ },
+ {
+  "run": "rde6012aaaa",
+  "readme_exit": 1,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "red81cbe8b1",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "ref29f9bcaa",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rf1442ee9ce",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000",
+   "1001",
+   "1010",
+   "1011"
+  ]
+ },
+ {
+  "run": "rf1cf71c9c4",
+  "readme_exit": 139,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ },
+ {
+  "run": "rf2c84b84f2",
+  "readme_exit": 0,
+  "equals_build_A": false,
+  "settings_matching": [
+   "1000",
+   "1001",
+   "1010",
+   "1011"
+  ]
+ },
+ {
+  "run": "rfc1e2e298e",
+  "readme_exit": 0,
+  "equals_build_A": true,
+  "settings_matching": [
+   "0000",
+   "0001",
+   "0010",
+   "0011",
+   "0100",
+   "0101",
+   "0110",
+   "0111",
+   "1000",
+   "1001",
+   "1010",
+   "1011",
+   "1100",
+   "1101",
+   "1110",
+   "1111"
+  ]
+ }
+]

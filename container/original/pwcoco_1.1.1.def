@@ -1,0 +1,99 @@
+# Apptainer / Singularity image of the original that pwcoco_fast is compared with:
+# PWCoCo 1.1.1 (https://github.com/jwr-git/pwcoco, commit 357eb2f, GPL-3.0), built exactly as
+# its README says (mkdir build; cd build; cmake ..; make) with the Eigen and spdlog it bundles.
+# Everything is pinned: the base image by digest, the Ubuntu archive by a snapshot date, and
+# the compiler, CMake, make, the C library and the OpenMP runtime by version (checked in %test).
+#   apptainer build pwcoco_original.sif container/original/pwcoco_1.1.1.def     (no root needed)
+#   apptainer exec pwcoco_original.sif pwcoco --bfile panel --sum_stats1 a.txt --sum_stats2 b.txt --out res
+#
+# Three programs:
+#   /opt/pwcoco/pwcoco        the README build: CMake sets no build type, so g++ runs without
+#                             any -O flag (-O0) and without -DNDEBUG (Eigen's assertions on);
+#                             OpenMP is found and linked (-fopenmp). This is the original.
+#   /opt/pwcoco/pwcoco_O2     for comparison only: the same with CMAKE_CXX_FLAGS=-O2
+#   /opt/pwcoco/pwcoco_noomp  for comparison only: the README build without OpenMP
+#                             (CMAKE_DISABLE_FIND_PACKAGE_OpenMP=ON)
+#   /opt/pwcoco/pwcoco_A      build A, the one the answer key is made from: the README build with the
+#                             two constructor lines of conditional.cpp (18-19) set as the authors meant
+#                             (cond_ssize_verbose.patch, two lines). In the original they assign each
+#                             parameter to itself, so two members are never set (cond_ssize, verbose).
+#   /opt/pwcoco/pwcoco_A_O2   build A with -O2, for timing
+#   /opt/pwcoco/pwcoco_P      diagnostic build P (cond_per_object.patch): the same two lines, but each of the two
+#                             cond_analysis objects (data set 1, data set 2) takes its value from the environment:
+#                             PW_CS1, PW_CS2 (cond_ssize) and PW_V1, PW_V2 (verbose), "1" = on. The original has
+#                             one unset pair per object, so up to 16 outputs; P reproduces each of them.
+#   /opt/pwcoco/pwcoco_P_O2   build P with -O2 (same output as P, 12 to 16 times faster: for finding which setting a long run matches)
+# The compile and link lines of each build (make VERBOSE=1) are kept in /opt/pwcoco/build_*.log.
+Bootstrap: docker
+From: ubuntu:noble-20251013@sha256:c35e29c9450151419d9448b0fd75374fec4fff364a27f176fb458d472dfc9e54
+
+%files
+    container/original/cond_ssize_verbose.patch /opt/cond_ssize_verbose.patch
+    container/original/cond_per_object.patch /opt/cond_per_object.patch
+
+%post
+    export DEBIAN_FRONTEND=noninteractive
+    SNAP=20251110T000000Z
+    # the snapshot service needs HTTPS, so its certificates first (they change no result)
+    apt-get update && apt-get install -y --no-install-recommends ca-certificates
+    apt-get update --snapshot $SNAP
+    apt-get install --snapshot $SNAP -y --no-install-recommends ca-certificates git \
+        g++=4:13.2.0-7ubuntu1 g++-13=13.3.0-6ubuntu2~24.04 cmake=3.28.3-1build7 make=4.3-4.1build2
+    git clone -q https://github.com/jwr-git/pwcoco /opt/pwcoco/src
+    cd /opt/pwcoco/src
+    git checkout -q 357eb2fdd7eb9c6ccc426f11d4833a63c0788260
+    test "$(git rev-parse HEAD)" = 357eb2fdd7eb9c6ccc426f11d4833a63c0788260
+    cp -r /opt/pwcoco/src /opt/pwcoco/src_A   # for build A, before any build directory exists
+    cp -r /opt/pwcoco/src /opt/pwcoco/src_P   # and for build P
+    build () {   # build <directory> <program name> [cmake options]
+        dir=$1; name=$2; shift 2
+        mkdir $dir
+        (cd $dir && cmake "$@" .. > /opt/pwcoco/cmake_$name.log 2>&1 && make VERBOSE=1 > /opt/pwcoco/build_$name.log 2>&1)
+        cp $dir/pwcoco /opt/pwcoco/$name
+    }
+    build build pwcoco
+    build build_O2 pwcoco_O2 -DCMAKE_CXX_FLAGS=-O2
+    build build_noomp pwcoco_noomp -DCMAKE_DISABLE_FIND_PACKAGE_OpenMP=ON
+    # build A: the copy of the checkout with the two-line patch, built like the README build and with -O2
+    cd /opt/pwcoco/src_A
+    git apply /opt/cond_ssize_verbose.patch
+    test "$(git diff --numstat | cut -f1,2)" = "$(printf '2\t2')"
+    git diff --stat > /opt/pwcoco/patch_A.stat
+    build build pwcoco_A
+    build build_O2 pwcoco_A_O2 -DCMAKE_CXX_FLAGS=-O2
+    # build P: the copy with the per-object patch, built like the README build (-O0)
+    cd /opt/pwcoco/src_P
+    git apply /opt/cond_per_object.patch
+    build build pwcoco_P
+    build build_O2 pwcoco_P_O2 -DCMAKE_CXX_FLAGS=-O2
+    ln -s /opt/pwcoco/pwcoco /usr/local/bin/pwcoco
+    apt-get clean && rm -rf /var/lib/apt/lists/*
+
+%environment
+    export LC_ALL=C.UTF-8
+
+%test
+    v () { test "$(dpkg-query -W -f '${Version}' $1)" = "$2" || { echo "$1 is not $2"; exit 1; }; }
+    v g++-13 13.3.0-6ubuntu2~24.04
+    v cmake 3.28.3-1build7
+    v libc6 2.39-0ubuntu8.6
+    v libgomp1 14.2.0-4ubuntu2~24.04
+    v libstdc++6 14.2.0-4ubuntu2~24.04
+    grep -q "Linking OpenMP" /opt/pwcoco/cmake_pwcoco.log
+    grep -q "Linking OpenMP" /opt/pwcoco/cmake_pwcoco_O2.log
+    ! grep -q "Linking OpenMP" /opt/pwcoco/cmake_pwcoco_noomp.log
+    grep -q "Linking OpenMP" /opt/pwcoco/cmake_pwcoco_A.log
+    grep -q "Linking OpenMP" /opt/pwcoco/cmake_pwcoco_A_O2.log
+    ! grep -q -e "-O2" /opt/pwcoco/build_pwcoco_A.log
+    grep -q -e "-O2" /opt/pwcoco/build_pwcoco_A_O2.log
+    d=$(mktemp -d) && cd $d && /opt/pwcoco/pwcoco --version | grep -q "Version: 1.1.1"
+    d=$(mktemp -d) && cd $d && /opt/pwcoco/pwcoco_A --version | grep -q "Version: 1.1.1"
+    grep -q "Linking OpenMP" /opt/pwcoco/cmake_pwcoco_P.log
+    ! grep -q -e "-O2" /opt/pwcoco/build_pwcoco_P.log
+    d=$(mktemp -d) && cd $d && /opt/pwcoco/pwcoco_P --version | grep -q "Version: 1.1.1"
+
+%runscript
+    exec /opt/pwcoco/pwcoco "$@"
+
+%help
+    PWCoCo 1.1.1 (Robinson et al.), commit 357eb2f, the original whose results pwcoco_fast reproduces.

@@ -1,0 +1,955 @@
+case	README build --threads 1 against build A	README build --threads 8 against build A
+al_flip_a_b_differ_outcond	differs: file:log.txt,file:res.al_flip_leads_b.txt.badfreq,file:res.coloc,stdout	differs: file:log.txt,file:res.al_flip_leads_b.txt.badfreq,file:res.coloc,stdout
+al_flip_a_outcond	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+al_flip_all_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+al_flip_all_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+al_flip_all_both	differs: file:log.txt,file:res.al_flip_all_b.txt.badfreq,file:res.coloc,stdout	differs: file:log.txt,file:res.al_flip_all_b.txt.badfreq,file:res.coloc,stdout
+al_flip_b_outcond	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+al_flip_leads_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+al_flip_leads_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+al_flip_leads_both	differs: file:log.txt,file:res.al_flip_leads_b.txt.badfreq,file:res.coloc,stdout	differs: file:log.txt,file:res.al_flip_leads_b.txt.badfreq,file:res.coloc,stdout
+al_flip_some_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+al_flip_some_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+al_flip_some_both	differs: file:log.txt,file:res.al_flip_some_b.txt.badfreq,file:res.coloc,stdout	differs: file:log.txt,file:res.al_flip_some_b.txt.badfreq,file:res.coloc,stdout
+al_indel	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+al_mismatch	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+al_mismatch_one	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+al_missing_a2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+al_multi	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+al_numeric	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+al_same	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+al_strand_flip	differs: file:res.coloc	differs: file:res.coloc
+al_swap_no_beta	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+coll_no_failure_panel	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+coll_t0_tcoll_c0.5	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_t0_tcoll_c0.9	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_t0_tcoll_c0.99	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_t2a_x_t2b_x_c0.1	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout
+coll_t2a_x_t2b_x_c0.5	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout
+coll_t2a_x_t2b_x_c0.8	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout
+coll_t2a_x_t2b_x_c0.9	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout
+coll_t2a_x_t2b_x_c0.95	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout
+coll_t2a_x_t2b_x_c0.99	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout
+coll_t2a_x_tcoll_x_c0.1	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_t2a_x_tcoll_x_c0.5	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_t2a_x_tcoll_x_c0.8	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_t2a_x_tcoll_x_c0.9	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_t2a_x_tcoll_x_c0.95	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_t2a_x_tcoll_x_c0.99	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_tcoll2_x_tcoll_x_c0.1	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_tcoll2_x_tcoll_x_c0.5	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_tcoll2_x_tcoll_x_c0.8	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_tcoll2_x_tcoll_x_c0.9	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_tcoll2_x_tcoll_x_c0.95	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_tcoll2_x_tcoll_x_c0.99	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_tcoll_t0_c0.5	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout
+coll_tcoll_t0_c0.9	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout
+coll_tcoll_t0_c0.99	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout
+coll_tcoll_x_t2b_x_c0.1	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout
+coll_tcoll_x_t2b_x_c0.5	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout
+coll_tcoll_x_t2b_x_c0.8	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout
+coll_tcoll_x_t2b_x_c0.9	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout
+coll_tcoll_x_t2b_x_c0.95	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout
+coll_tcoll_x_t2b_x_c0.99	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b_x.txt.badfreq,stdout
+coll_tcoll_x_tcoll_x_c0.1	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_tcoll_x_tcoll_x_c0.5	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_tcoll_x_tcoll_x_c0.8	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_tcoll_x_tcoll_x_c0.9	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_tcoll_x_tcoll_x_c0.95	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+coll_tcoll_x_tcoll_x_c0.99	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_tcoll_x.txt.badfreq,stdout
+combo_00	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+combo_01	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+combo_02	differs: file:log.txt,file:res.coloc,file:res.gwas_t0.txt.badfreq,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t0.txt.badfreq,file:res.gwas_t2a.txt.badfreq,stdout
+combo_03	differs: file:res.coloc	differs: file:res.coloc
+combo_04	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+combo_05	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout
+combo_06	differs: file:res.coloc	differs: file:res.coloc
+combo_07	differs: file:res.coloc	differs: file:res.coloc
+combo_08	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout
+combo_09	differs: file:log.txt,file:res.coloc,file:res.gwas_t6a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6a.txt.badfreq,stdout
+combo_10	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout
+combo_11	differs: file:log.txt,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t2b.txt.badfreq,stdout
+combo_12	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout
+combo_13	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t0.txt.badfreq,stdout
+combo_14	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout
+combo_15	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout
+combo_16	equal	equal
+combo_17	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout
+combo_18	differs: file:res.coloc	differs: file:res.coloc
+combo_19	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+combo_20	equal	equal
+combo_21	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+combo_22	equal	equal
+combo_23	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+combo_24	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+combo_25	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+combo_26	equal	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout
+combo_27	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+combo_28	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,stdout
+combo_29	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+combo_30	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+combo_31	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout
+combo_32	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+combo_33	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+combo_34	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+combo_35	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+combo_36	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+combo_37	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+combo_38	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+combo_39	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+combo_everything	differs: file:lg.txt,file:o2.coloc,file:o2.gwas_t3a.txt.badfreq,stdout	differs: file:lg.txt,file:o2.coloc,file:o2.gwas_t3a.txt.badfreq,stdout
+f_bfile_4chars	-	-
+f_bfile_5chars	-	-
+f_bfile_empty	-	-
+f_bfile_is_bed_file	-	-
+f_bfile_last	-	-
+f_bfile_nothing	-	-
+f_bfile_nothing_early	-	-
+f_bfile_short	-	-
+f_chr_big	-	-
+f_chr_empty	-	-
+f_chr_inf	-	-
+f_chr_nan	-	-
+f_chr_not_in_panel	-	-
+f_chr_text	-	-
+f_collinear_empty	-	-
+f_collinear_text	-	-
+f_coloc_pp_one	-	-
+f_coloc_pp_text	-	-
+f_coloc_pp_two	-	-
+f_equals_form	-	-
+f_freq_threshold_empty	-	-
+f_freq_threshold_text	-	-
+f_help	-	-
+f_help_run	-	-
+f_init_h4_big	-	-
+f_init_h4_empty	-	-
+f_init_h4_inf	-	-
+f_init_h4_nan	-	-
+f_init_h4_text	-	-
+f_ld_window_big	-	-
+f_ld_window_empty	-	-
+f_ld_window_inf	-	-
+f_ld_window_nan	-	-
+f_ld_window_text	-	-
+f_log_last	-	-
+f_log_unwritable	-	-
+f_maf_big	-	-
+f_maf_empty	-	-
+f_maf_inf	-	-
+f_maf_last	-	-
+f_maf_nan	-	-
+f_maf_removes_all	-	-
+f_maf_text	-	-
+f_n1_big	-	-
+f_n1_case_empty	-	-
+f_n1_case_text	-	-
+f_n1_empty	-	-
+f_n1_inf	-	-
+f_n1_nan	-	-
+f_n1_text	-	-
+f_n2_case_empty	-	-
+f_n2_case_text	-	-
+f_n2_empty	-	-
+f_n2_text	-	-
+f_no_args	-	-
+f_no_bfile	-	-
+f_no_signal_in_both_default	-	-
+f_no_snps_matching_panel	-	-
+f_no_ss	-	-
+f_no_ss1	-	-
+f_no_ss2	-	-
+f_nothing_common_between	-	-
+f_out_is_dir	-	-
+f_out_last	-	-
+f_out_unwritable	-	-
+f_p_cutoff1_empty	-	-
+f_p_cutoff1_text	-	-
+f_p_cutoff2_empty	-	-
+f_p_cutoff2_text	-	-
+f_p_cutoff_big	-	-
+f_p_cutoff_empty	-	-
+f_p_cutoff_inf	-	-
+f_p_cutoff_nan	-	-
+f_p_cutoff_text	-	-
+f_positional	-	-
+f_pve1_empty	-	-
+f_pve1_text	-	-
+f_pve2_empty	-	-
+f_pve2_text	-	-
+f_pve_file_dir	-	-
+f_single_dash	-	-
+f_ss1_dir_ss2_missing	-	-
+f_ss1_is_dir	-	-
+f_ss1_last	-	-
+f_ss1_missing	-	-
+f_ss1_ss2_swapped_with_bfile	-	-
+f_ss2_is_dir	-	-
+f_ss2_missing	-	-
+f_ss_both_missing	-	-
+f_ss_dot	-	-
+f_ss_unreadable_dir_mix	-	-
+f_threads_big	-	-
+f_threads_empty	-	-
+f_threads_inf	-	-
+f_threads_nan	-	-
+f_threads_text	-	-
+f_top_snp_big	-	-
+f_top_snp_empty	-	-
+f_top_snp_inf	-	-
+f_top_snp_nan	-	-
+f_top_snp_text	-	-
+f_unknown_flag	-	-
+f_unknown_option	-	-
+f_version	-	-
+f_version_run	-	-
+fold_1x1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fold_1x1_outcond	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fold_1x1_pairwise	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fold_2x3	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fold_2x3_condssize	differs: file:res.coloc	differs: file:res.coloc
+fold_2x3_maf	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fold_2x3_outcond	differs: file:log.txt,file:res.coloc,file:res.e1.txt.out.badfreq,file:res.e2.txt.out.badfreq,file:res.e3.txt.out.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.e1.txt.out.badfreq,file:res.e2.txt.out.badfreq,file:res.e3.txt.out.badfreq,file:res.g1.txt.exp.badfreq,stdout
+fold_2x3_pairwise	differs: file:log.txt,file:res.coloc,file:res.g1.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.g1.txt.badfreq,stdout
+fold_append	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fold_bad_file_b	differs: file:log.txt,file:res.coloc,file:res.e1.txt.out.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.e1.txt.out.badfreq,stdout
+fold_chr	differs: file:log.txt,file:res.coloc,file:res.g2.txt.exp.badfreq,stdout	differs: file:log.txt,file:res.coloc,stdout
+fold_early_pairwise_default	differs: file:log.txt,file:res.coloc,file:res.h2.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.h2.txt.badfreq,stdout
+fold_early_stop_mixed	differs: file:log.txt,file:res.coloc,file:res.h1.txt.out.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.h1.txt.out.badfreq,stdout
+fold_early_stop_mixed_default	differs: file:log.txt,file:res.coloc,file:res.h1.txt.out.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.h1.txt.out.badfreq,stdout
+fold_empty_a	equal	equal
+fold_empty_b	equal	equal
+fold_panel_missing_files	equal	equal
+fold_panel_trunc	differs: file:log.txt,file:res.coloc,file:res.one.txt.out.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.one.txt.out.badfreq,stdout
+fold_same_folder	differs: file:log.txt,file:res.coloc,file:res.g1.txt.exp.badfreq,stdout	differs: file:log.txt,file:res.coloc,stdout
+fold_same_folder_pairwise	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fold_same_names	differs: file:log.txt,file:res.coloc,file:res.same.txt.out.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.same.txt.out.badfreq,stdout
+fold_same_names_pairwise	differs: file:log.txt,file:res.coloc,file:res.same.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.same.txt.badfreq,stdout
+fold_ss1_dir_ss2_file	equal	equal
+fold_ss1_file_ss2_dir	equal	equal
+fold_sub	differs: file:log.txt,file:res.coloc,file:res.one.txt.out.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.one.txt.out.badfreq,stdout
+fold_sub_pairwise	equal	equal
+fq_all_half	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fq_all_half_a	differs: file:log.txt,file:res.coloc,file:res.fq_all_half.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.fq_all_half.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+fq_rare	differs: file:log.txt,file:res.coloc,file:res.fq_rare.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,stdout
+fq_shift_a_default	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+fq_shift_a_thr0	differs: stderr	differs: stderr
+fq_shift_a_thr0.1	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+fq_shift_a_thr0.19	differs: file:log.txt,file:res.coloc,file:res.fq_shift_a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.fq_shift_a.txt.badfreq,stdout
+fq_shift_a_thr0.2	differs: file:log.txt,file:res.coloc,file:res.fq_shift_a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.fq_shift_a.txt.badfreq,stdout
+fq_shift_a_thr0.3	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+fq_shift_a_thr1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fq_shift_b_default	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fq_shift_b_thr0	differs: stderr	differs: stderr
+fq_shift_b_thr0.1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fq_shift_b_thr0.19	differs: file:log.txt,file:res.coloc,file:res.fq_shift_b.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.fq_shift_b.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout
+fq_shift_b_thr0.2	differs: file:log.txt,file:res.coloc,file:res.fq_shift_b.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.fq_shift_b.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout
+fq_shift_b_thr0.3	differs: file:log.txt,file:res.coloc,file:res.fq_shift_b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.fq_shift_b.txt.badfreq,stdout
+fq_shift_b_thr1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fq_shift_leads_b_default	differs: file:res.coloc	differs: file:res.coloc
+fq_shift_leads_b_verbose	differs: file:log.txt,file:res.coloc,file:res.fq_shift_leads_b.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.fq_shift_leads_b.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout
+fq_shift_many_a_default	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+fq_shift_many_a_thr0	differs: stderr	differs: stderr
+fq_shift_many_a_thr0.1	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+fq_shift_many_a_thr0.19	differs: file:log.txt,file:res.coloc,file:res.fq_shift_many_a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.fq_shift_many_a.txt.badfreq,stdout
+fq_shift_many_a_thr0.2	differs: file:log.txt,file:res.coloc,file:res.fq_shift_many_a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.fq_shift_many_a.txt.badfreq,stdout
+fq_shift_many_a_thr0.3	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fq_shift_many_a_thr1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fq_shift_many_b_default	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fq_shift_many_b_thr0	differs: stderr	differs: stderr
+fq_shift_many_b_thr0.1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+fq_shift_many_b_thr0.19	differs: file:log.txt,file:res.coloc,file:res.fq_shift_many_b.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.fq_shift_many_b.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout
+fq_shift_many_b_thr0.2	differs: file:log.txt,file:res.coloc,file:res.fq_shift_many_b.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.fq_shift_many_b.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout
+fq_shift_many_b_thr0.3	differs: file:log.txt,file:res.coloc,file:res.fq_shift_many_b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.fq_shift_many_b.txt.badfreq,stdout
+fq_shift_many_b_thr1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_dup_first_wins_b	differs: file:log.txt,file:res.coloc,stdout	equal
+inp_dup_lead_dup_a1_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_dup_rows_other_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_dup_rows_other_b	differs: file:log.txt,file:res.coloc,stdout	equal
+inp_dup_rows_same_b	differs: file:log.txt,file:res.coloc,stdout	equal
+inp_eight_a_nine_b	equal	equal
+inp_empty_both	equal	equal
+inp_fmt_4cols_a	equal	equal
+inp_fmt_4cols_b	equal	equal
+inp_fmt_6cols_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_6cols_b	equal	equal
+inp_fmt_7cols_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_7cols_b	equal	equal
+inp_fmt_blank_end_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_blank_end_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_blank_mid_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_blank_mid_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_blank_spaces_line_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_blank_spaces_line_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_comma_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_comma_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_cr_only_a	equal	equal
+inp_fmt_cr_only_b	equal	equal
+inp_fmt_crlf_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_crlf_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_empty_a	equal	equal
+inp_fmt_empty_b	equal	equal
+inp_fmt_extra_cols_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_extra_cols_b	equal	equal
+inp_fmt_garbage_a	equal	equal
+inp_fmt_garbage_b	equal	equal
+inp_fmt_header_lower_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_header_lower_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_header_mid_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_header_mid_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_header_only_a	equal	equal
+inp_fmt_header_only_b	equal	equal
+inp_fmt_header_other_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_header_other_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_header_snp_elsewhere_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_header_snp_elsewhere_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_header_twice_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_header_twice_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_leading_tab_a	equal	equal
+inp_fmt_leading_tab_b	equal	equal
+inp_fmt_long_names_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_long_names_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_mixed_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_mixed_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_nine_cols_all_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_nine_cols_all_b	equal	equal
+inp_fmt_nine_cols_gtn_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_nine_cols_gtn_b	equal	equal
+inp_fmt_nine_cols_some_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_nine_cols_some_b	equal	equal
+inp_fmt_nine_cols_zero_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_nine_cols_zero_b	equal	equal
+inp_fmt_no_delim_line_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_no_delim_line_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_no_final_newline_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_no_final_newline_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_noheader_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_noheader_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_one_col_a	equal	equal
+inp_fmt_one_col_b	equal	equal
+inp_fmt_one_row_a	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_one_row_b	equal	equal
+inp_fmt_quoted_a	equal	equal
+inp_fmt_quoted_b	equal	equal
+inp_fmt_sci_notation_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_sci_notation_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_semicolon_a	equal	equal
+inp_fmt_semicolon_b	equal	equal
+inp_fmt_space_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_space_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_tab_space_a	differs: stderr	differs: stderr
+inp_fmt_tab_space_b	differs: stderr	differs: stderr
+inp_fmt_trailing_tab_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_trailing_tab_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_two_rows_a	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_two_rows_b	differs: file:res.coloc	differs: file:res.coloc
+inp_fmt_two_spaces_a	equal	equal
+inp_fmt_two_spaces_b	equal	equal
+inp_fmt_upper_alleles_mixed_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_upper_alleles_mixed_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_fmt_utf8_bom_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_fmt_utf8_bom_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_A1_dot_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_in_A1_dot_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_A1_empty_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_A1_na_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_in_A1_na_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_A2_dot_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_A2_empty_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_A2_na_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_SNP_dot_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_SNP_empty_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_SNP_na_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_beta_dot_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_beta_empty_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_beta_na_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_freq_dot_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_freq_empty_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_freq_na_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_n_dot_b	equal	equal
+inp_in_n_empty_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_in_n_empty_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_n_na_b	equal	equal
+inp_in_p_dot_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_p_empty_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_p_na_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_se_dot_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_in_se_dot_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_se_empty_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_in_se_na_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_in_se_na_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_n1_in_file_and_cmd	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_nine_a_eight_b	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_nine_both_ncases	differs: file:log.txt,file:res.gwas_t2b_cc.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t2b_cc.txt.badfreq,stdout
+inp_nine_both_nn	differs: file:log.txt,file:res.gwas_t2b_cc.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t2b_cc.txt.badfreq,stdout
+inp_nine_gtn	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_nine_n1_case_zero	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_nm_a_sub_b	differs: file:res.coloc	differs: file:res.coloc
+inp_nm_b_sub_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_nm_b_sub_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_nm_case_a	equal	equal
+inp_nm_case_b	equal	equal
+inp_nm_extra_not_in_panel_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_nm_few_common_a	differs: file:res.coloc	differs: file:res.coloc
+inp_nm_few_common_b	differs: file:res.coloc	differs: file:res.coloc
+inp_nm_half_missing_b	differs: file:log.txt,file:res.coloc,file:res.nm_half_missing.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_nm_in_both_equal_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_nm_none_common_b	equal	equal
+inp_nm_numeric_b	equal	equal
+inp_nm_one_common_a	differs: file:res.coloc	differs: file:res.coloc
+inp_nm_one_common_b	equal	equal
+inp_nm_prefix_changed_b	equal	equal
+inp_nm_sorted_random_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_nm_sorted_random_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_nm_sorted_reverse_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_nm_sorted_reverse_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_nm_space_in_name_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_beta_big400_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_num_beta_big400_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_beta_d_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_num_beta_d_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_beta_dotonly_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_beta_e400_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_beta_hex_a	equal	equal
+inp_num_beta_hex_b	equal	equal
+inp_num_beta_inf_b	equal	equal
+inp_num_beta_minus_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_num_beta_minus_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_beta_nan_b	differs: file:res.coloc	differs: file:res.coloc
+inp_num_beta_neg0_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_beta_ok_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_beta_plus_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_beta_sp_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_beta_trail_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_freq_big400_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_freq_big400_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_freq_d_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_num_freq_d_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_freq_dotonly_b	equal	equal
+inp_num_freq_e400_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_freq_hex_a	equal	equal
+inp_num_freq_hex_b	equal	equal
+inp_num_freq_inf_b	equal	equal
+inp_num_freq_minus_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_freq_minus_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_freq_nan_b	differs: file:res.coloc	differs: file:res.coloc
+inp_num_freq_neg0_b	equal	equal
+inp_num_freq_ok_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_freq_plus_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_freq_sp_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_freq_trail_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_n_big400_b	equal	equal
+inp_num_n_d_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_n_dotonly_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_num_n_dotonly_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_n_e400_a	equal	equal
+inp_num_n_e400_b	equal	equal
+inp_num_n_hex_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_n_inf_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_n_minus_b	equal	equal
+inp_num_n_nan_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_n_neg0_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_n_ok_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_n_plus_b	equal	equal
+inp_num_n_sp_b	equal	equal
+inp_num_n_trail_a	equal	equal
+inp_num_n_trail_b	equal	equal
+inp_num_se_big400_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_se_d_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_se_dotonly_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_se_e400_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_se_hex_b	differs: file:res.coloc	differs: file:res.coloc
+inp_num_se_inf_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_num_se_inf_b	differs: file:res.coloc	differs: file:res.coloc
+inp_num_se_minus_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_se_nan_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_num_se_nan_b	differs: file:res.coloc	differs: file:res.coloc
+inp_num_se_neg0_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_num_se_neg0_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_se_ok_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_num_se_ok_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_se_plus_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_num_se_plus_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_se_sp_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_num_se_sp_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_num_se_trail_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_one_row_both	equal	equal
+inp_p_all_zero_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_p_empty_col_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_p_empty_col_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_p_wrong_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_same_file	differs: file:res.coloc	differs: file:res.coloc
+inp_same_file_default	equal	equal
+inp_two_rows_a	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_two_rows_both	differs: file:res.coloc	differs: file:res.coloc
+inp_val_beta0_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_beta0_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_beta1_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_beta1_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_beta1_float_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_beta1_float_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_betaneg_huge_a	differs: file:res.coloc	differs: file:res.coloc
+inp_val_betaneg_huge_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_freq0_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_freq0_b	equal	equal
+inp_val_freq1_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_freq1_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_freq_gt1_a	equal	equal
+inp_val_freq_gt1_b	equal	equal
+inp_val_freq_neg_a	equal	equal
+inp_val_freq_neg_b	equal	equal
+inp_val_hugez4_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_hugez4_a_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_hugez4_a_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_hugez4_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_hugez_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_hugez_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_lower_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_lower_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_n0_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_n0_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_n1_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_n1_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_n2_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_n2_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_nfloat_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_nfloat_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_nneg_a	equal	equal
+inp_val_nneg_b	equal	equal
+inp_val_nsmall_a	equal	equal
+inp_val_nsmall_b	equal	equal
+inp_val_nvary_a	differs: file:log.txt,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_nvary_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_p0_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_p0_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_pbad_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_pbad_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_se0_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_se0_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_se1_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_se1_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_senegative_a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_senegative_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_sensmall_a	differs: file:log.txt,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t3b.txt.badfreq,stdout
+inp_val_sensmall_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+inp_val_tinyz_a	differs: file:res.coloc	differs: file:res.coloc
+inp_val_tinyz_b	equal	equal
+maf_edge_0.099	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+maf_edge_0.0999	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+maf_edge_0.1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+maf_edge_0.101	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+maf_edge_0.9	equal	equal
+opt_arg_order_1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_bfile_dot_slash	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_bfile_ends_bed	equal	equal
+opt_bfile_suffix	equal	equal
+opt_chr0	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_chr1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_chr2	equal	equal
+opt_chr23	equal	equal
+opt_chr24	equal	equal
+opt_chr_big	equal	equal
+opt_chr_neg	equal	equal
+opt_coll_-2	equal	equal
+opt_coll_0	equal	equal
+opt_coll_0.01	equal	equal
+opt_coll_0.1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_coll_0.3	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_coll_0.5	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_coll_0.7	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_coll_0.9	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_coll_0.99	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_coll_0.995	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_coll_1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_coll_1.5	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_condssize	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_defaults_only	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_freqthr_-1	differs: stderr	differs: stderr
+opt_freqthr_0	differs: stderr	differs: stderr
+opt_freqthr_0.05	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_freqthr_0.2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_freqthr_0.5	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_freqthr_1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_freqthr_1.5	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_inith4_-5	equal	equal
+opt_inith4_0	equal	equal
+opt_inith4_10	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_inith4_100	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_inith4_150	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_inith4_1e-3	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_inith4_50	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_inith4_80	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_inith4_99	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_ldwin_-3	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_ldwin_0	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_ldwin_1	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_ldwin_10	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_ldwin_100	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_ldwin_10000	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_ldwin_1e3	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_ldwin_2.5	equal	equal
+opt_ldwin_20	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_ldwin_20000	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_ldwin_5	equal	equal
+opt_ldwin_50	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_log_empty	differs: file:.txt,file:res.coloc,stdout	differs: file:.txt,file:res.coloc,stdout
+opt_log_exists	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_log_named	differs: file:mylog.txt,file:res.coloc,stdout	differs: file:mylog.txt,file:res.coloc,stdout
+opt_log_nested	differs: file:res.coloc,file:sub_dir_missing/lg.txt,stdout	differs: file:res.coloc,file:sub_dir_missing/lg.txt,stdout
+opt_maf_-1	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+opt_maf_0	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+opt_maf_0.01	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_maf_0.05	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_maf_0.0999	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_maf_0.1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_maf_0.1001	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_maf_0.125	equal	differs: file:log.txt,file:res.coloc,stdout
+opt_maf_0.15	differs: file:res.coloc	differs: file:res.coloc
+opt_maf_0.2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_maf_0.3	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_maf_0.4	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_maf_0.5	equal	equal
+opt_maf_0.6	equal	equal
+opt_n1_-1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_n1_0	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_n1_1	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_n1_100	equal	equal
+opt_n1_1000	differs: file:res.coloc	differs: file:res.coloc
+opt_n1_10000	differs: file:res.coloc	differs: file:res.coloc
+opt_n1_2	equal	equal
+opt_n1_30.5	equal	equal
+opt_n1_3000	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_n1_5	equal	equal
+opt_n1_n2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_n1case_0	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_n1case_100	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_n1case_big	equal	equal
+opt_n1case_n1	differs: file:res.coloc	differs: file:res.coloc
+opt_n1case_neg	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_n2_-1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_n2_0	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_n2_1	equal	equal
+opt_n2_100	equal	equal
+opt_n2_1000	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_n2_10000	differs: file:res.coloc	differs: file:res.coloc
+opt_n2_2	equal	equal
+opt_n2_30.5	equal	equal
+opt_n2_3000	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_n2_5	equal	equal
+opt_n2case_100	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_n2case_n2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_ncase_all	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_out_append	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_out_append_early_stop	equal	equal
+opt_out_append_empty	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_out_append_noheader	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_out_empty	differs: file:.coloc,file:log.txt,stdout	differs: file:.coloc,file:log.txt,stdout
+opt_out_included_exists	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_out_named	differs: file:log.txt,file:myout.coloc,stdout	differs: file:log.txt,file:myout.coloc,stdout
+opt_out_named_log_named	differs: file:mylog.txt,file:myout.coloc,stdout	differs: file:mylog.txt,file:myout.coloc,stdout
+opt_out_nested	differs: file:log.txt,stdout	differs: file:log.txt,stdout
+opt_outcond	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pairwise	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut1_0.01	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_pcut1_1e-12	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut1_1e-3	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut1_pcut2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut1_then_pcut	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut2_0.01	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_pcut2_1e-12	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut2_1e-3	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut2_pcut1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut_-1	equal	equal
+opt_pcut_0	equal	equal
+opt_pcut_0.01	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_pcut_0.05	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_pcut_0.5	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_pcut_1	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_pcut_1e-10	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut_1e-100	equal	equal
+opt_pcut_1e-3	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut_1e-30	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_pcut_1e-400	equal	equal
+opt_pcut_1e-5	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut_5e-8	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut_then_pcut1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pcut_twice	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_phen_aliases	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pp_-1_-1_-1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pp_0.5_0.5_0.5	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pp_0_0_0	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pp_1_1_1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pp_1e-2_1e-2_1e-3	differs: file:res.coloc	differs: file:res.coloc
+opt_pp_1e-3_1e-3_1e-4	differs: file:res.coloc	differs: file:res.coloc
+opt_pp_1e-4_1e-4_1e-5	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pp_1e-4_1e-5_1e-6	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pp_1e-60_1e-60_1e-60	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pp_1e-6_1e-4_1e-4	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pp_2_2_2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve1_-1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve1_0	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve1_0.01	equal	equal
+opt_pve1_0.5	differs: file:res.coloc	differs: file:res.coloc
+opt_pve1_1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve1_100	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve1_1e-5	equal	equal
+opt_pve1_5	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve2_-1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve2_0	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve2_0.01	equal	equal
+opt_pve2_0.5	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve2_1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve2_100	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve2_1e-5	equal	equal
+opt_pve2_5	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve_and_file	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pve_both	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pvefile1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pvefile2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pvefile_both	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pvefile_cc	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pvefile_empty	equal	equal
+opt_pvefile_missing	equal	equal
+opt_pvefile_nan	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pvefile_notable	equal	equal
+opt_pvefile_odd	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_pvefile_small	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_repeat_maf	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_top_-5	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_top_0	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_top_1	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_top_10	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_top_10000	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_top_1e6	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_top_2	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_top_2.5	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_top_3	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+opt_top_5	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+opt_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+opt_verbose_outcond	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+panel_chr2_chr1	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+panel_chr2_chr1_maf	differs: file:res.coloc	differs: file:res.coloc
+panel_chr2_chr2	differs: file:res.coloc	differs: file:res.coloc
+panel_chr2_chr23	equal	equal
+panel_chr2_chr24	equal	equal
+panel_chr2_pair	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+panel_chr2_pair_small_sig	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout
+panel_chrx_chr1	differs: file:log.txt,file:res.gwas_t3b.txt.badfreq,stdout	equal
+panel_chrx_chr1_maf	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+panel_chrx_chr2	equal	equal
+panel_chrx_chr23	equal	equal
+panel_chrx_chr24	equal	equal
+panel_chrx_pair	differs: file:log.txt,file:res.gwas_t3b.txt.badfreq,stdout	equal
+panel_chrx_pair_small_sig	differs: file:res.coloc	differs: file:res.coloc
+panel_crlf_pair	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+panel_crlf_pair_small_sig	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout
+panel_dupnames_pair	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+panel_dupnames_pair_small_sig	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout
+panel_famlong_pair	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+panel_famlong_pair_small_sig	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout
+panel_few_maf0	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+panel_few_pair	equal	equal
+panel_few_pair_small_sig	differs: file:res.coloc	differs: file:res.coloc
+panel_miss_maf0	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+panel_miss_pair	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+panel_miss_pair_small_sig	differs: file:res.coloc	differs: file:res.coloc
+panel_mono_maf0	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+panel_mono_maf0_outcond_verbose	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+panel_mono_pair	differs: file:res.coloc	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+panel_mono_pair_small_sig	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout
+panel_n3_pair	equal	differs: file:log.txt,file:res.coloc,stdout
+panel_n3_pair_small_sig	equal	differs: file:log.txt,file:res.coloc,stdout
+panel_spaces_pair	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+panel_spaces_pair_small_sig	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout
+panel_x_pair	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+panel_x_pair_small_sig	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout
+panelbad_badmagic	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+panelbad_badmagic_default_h4	equal	equal
+panelbad_bim5	equal	equal
+panelbad_bim5_default_h4	equal	equal
+panelbad_bimbad	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+panelbad_bimbad_default_h4	equal	equal
+panelbad_bimnoallele	differs: file:log.txt,file:res.gwas_t3a.txt.badfreq,stderr,stdout	differs: file:log.txt,file:res.gwas_t3a.txt.badfreq,stderr,stdout
+panelbad_bimnoallele_default_h4	equal	equal
+panelbad_crlf_maf0	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+panelbad_emptybed	equal	equal
+panelbad_emptybed_default_h4	equal	equal
+panelbad_famshort	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+panelbad_famshort_default_h4	equal	equal
+panelbad_nobed	equal	equal
+panelbad_nobed_default_h4	equal	equal
+panelbad_nobim	equal	equal
+panelbad_nobim_default_h4	equal	equal
+panelbad_nofam	equal	equal
+panelbad_nofam_default_h4	equal	equal
+panelbad_nothere	equal	equal
+panelbad_nothere_default_h4	equal	equal
+panelbad_trunc	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+panelbad_trunc_default_h4	equal	equal
+rv_pan_bim7	equal	equal
+rv_pan_chr_prefix	equal	equal
+rv_pan_complement	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:res.coloc
+rv_pan_indel	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+rv_pan_lower	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_pan_pos_big	differs: file:log.txt,file:res.gwas_t3a.txt.badfreq,stderr,stdout	differs: file:log.txt,file:res.gwas_t3a.txt.badfreq,stderr,stdout
+rv_pan_swapped	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+rv_rep_bfile_first_missing	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_bfile_last_missing	equal	equal
+rv_rep_chr	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_collinear	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_coloc_pp	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_flags	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+rv_rep_freq_threshold	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_init_h4	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_ld_window	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_log	differs: file:l2.txt,file:res.coloc,stdout	differs: file:l2.txt,file:res.coloc,stdout
+rv_rep_maf	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+rv_rep_n1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_n1_case	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_n2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_n2_case	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_out	differs: file:log.txt,file:o2.coloc,stdout	differs: file:log.txt,file:o2.coloc,stdout
+rv_rep_p_cutoff	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_p_cutoff1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_p_cutoff2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_pairwise	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_phen1_file_alias	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+rv_rep_pve1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_pve2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_pve_file1	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_pve_file2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_sum_stats1	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+rv_rep_sum_stats2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_sum_stats2_several	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_rep_threads	-	-
+rv_rep_top_snp	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_ss_binary_b	equal	equal
+rv_ss_cut_mid_a	equal	equal
+rv_ss_cut_mid_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_ss_huge_n_b	equal	equal
+rv_ss_n_text_a	equal	equal
+rv_ss_n_text_b	equal	equal
+rv_ss_ninth_text_b	equal	equal
+rv_ss_p_inconsistent_a	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_ss_p_inconsistent_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_ss_short_rows_a	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_ss_short_rows_b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_zp_panel_emptybed_maf0_outcond	differs: file:log.txt,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t3a.txt.badfreq,stdout
+rv_zp_panel_emptybed_maf0_t2	differs: file:log.txt,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t2a.txt.badfreq,stdout
+rv_zp_panel_famshort_maf0_outcond	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+rv_zp_panel_famshort_maf0_t2	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,stdout
+rv_zp_panel_trunc_maf0_outcond	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+rv_zp_panel_trunc_maf0_t2	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout
+rv_zp_rv_bed_cut_first_maf0_outcond	differs: file:log.txt,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t3a.txt.badfreq,stdout
+rv_zp_rv_bed_cut_first_maf0_t2	differs: file:log.txt,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t2a.txt.badfreq,stdout
+rv_zp_rv_bed_cut_quarter_maf0_outcond	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,stdout
+rv_zp_rv_bed_cut_quarter_maf0_t2	differs: file:log.txt,file:res.gwas_t2a.txt.badfreq,stderr,stdout	differs: file:log.txt,file:res.gwas_t2a.txt.badfreq,stderr,stdout
+rv_zp_rv_bed_magic_only_maf0_outcond	differs: file:log.txt,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t3a.txt.badfreq,stdout
+rv_zp_rv_bed_magic_only_maf0_t2	differs: file:log.txt,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t2a.txt.badfreq,stdout
+rv_zp_rv_bed_one_short_maf0_outcond	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+rv_zp_rv_bed_one_short_maf0_t2	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,file:res.gwas_t2b.txt.badfreq,stdout
+rv_zp_rv_fam_one_col_default_maf	equal	differs: file:log.txt,file:res.gwas_t3b.txt.badfreq,stdout
+rv_zp_rv_fam_one_col_maf0_outcond	equal	equal
+rv_zp_rv_fam_one_col_maf0_t2	equal	equal
+sig_t0_t0	equal	equal
+sig_t0_t0_default	equal	equal
+sig_t0_t1a	differs: file:res.coloc	differs: file:res.coloc
+sig_t0_t1a_default	differs: file:res.coloc	differs: file:res.coloc
+sig_t0_t3a	differs: file:res.coloc	differs: file:res.coloc
+sig_t0_t3a_condssize	equal	equal
+sig_t0_t3a_condssize_verbose	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout
+sig_t0_t3a_default	differs: file:res.coloc	differs: file:res.coloc
+sig_t0_t3a_outcond	differs: file:res.coloc	differs: file:res.coloc
+sig_t0_t3a_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_t0.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t0.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout
+sig_t1a_t0	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout
+sig_t1a_t0_default	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,stdout
+sig_t1a_t1b	differs: file:log.txt,file:res.coloc,file:res.gwas_t1b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1b.txt.badfreq,stdout
+sig_t1a_t1b_default	equal	equal
+sig_t1a_t1c	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout
+sig_t1a_t1c_condssize	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout
+sig_t1a_t1c_condssize_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_t1a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1a.txt.badfreq,stdout
+sig_t1a_t1c_default	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout
+sig_t1a_t1c_outcond	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1c.txt.badfreq,stdout
+sig_t1a_t1c_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_t1a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1a.txt.badfreq,stdout
+sig_t1a_t3a	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,stdout
+sig_t1a_t3a_default	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,stdout
+sig_t1c_t1a	differs: file:log.txt,file:res.coloc,file:res.gwas_t1a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1a.txt.badfreq,stdout
+sig_t1c_t1a_default	differs: file:log.txt,file:res.coloc,file:res.gwas_t1a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t1a.txt.badfreq,stdout
+sig_t2a_cc_t2a_cc	differs: file:log.txt,file:res.gwas_t2a_cc.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t2a_cc.txt.badfreq,stdout
+sig_t2a_cc_t2a_cc_default	equal	equal
+sig_t2a_cc_t2b	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+sig_t2a_cc_t2b_default	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+sig_t2a_t2b	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+sig_t2a_t2b_condssize	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+sig_t2a_t2b_condssize_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout
+sig_t2a_t2b_default	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+sig_t2a_t2b_outcond	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2b.txt.badfreq,stdout
+sig_t2a_t2b_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout
+sig_t2a_t2c	differs: file:log.txt,file:res.coloc,file:res.gwas_t2c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2c.txt.badfreq,stdout
+sig_t2a_t2c_default	differs: file:log.txt,file:res.coloc,file:res.gwas_t2c.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2c.txt.badfreq,stdout
+sig_t2a_t6a	differs: file:log.txt,file:res.coloc,file:res.gwas_t6a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6a.txt.badfreq,stdout
+sig_t2a_t6a_default	differs: file:log.txt,file:res.coloc,file:res.gwas_t6a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6a.txt.badfreq,stdout
+sig_t2a_thuge	differs: file:log.txt,file:res.coloc,file:res.gwas_thuge.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_thuge.txt.badfreq,stdout
+sig_t2a_thuge_default	differs: file:log.txt,file:res.coloc,file:res.gwas_thuge.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_thuge.txt.badfreq,stdout
+sig_t2b_t2a	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout
+sig_t2b_t2a_cc	differs: file:log.txt,file:res.gwas_t2a_cc.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t2a_cc.txt.badfreq,stdout
+sig_t2b_t2a_cc_default	differs: file:log.txt,file:res.gwas_t2a_cc.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t2a_cc.txt.badfreq,stdout
+sig_t2b_t2a_default	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout
+sig_t3a_t0	equal	equal
+sig_t3a_t0_condssize	differs: file:res.coloc	differs: file:res.coloc
+sig_t3a_t0_condssize_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_t0.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t0.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout
+sig_t3a_t0_default	equal	equal
+sig_t3a_t0_outcond	equal	equal
+sig_t3a_t0_verbose	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout	differs: file:log.txt,file:res.gwas_t0.txt.badfreq,file:res.gwas_t3a.txt.badfreq,stdout
+sig_t3a_t1a	differs: file:res.coloc	differs: file:res.coloc
+sig_t3a_t1a_default	differs: file:res.coloc	differs: file:res.coloc
+sig_t3a_t3a	differs: file:res.coloc	differs: file:res.coloc
+sig_t3a_t3a_default	equal	equal
+sig_t3a_t3b	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+sig_t3a_t3b_condssize	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+sig_t3a_t3b_condssize_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+sig_t3a_t3b_default	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+sig_t3a_t3b_outcond	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+sig_t3a_t3b_topsnp1	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3b.txt.badfreq,stdout
+sig_t3a_t3b_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t3a.txt.badfreq,file:res.gwas_t3b.txt.badfreq,stdout
+sig_t3b_t3a	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+sig_t3b_t3a_default	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+sig_t6a_t2a	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout
+sig_t6a_t2a_default	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t2a.txt.badfreq,stdout
+sig_t6a_t6b	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout
+sig_t6a_t6b_condssize	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout
+sig_t6a_t6b_condssize_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_t6a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6a.txt.badfreq,stdout
+sig_t6a_t6b_default	equal	equal
+sig_t6a_t6b_outcond	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout
+sig_t6a_t6b_pc1e-3	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout
+sig_t6a_t6b_pc1e12	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout
+sig_t6a_t6b_topsnp2	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout
+sig_t6a_t6b_topsnp5	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6b.txt.badfreq,stdout
+sig_t6a_t6b_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_t6a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6a.txt.badfreq,stdout
+sig_t6b_t6a	differs: file:log.txt,file:res.coloc,file:res.gwas_t6a.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_t6a.txt.badfreq,stdout
+sig_t6b_t6a_default	equal	equal
+sig_thuge_thuge	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+sig_thuge_thuge2	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+sig_thuge_thuge2_condssize	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+sig_thuge_thuge2_condssize_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_thuge.txt.badfreq,file:res.gwas_thuge2.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_thuge.txt.badfreq,file:res.gwas_thuge2.txt.badfreq,stdout
+sig_thuge_thuge2_default	equal	equal
+sig_thuge_thuge2_outcond	differs: file:log.txt,file:res.coloc,stdout	differs: file:log.txt,file:res.coloc,stdout
+sig_thuge_thuge2_verbose	differs: file:log.txt,file:res.coloc,file:res.gwas_thuge.txt.badfreq,file:res.gwas_thuge2.txt.badfreq,stdout	differs: file:log.txt,file:res.coloc,file:res.gwas_thuge.txt.badfreq,file:res.gwas_thuge2.txt.badfreq,stdout
+sig_thuge_thuge_default	equal	equal
+sig_tweak_t2a	differs: file:res.coloc	differs: file:res.coloc
+sig_tweak_t2a_default	differs: file:res.coloc	differs: file:res.coloc
+sig_tweak_tweak	equal	equal
+sig_tweak_tweak_default	equal	equal
+threads_1	-	-
+threads_16	-	-
+threads_2	-	-
+threads_3	-	-
+threads_4	-	-
+threads_8	-	-
+threads_default_no_option	-	-
+threads_odd_-1	-	-
+threads_odd_0	-	-
+threads_odd_1.5	-	-
+threads_odd_1000	-	-
+threads_odd_abc	-	-
+threads_odd_empty	-	-

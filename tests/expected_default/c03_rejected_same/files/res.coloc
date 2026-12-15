@@ -1,0 +1,10 @@
+Dataset1	Dataset2	SNP1	SNP2	nsnps	H0	H1	H2	H3	H4	log_abf_all
+gwas_tcoll_x.txt	gwas_tcoll_x.txt	unconditioned	unconditioned	245	2.19117e-35	2.15772e-19	2.15772e-19	0.0011259	0.998874	79.806
+gwas_tcoll_x.txt	gwas_tcoll_x.txt	snp242	snp242	186	2.80676e-38	7.11069e-21	7.11069e-21	0.000802236	0.999198	86.4662
+gwas_tcoll_x.txt	gwas_tcoll_x.txt	snp242	snp244	140	0.0628986	0.6094	0.00177437	0.0168822	0.309045	2.76623
+gwas_tcoll_x.txt	gwas_tcoll_x.txt	snp242	unconditioned	186	7.92957e-37	2.00889e-19	7.82312e-21	0.000982904	0.999017	83.1251
+gwas_tcoll_x.txt	gwas_tcoll_x.txt	snp244	snp242	140	0.0628986	0.00177437	0.6094	0.0168822	0.309045	2.76623
+gwas_tcoll_x.txt	gwas_tcoll_x.txt	snp244	snp244	168	4.99082e-25	3.13198e-14	3.13198e-14	0.000966433	0.999034	55.957
+gwas_tcoll_x.txt	gwas_tcoll_x.txt	snp244	unconditioned	168	5.04272e-23	3.16455e-12	3.07991e-14	0.000933727	0.999066	51.3415
+gwas_tcoll_x.txt	gwas_tcoll_x.txt	unconditioned	snp242	186	7.92957e-37	2.00889e-19	7.82312e-21	0.000982904	0.999017	83.1251
+gwas_tcoll_x.txt	gwas_tcoll_x.txt	unconditioned	snp244	168	5.04272e-23	3.16455e-12	3.07991e-14	0.000933727	0.999066	51.3415

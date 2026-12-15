@@ -1,0 +1,348 @@
+<h1 align="center">pwcoco_fast</h1>
+
+<p align="center"><b>Pair-wise conditional and colocalisation analysis (PWCoCo) of two sets of summary statistics.<br>PWCoCo 1.1.1's output files, byte for byte, at 63× less CPU time for one region against many data sets.</b></p>
+
+<p align="center">
+  <a href="https://github.com/fast-genetics/pwcoco_fast/releases/latest"><img alt="release" src="https://img.shields.io/github/v/release/fast-genetics/pwcoco_fast?color=2a78d6"></a>
+  <a href="LICENSE"><img alt="license" src="https://img.shields.io/badge/license-GPL--3.0-2a78d6"></a>
+  <a href="#install"><img alt="platform" src="https://img.shields.io/badge/platform-Linux%20%7C%20macOS%20%7C%20Windows-59636e"></a>
+  <a href="docs/VALIDATION.md"><img alt="validated" src="https://img.shields.io/badge/validated-1%2C663%20runs%20identical-1baf7a"></a>
+</p>
+
+| 63× | 0 of 1,663 | 1 file |
+|:---:|:---:|:---:|
+| less CPU time than PWCoCo built with `-O2`, for 10 regions of 60 data sets each in batch calls | runs differ from PWCoCo 1.1.1 on public data | no dependencies, Linux, macOS, Windows |
+
+pwcoco_fast is a rewrite of [PWCoCo](https://github.com/jwr-git/pwcoco) 1.1.1 in Rust: GCTA-COJO's
+stepwise selection of signals in each of two sets of summary statistics, then coloc's approximate
+Bayes factors for every pair of conditioned signals. It does not change the method. It repeats
+PWCoCo's arithmetic step for step, so with `--exact` it writes the files PWCoCo writes.
+
+**The batch mode is what the tool is for.** One GWAS region against 40 or 500 data sets, or many
+regions, in one call: the panel is read once, the data sets are prepared once, and each pair's files
+are those of its two-file run. For one pair, or a handful, PWCoCo built with `-O2` is fine
+([when the original is the better choice](docs/BENCHMARKS.md#where-the-original-is-the-better-choice-or-as-good)).
+
+**A README build of PWCoCo mostly gives another output than `--exact`.** PWCoCo's constructor
+leaves two members unset (`conditional.cpp:18-19`), so a program built as its README says
+(`cmake ..; make`, which also gives no optimisation) writes whatever the heap held: one of 16
+outputs, and in 615 of the 771 bundled cases in which it was run, not the one the options ask for.
+`--exact` writes the output the options ask for; `--exact-members` writes any of the other 15.
+How to find the one that a given run of the README build gave: [AGENTS.md](AGENTS.md#which-output-of-the-original)
+and [docs/VALIDATION.md](docs/VALIDATION.md#the-original-against-itself).
+
+It covers PWCoCo's analysis from start to end, not its Python interface:
+[what is here and what is not](AGENTS.md#what-of-the-original-is-here-and-what-is-not).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/speedup-dark.svg">
+  <img alt="CPU time for one region against 60 data sets: PWCoCo README build 972 seconds (estimate), PWCoCo built with -O2 104 seconds, pwcoco_fast two-file runs 16 seconds, pwcoco_fast in one batch call 2.4 seconds" src="docs/img/speedup-light.svg" width="760">
+</picture>
+
+<sub>Every bar is the CPU time (user plus system) of one thread for one GWAS region of 1 Mb against 60 data sets, 633 people in the panel, on the same machine. <b>PWCoCo, README build</b>: the original as its README builds it, 60 runs one after the other (an estimate beyond the first 20 data sets, from the ratio of the two builds). <b>PWCoCo, -O2</b>: the same 60 runs with an optimised build. <b>pwcoco_fast, two-file runs</b>: 60 runs of pwcoco_fast. <b>pwcoco_fast, batch</b>: one call with 60 data sets. Every number and its source: <a href="docs/BENCHMARKS.md">docs/BENCHMARKS.md</a>.</sub>
+
+The three numbers, each from [docs/BENCHMARKS.md](docs/BENCHMARKS.md#three-numbers-for-the-readme), CPU time on one thread:
+
+* **63× against PWCoCo built with `-O2`** (measured): ten regions of the public campaign, 60 data
+  sets each, in batch calls, 32 s against 1,987 s. **747× against the README build** for the same
+  600 pairs: an estimate (the README build was timed on a sample of 48 pairs, 11.9 times the `-O2`
+  time).
+* **15× against `-O2` and 239× against the README build** for 1,063 pairs run one at a time, not
+  in a batch (measured on every pair): 452 s in `--exact` against 6,799 s and 107,974 s.
+* A batch releases a data set after its last job: one region against 60 data sets needs 41 MB, against 500 43 MB.
+  Twenty regions of 60 in one job table (1,200 pairs): 83 s of CPU time at one thread, 22 s of wall time at 8.
+
+## Install
+
+```bash
+curl -L -o pwcoco_fast https://github.com/fast-genetics/pwcoco_fast/releases/latest/download/pwcoco_fast-x86_64-linux
+chmod +x pwcoco_fast && ./pwcoco_fast selftest
+```
+
+One file, nothing else to install: Linux on Intel or AMD, the reference platform, where `--exact`
+gives the original's files byte for byte. The release binary is built in the manylinux2014
+container (CentOS 7, glibc 2.17; the newest glibc symbol it needs is `GLIBC_2.16`, by
+`objdump -T`), so it runs on glibc 2.17 or newer; the test suite and `selftest` pass on that build.
+A binary built from source needs at least the glibc of the machine that built it. On other systems build it from
+source, which needs a Rust toolchain (1.89 or newer) and a minute:
+
+```bash
+git clone https://github.com/fast-genetics/pwcoco_fast && cd pwcoco_fast
+cargo build --release && target/release/pwcoco_fast selftest
+```
+
+| System | Results |
+|---|---|
+| Linux, arm64 | not run; the code is checked to compile |
+| macOS on Apple silicon | not run; the code is checked to compile |
+| Windows, x86-64 | not run; the code is checked to compile |
+
+No workflow of this repository runs on these systems, and no result from them is stored here.
+What the results rest on (number formatting and parsing, glibc's `exp`, `log` and `pow`, Eigen's
+sums, DCDFLIB's chi-square) is in [fast_core](https://github.com/fast-genetics/fast_core)
+0.25.0, whose routines are tested on Linux x86-64 and arm64, macOS arm64 and Windows before each of
+its releases. Run `selftest` on your machine: it compares a build with the original's stored
+files and exits 0 when they agree ([docs/VALIDATION.md](docs/VALIDATION.md#the-platforms)).
+
+Containers: `docker run ghcr.io/fast-genetics/pwcoco_fast:latest` (or
+`apptainer pull docker://ghcr.io/fast-genetics/pwcoco_fast:latest`), or the Apptainer image of the
+release, `pwcoco_fast-X.Y.Z-x86_64.sif`.
+
+## Quick start
+
+```bash
+pwcoco_fast --bfile panel --sum_stats1 gwas.txt --sum_stats2 eqtl.txt --out res --log log
+```
+
+The original's options and file formats: a PLINK 1 panel (`panel.bed`, `.bim`, `.fam`), two
+summary-statistics files (`SNP A1 A2 freq b se p N`, with `N_case` as a ninth column for
+case-control data) and the outputs `res.coloc` (one row per pair of signals, with H0 to H4), the
+`.included` files and `log.txt`. A small run with its expected output is in
+[`examples/`](examples).
+
+One data set against many, in one call:
+
+```bash
+pwcoco_fast --bfile panel --sum_stats1 gwas.txt --sum_stats2_list datasets.txt --out res --threads 8
+pwcoco_fast --bfile panel --batch jobs.tsv --out res        # many regions: one row per job
+```
+
+Each pair's rows in `res.coloc` are those of its two-file run, in the order of the jobs, whatever
+`--threads` is; `res.batch.tsv` says what each pair did. See [AGENTS.md](AGENTS.md).
+
+By default pwcoco_fast runs with the corrections listed under
+[Errors of PWCoCo that are fixed here](#errors-that-are-fixed). `--exact` gives PWCoCo's results
+exactly, errors included, for reproducing an existing analysis.
+
+## Is it really the same?
+
+| What was compared with PWCoCo 1.1.1 (`--exact`) | How much | Different |
+|---|---:|---:|
+| Bundled cases (synthetic): options, damaged inputs, signals, panels, failures | 818 | **0** |
+| Per-object cases of the two unset members (`--exact-members`), against the original's stored files | 693 | **0** |
+| The same, settings of build A's flags, against the port's run of that setting | 27 | **0** |
+| Public campaign: pairs of a GWAS window and a gene, run one at a time | 1,063 | **0** |
+| Public campaign: 10 regions against 60 data sets each, as pairs | 600 | **0** |
+| The same 600 pairs as 10 batches, at 1 and 8 threads | 600 | **0** |
+| Runs of the original as its README builds it, each against the 16 member settings | 328 | all 328 match one setting |
+| Batch against the two-file runs of its pairs, both modes, 1, 2 and 8 threads | 186 | **0** |
+
+In another 136 bundled cases the original crashes (116) or reads memory it never wrote (20).
+`--exact` stops there with a message that names the cause and the source line (exit status 3);
+they are not compared.
+
+The comparison is of `--exact` on Linux x86-64, the reference platform; the other platforms are
+not run (above). The campaign is on public data: the 1000 Genomes European panel, GWAS Catalog
+summary statistics and the eQTL Catalogue, and can be repeated with the scripts in
+[`validation/`](validation). The bundled cases need only this repository (`cargo test --release`).
+Details and commands: [docs/VALIDATION.md](docs/VALIDATION.md).
+
+The default mode was compared with `--exact` on the 818 cases: 114 give the same files, and every
+other difference is explained by named corrections (below).
+
+<a name="errors-that-are-fixed"></a>
+<details>
+<summary><b>Errors of PWCoCo that are fixed here</b></summary>
+
+The default mode corrects the errors of PWCoCo 1.1.1 that change a result, and writes a `Note:`
+line to standard error and to the log for each value it changes. Each correction has a switch
+(`--no-fix N`); [docs/CORRECTIONS.md](docs/CORRECTIONS.md) lists all 13 with their Notes. Where no
+correction applies, the default mode writes the `--exact` files. In the 818 cases of the key that
+`--exact` reproduces, the ones that changed a result most often:
+
+- **H1 and H2 swapped** (correction 4). In the rows of `.coloc` with `unconditioned` for data set 1
+  and a conditioned signal of data set 2, PWCoCo passes the data sets in the other order, so H1 is
+  data set 2's and H2 is data set 1's. Changed 685 cases.
+- **Values of exactly 1 dropped** (correction 7). PWCoCo drops a row whose b or se is exactly 1,
+  meant as a test for a missing value, and reads `NA`, `.` and empty fields as -1 and keeps the
+  row. The default mode keeps 1 as a value and drops rows with a missing value. Changed 83 cases.
+- **Failures** (correction 11). Crashes, out-of-bounds reads and exit status 0 after a fatal error
+  become a message and a documented exit status. Changed 75 cases.
+- **Option ranges** (correction 16). A value outside the range that PWCoCo clamps silently is
+  clamped as before and said; values that cannot be valid are errors. Changed 35 cases.
+- **Header** (correction 8). The header is the first line only and decides the trait type, instead
+  of any line with a field `SNP` and any 9th field. Changed 18 cases.
+- **`.cojo` reference alleles** (correction 2). Matching data set 2 overwrites the reference
+  allele that data set 1's `.cojo` file shows. Changed 7 cases.
+
+One case can need several corrections, so these counts do not add up to the cases that differ.
+The others (3, 5, 6, 9, 13, 23) are in [docs/CORRECTIONS.md](docs/CORRECTIONS.md): among them the
+inverse kept after a rejected candidate, the first of several tied p-values of 0 taken instead of
+the largest chi-square, and folder mode, which in the original reads out of bounds from the
+second pair on.
+`--exact` turns all of this off. Long form, with the source lines: [docs/PWCOCO_NOTES.md](docs/PWCOCO_NOTES.md).
+
+</details>
+
+<details>
+<summary><b>Commands and options</b></summary>
+
+| Command | Does |
+|---|---|
+| `pwcoco_fast <PWCoCo options>` | one pair, PWCoCo's interface and files |
+| `pwcoco_fast ... --sum_stats2 a.txt b.txt` | batch: several files after an option, a list file (`--sum_stats1_list`, `--sum_stats2_list`), or a table of jobs (`--batch`) |
+| `pwcoco_fast ... --sum_stats1 DIR1 --sum_stats2 DIR2` | folder mode, as PWCoCo; each pair is run as a batch pair in the default mode |
+| `pwcoco_fast selftest` | six bundled runs against the original's stored files |
+
+Every option of PWCoCo 1.1.1 is here, with its name. Not in PWCoCo: `--exact`, `--exact-members`,
+`--no-fix`, `--sum_stats1_list`, `--sum_stats2_list`, `--batch`, `--batch-stop-on-error`. Not
+available: the Python interface. Everything is in [AGENTS.md](AGENTS.md) and `pwcoco_fast --help`.
+
+</details>
+
+<details>
+<summary><b>How it was validated</b></summary>
+
+PWCoCo 1.1.1 and pwcoco_fast `--exact` were run on the same inputs and every output file, the log
+and both output streams were compared by SHA-256: 954 synthetic cases (818 identical, 136 where
+`--exact` stops), 720 per-object cases (693 against the original's stored files, 27 of build A's
+flag settings against the port's own run of that setting, counted apart), then on public data 1,063 pairs and 10 regions against 60
+data sets each (1,663 runs, all identical), the 600 pairs of the regions also as batches. The
+comparison needs an original whose output is defined, which the README build is not: the answer
+key is "build A", the README build with the two unset members set as the options say, and for
+`--exact-members` a build that sets them per data set. The original was also run against itself
+(15 cases, up to 15 configurations) and on the campaign (328 runs of the README build against
+the 16 settings).
+
+Things in PWCoCo that are odd and reproduced: the backward step after every entry, `p` read and
+never used (it is recomputed from b and se), and the log's `%g` and fmt 7.0.3 number formats. Time stamps in the log are UTC, where the
+original uses local time.
+
+How to repeat it: [docs/VALIDATION.md](docs/VALIDATION.md).
+
+Held-out review, by another model: 932 calls made before the tool was run; on the first binary
+`--exact` gave 854 identical and 70 expected stops, and the 8 others led to two fixes (repeated
+options, absent batch columns); no default-mode result differed without a named correction
+([the review](docs/VALIDATION.md#held-out-review)).
+
+</details>
+
+<details>
+<summary><b>Time and memory as the problem grows</b></summary>
+
+All times are CPU seconds on one thread; wall time, memory and every single run are in
+[docs/BENCHMARKS.md](docs/BENCHMARKS.md).
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/scaling_datasets-dark.svg">
+  <img alt="CPU time against the number of data sets for one region, 1 to 500: PWCoCo README build, PWCoCo -O2, pwcoco_fast two-file runs and pwcoco_fast batch" src="docs/img/scaling_datasets-light.svg" width="760">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/scaling_signals-dark.svg">
+  <img alt="CPU time of every pair against its number of signals" src="docs/img/scaling_signals-light.svg" width="760">
+</picture>
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/img/scaling_memory-dark.svg">
+  <img alt="Peak memory of one batch call against the number of data sets" src="docs/img/scaling_memory-light.svg" width="760">
+</picture>
+
+One region against N data sets (first chart; positions 260 to 500 are copies of earlier data sets
+under new names):
+
+| Data sets | PWCoCo -O2 | pwcoco_fast, two-file runs | pwcoco_fast, batch | Batch peak memory |
+|---:|---:|---:|---:|---:|
+| 1 | 1.1 s | 0.23 s | 0.20 s | 21 MB |
+| 5 | 7.1 s | 1.3 s | 0.31 s | 25 MB |
+| 60 | 104 s | 15.7 s | 2.4 s | 41 MB |
+| 500 | 801 s | 131 s | 16.8 s | 43 MB |
+
+Hard cases, 633 people, one pair: the region with 42 signals in the GWAS takes the `-O2` build 28.5 s and
+pwcoco_fast 1.14 s; the MHC with 23 and 3 signals 26.8 s and 1.01 s; the pair with 13 and 7
+signals 151 s and 2.75 s. The gain over the `-O2` build for one pair is 2.4 times at the least
+(median 6.6, most 55) over the 1,012 pairs of the campaign with a signal count, and it is larger
+with more signals; against the README build the median is 63 times. On a simulated panel of
+50,000 people with 2,000 variants the gain over `-O2` is 2.5 times. A batch of one data set costs
+as much as a two-file run (0.20 s against 0.23 s). Threads shorten the wall time of a batch of 60
+from 2.45 s to 0.65 s at 16 threads at the same CPU time. Numbers marked "simulated" in
+[docs/BENCHMARKS.md](docs/BENCHMARKS.md#people-in-the-reference-panel) come from simulated cohorts,
+written by `validation/synthetic/simulate.py` with the command given there.
+
+</details>
+
+<details>
+<summary><b>How it is fast without changing the result</b></summary>
+
+* PWCoCo finds the panel's variants by a `std::find` of each name over the whole `.bim`; pwcoco_fast
+  indexes the names. On a whole chromosome this was 86 s of 122 s in the original's example.
+* PWCoCo conditions data set 2 again for every signal of data set 1 (`options.cpp:620-627` is inside
+  the data-set-1 loop) and rebuilds `B`, `Z` and two inverses at every step. in batch mode pwcoco_fast
+  makes what does not depend on the partner once per data set.
+* The sparse inverse (Eigen's `SimplicialLDLT` with its minimum-degree ordering) is ported
+  operation for operation, and the sums are in Eigen's order, so the bits are the original's.
+* In batch mode the panel is read once for all data sets of a region, each data set is read,
+  matched and conditioned once, and jobs run in parallel; memory follows the jobs in progress, not
+  the size of the batch.
+* The original is built without optimisation by its README (6 to 19 times slower than `-O2`).
+  That alone is not the gain: against the `-O2` build the figures above are the ones to read.
+
+</details>
+
+<details>
+<summary><b>Limitations</b></summary>
+
+* Panels as PLINK 1 binary filesets, as for PWCoCo. Linux x86-64 is the platform of the release
+  binary and of the comparison with the original; on the other three systems the code is only
+  checked to compile (above).
+* Out of scope: the Python interface of the original and the original's Windows builds.
+* `--exact` stops where the original crashes or reads undefined memory (exit status 3), and
+  reproduces only the output the options ask for unless `--exact-members` names the setting of the
+  unset members. In folder mode `--exact` stops at the second pair that reaches the panel.
+* A batch holds the panel and the data sets of the region it is working on (41 MB for 60 data sets on a region panel, 258 MB
+  with a whole-chromosome panel).
+* The answer key is the original built with g++ 13.3.0 on glibc 2.39. Another compiler or C
+  library can give other bits in the last digit.
+
+</details>
+
+## Upstream and licence
+
+| | |
+|---|---|
+| Original | [PWCoCo](https://github.com/jwr-git/pwcoco) 1.1.1 (commit `357eb2f`), by Jamie W. Robinson and colleagues |
+| Licence of the original | GPL-3.0 |
+| What was ported | `src/run.rs`, `src/pheno.rs`, `src/panel.rs`, `src/cond.rs` and `src/coloc.rs` follow `options.cpp`, `data.cpp`, `conditional.cpp`, `coloc.cpp` and `helper_funcs.cpp` of PWCoCo. Nothing was written from the paper alone |
+| Other code followed | Eigen 3.3.90 (MPL 2.0): the sparse LDLT and reductions, in [fast_core](https://github.com/fast-genetics/fast_core); fmt 7.0.3 and spdlog 1.8.1 (MIT): the log's formats; DCDFLIB (public domain): the chi-square; the GNU C Library (LGPL 2.1 or later) and libstdc++ (GPL-3.0 with the GCC Runtime Library Exception): maths and sorting. Notices in [THIRD_PARTY.md](THIRD_PARTY.md) |
+| Licence of pwcoco_fast | GPL-3.0-or-later |
+
+## More
+
+- [AGENTS.md](AGENTS.md): every command and option, compact, for people, scripts and AI agents, and how to work on this repository
+- [docs/VALIDATION.md](docs/VALIDATION.md): how it was tested, and how to repeat it
+- [docs/BENCHMARKS.md](docs/BENCHMARKS.md): every timing, with CPU time, wall time and peak memory
+- [docs/CORRECTIONS.md](docs/CORRECTIONS.md): what the default mode corrects
+- [docs/PWCOCO_NOTES.md](docs/PWCOCO_NOTES.md): what was learned about PWCoCo while porting it
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to report a result that differs from the original, and how to contribute
+
+The port was written by Claude Opus 5.5; the answer key and the benchmarks by Claude Sonnet 5.5;
+all in Claude Code, directed from one orchestrating session (Claude Fable 5.2).
+
+## How to cite
+
+PWCoCo is the work of Jamie W. Robinson and colleagues. Please cite their paper, not this
+repository:
+
+* Robinson JW, Hemani G, Babaei MS, Huang Y, Baird DA, Tsai EA, Chen C-Y, Gaunt TR, Zheng J (2022).
+  [An efficient and robust tool for colocalisation: Pair-wise Conditional and Colocalisation
+  (PWCoCo)](https://doi.org/10.1101/2022.08.08.503158). *bioRxiv* (pre-print).
+
+The analysis was first described in:
+
+* Zheng J, et al. (2020). [Phenome-wide Mendelian randomization mapping the influence of the plasma
+  proteome on complex diseases](https://doi.org/10.1038/s41588-020-0682-6). *Nature Genetics* 52.
+
+PWCoCo's own README asks for the pre-print.
+The conditional analysis is COJO (Yang et al., 2012, *Nature Genetics* 44:369-375) and the
+colocalisation is coloc (Giambartolomei et al., 2014, *PLoS Genetics* 10:e1004383): their papers
+are in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+A sentence to copy if you have used pwcoco_fast:
+
+**With `--exact`:**
+
+> Pair-wise conditional and colocalisation analysis was performed with PWCoCo ([Robinson et al., 2022](https://doi.org/10.1101/2022.08.08.503158)) using pwcoco_fast v0.1.0, a reimplementation of PWCoCo 1.1.1 that, run with `--exact` as here, reproduces its results exactly.
+
+**Without `--exact` (the default mode):**
+
+> Pair-wise conditional and colocalisation analysis was performed with PWCoCo ([Robinson et al., 2022](https://doi.org/10.1101/2022.08.08.503158)) using pwcoco_fast v0.1.0, a reimplementation of PWCoCo 1.1.1 that, in the default mode used here, gives the results of PWCoCo 1.1.1 apart from 13 documented corrections: the order of H1 and H2 in rows with an unconditioned first data set, values of exactly 1 read as values, rows with missing values dropped, the reference alleles shown in `.cojo` files, tied p-values of 0 broken by the largest chi-square, and the handling of headers, option ranges, folder mode and failures.

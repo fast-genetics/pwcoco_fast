@@ -1,0 +1,2 @@
+exit 0
+Note: correction 16 (ranges): 5 panel variants with chromosome X, Y, XY or MT read as 23 to 26 (the original skips them)

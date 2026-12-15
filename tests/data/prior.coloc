@@ -1,0 +1,2 @@
+Dataset1	Dataset2	SNP1	SNP2	nsnps	H0	H1	H2	H3	H4	log_abf_all
+old1	old2	unconditioned	unconditioned	3	0.1	0.2	0.3	0.2	0.2	1

@@ -1,0 +1,25 @@
+table	corrections	cases
+total		818
+identical		114
+differs		704
+by_correction	4	685
+by_correction	7	83
+by_correction	11	75
+by_correction	16	35
+by_correction	8	18
+by_correction	2	7
+by_correction	9	7
+by_combination	4	493
+by_combination	4,7	74
+by_combination	4,11	57
+by_combination	4,16	30
+by_combination	11	12
+by_combination	4,8	10
+by_combination	2,4	7
+by_combination	4,9	6
+by_combination	16	5
+by_combination	4,7,8	4
+by_combination	4,7,8,11	2
+by_combination	7,8,11	2
+by_combination	4,7,11	1
+by_combination	4,9,11	1

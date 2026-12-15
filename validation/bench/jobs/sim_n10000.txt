@@ -1,0 +1,8 @@
+command: simulate.py --n 10000 --m 2000 --k 1 --fst 0.01 --admixed 0 --related 0 --duplicates 0 --ld 0.98 --founders 200 --spacing 1000 --seed 20261215 --traits 2 --causal 4 --h2 0.06 --out PREFIX
+simulate.py --n 10000 --m 2000 --k 1 --fst 0.01 --admixed 0.0 --related 0.0 --duplicates 0.0 --spectrum common --missing 0.0 --seed 20261215 --chunk 2000 --ld 0.98 --founders 200 --spacing 1000 --traits 2 --causal 4 --h2 0.06
+0 families of eight, 0 copies
+numpy 2.1.3
+sha256 of the genotype file: cb412f7cbf6cfc1e1f0542c92c9a14df3c6648941c522b15025e8bc63d29485b
+sha256 of the phenotype file: a2e0f0b46e22dd2259941d7ab01fe43772b24682dc0966aff1352c4e7cb6cf51
+sha256 of the summary statistics of trait 1: af558a46c10bf4bcfcf7eb3da77fa3afc58804a611190a06b7b87ca189a91068
+sha256 of the summary statistics of trait 2: f2dafdcc7804705c556b61cefb2495570b8efb390f545b3ffb8be26139a59528

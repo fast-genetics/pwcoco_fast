@@ -1,0 +1,17 @@
+# case (a directory of the inputs, or "example")	[configurations; default: all 15]
+# the costliest cases first, so that they start first when cases run side by side
+cands/ldl_1p13_blood_ENSG00000168765	pwcoco:1:a pwcoco:8:a pwcoco_O2:1:a pwcoco_O2:1:b pwcoco_O2:2:a pwcoco_O2:8:a pwcoco_O2:8:b pwcoco_noomp:1:a
+cands/tg_mhc_dqa1
+pairs/tg_mhc_ENSG00000112473
+example
+cands/ldl_11q13_blood_ENSG00000087365
+cands/ldl_11q13_adipose_ENSG00000172803
+pairs/ldl_11q13_ENSG00000014138
+pairs/ldl_4q31_ENSG00000145425
+cands/cad_18q11_ENSG00000101752
+cands/ldl_3q25_ENSG00000018408
+cands/ldl_18q12
+pairs/ldl_1p13_sort1
+pairs/ldl_19p13
+pairs/tc_15q21_b1
+pairs/cad_2q33_blood

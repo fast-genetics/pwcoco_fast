@@ -1,0 +1,4 @@
+Dataset1	Dataset2	SNP1	SNP2	nsnps	H0	H1	H2	H3	H4	log_abf_all
+val_hugez4.txt	gwas_t0.txt	unconditioned	unconditioned	240	0	0.967281	0	0.0128716	0.0198474	1733.22
+val_hugez4.txt	gwas_t0.txt	snp187	unconditioned	209	0	0.970302	0	0.00979153	0.0199061	1728.76
+val_hugez4.txt	gwas_t0.txt	snp90	unconditioned	209	0	0.910782	0	0.00919115	0.0800272	1454.53

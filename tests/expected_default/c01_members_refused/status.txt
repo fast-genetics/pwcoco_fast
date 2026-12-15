@@ -1,0 +1,2 @@
+exit 2
+pwcoco_fast: error: --exact-members is valid with --exact only (the default mode sets both data sets' members from --cond_ssize and --verbose)

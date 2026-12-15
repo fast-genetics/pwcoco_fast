@@ -1,0 +1,5 @@
+job	series	program	mode	form	threads	n_pairs	exit	cpu_s	user_s	sys_s	wall_s	peak_mb	coloc_rows	cpu_model	repeat
+w_sig1_1_500:2:sig1_1_500kb_A_O2	scaling_window	orig_A_O2	-	pair	1	1	0	0.130	0.120	0.010	0.125	11.4	2	25/1	1
+w_sig1_1_500:3:sig1_1_500kb_A	scaling_window	orig_A	-	pair	1	1	0	1.070	1.060	0.010	1.093	12.2	2	25/1	1
+p_sig5_1_3202:2:sig5_1_3202_orig_A_O2_-	scaling_panel	orig_A_O2	-	pair	1	1	0	4.100	4.090	0.010	4.217	31.1	55	25/1	1
+p_sig5_1_3202:3:sig5_1_3202_orig_A_-	scaling_panel	orig_A	-	pair	1	1	0	75.960	75.870	0.090	78.034	32.0	55	25/1	1

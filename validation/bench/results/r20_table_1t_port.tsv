@@ -1,0 +1,10 @@
+job	series	program	mode	form	threads	n_pairs	exit	cpu_s	user_s	sys_s	wall_s	peak_mb	coloc_rows	cpu_model	repeat
+w_sig1_1_500_port:0:sig1_1_500kb_exact	scaling_window	port	exact	pair	1	1	0	0.050	0.040	0.010	0.051	7.8	2	25/1	1
+w_sig1_1_500_port:1:sig1_1_500kb_default	scaling_window	port	default	pair	1	1	0	0.040	0.040	0.000	0.048	7.8	2	25/1	1
+w_sig1_1_2000_port:0:sig1_1_2000kb_exact	scaling_window	port	exact	pair	1	1	0	0.190	0.180	0.010	0.198	19.5	4	25/1	1
+w_sig1_1_2000_port:1:sig1_1_2000kb_default	scaling_window	port	default	pair	1	1	0	0.200	0.200	0.000	0.208	19.4	4	25/1	1
+w_sig5_1_250_port:0:sig5_1_250kb_exact	scaling_window	port	exact	pair	1	1	0	0.040	0.030	0.010	0.036	6.7	4	25/1	1
+w_sig5_1_250_port:1:sig5_1_250kb_default	scaling_window	port	default	pair	1	1	0	0.030	0.020	0.010	0.036	6.7	4	25/1	1
+r20_table_1t_port:0:r20_default_1t	regions20_table	port	default	table	1	1200	0	83.640	82.540	1.100	85.389	153.0	20065	25/1	1
+r20_table_1t_port:1:r20_default_1t	regions20_table	port	default	table	1	1200	0	83.080	81.910	1.170	85.041	152.1	20065	25/1	2
+r20_table_1t_port:2:r20_exact_1t	regions20_table	port	exact	table	1	1200	0	82.100	81.080	1.020	83.733	151.8	20065	25/1	1

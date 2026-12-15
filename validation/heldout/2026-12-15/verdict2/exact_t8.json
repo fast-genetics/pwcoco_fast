@@ -1,0 +1,77 @@
+{
+ "summary": {
+  "run": "exact_t8",
+  "mode": "exact",
+  "threads": 8,
+  "calls": 70,
+  "wall_s": 11,
+  "status": {
+   "identical": 68,
+   "violation": 2
+  },
+  "note_though_identical": 0
+ },
+ "diffs": [
+  {
+   "id": "c0942",
+   "kind": "batch",
+   "tag": "batch with an unreadable data set",
+   "status": "violation",
+   "exit": 1,
+   "diff": [
+    "exit: expected 0, got 1",
+    "batch.tsv job 2: expected ok/0, got failed/0"
+   ],
+   "stderr": "",
+   "args": [
+    "--bfile",
+    "in/sim/S1",
+    "--sum_stats1",
+    "in/sim/S1.t1.txt",
+    "--sum_stats2",
+    "in/sim/S1.t2.txt",
+    "in/sim/S1.missing.txt",
+    "in/sim/S1.t3.txt",
+    "--out",
+    "res",
+    "--log",
+    "log",
+    "--init_h4",
+    "100"
+   ]
+  },
+  {
+   "id": "c0943",
+   "kind": "batch",
+   "tag": "batch with an unreadable data set, stop on error",
+   "status": "violation",
+   "exit": 1,
+   "diff": [
+    "exit: expected 0, got 1",
+    "missing file res.S1.t3.txt.included",
+    "file res.coloc: sha differs byte 1557, line 17: expected b'1\\t0.0484082\\t99.7674\\n' got b'1\\t0.0484082\\t99.7674\\n' (sizes 1557 / 1557)",
+    "batch.tsv job 2: expected ok/0, got failed/0",
+    "batch.tsv job 3: expected ok/12, got not_run/0"
+   ],
+   "stderr": "pwcoco_fast: error: in/sim/S1.missing.txt: the summary statistics could not be read (see the log)\n",
+   "args": [
+    "--bfile",
+    "in/sim/S1",
+    "--sum_stats1",
+    "in/sim/S1.t1.txt",
+    "--sum_stats2",
+    "in/sim/S1.t2.txt",
+    "in/sim/S1.missing.txt",
+    "in/sim/S1.t3.txt",
+    "--out",
+    "res",
+    "--log",
+    "log",
+    "--init_h4",
+    "100",
+    "--batch-stop-on-error"
+   ]
+  }
+ ],
+ "allowed_ids": []
+}

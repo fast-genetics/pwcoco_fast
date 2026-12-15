@@ -1,0 +1,3 @@
+exit 4
+Note: correction 8 (header): the file is refused (the error that follows); the original reads it its own way
+pwcoco_fast: error: cc_wrong_name.txt line 1: the 9th column is named "controls", which is not a number-of-cases name: name the case column N_case (or one of n_case, ncase, n_cases, ncases, n_cas, ncas, cases, case) or remove it

@@ -1,0 +1,3 @@
+job	series	program	mode	form	threads	n_pairs	exit	cpu_s	user_s	sys_s	wall_s	peak_mb	coloc_rows	cpu_model	repeat
+w_sig5_1_100_port:0:sig5_1_100kb_exact	scaling_window	port	exact	pair	1	1	0	0.020	0.020	0.000	0.021	5.4	4	25/1	1
+w_sig5_1_100_port:1:sig5_1_100kb_default	scaling_window	port	default	pair	1	1	0	0.050	0.010	0.040	0.054	5.4	4	25/1	1

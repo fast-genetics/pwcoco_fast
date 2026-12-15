@@ -1,0 +1,4 @@
+simulate.py --n 3000 --m 240 --k 1 --fst 0.01 --admixed 0.0 --related 0.0 --duplicates 0.0 --spectrum common --missing 0.0 --seed 20261214 --chunk 2000 --ld 0.98 --founders 200 --spacing 1000
+0 families of eight, 0 copies
+numpy 1.21.5
+sha256 of the genotype file: 7ce45eee83e5e7c9ee15025d49f0e4bcffa0a1407a0e6e39bce178e9f6f7d8d5

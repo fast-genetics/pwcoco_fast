@@ -1,0 +1,2 @@
+job	series	program	mode	form	threads	panel	sum_stats1	sum_stats2	options	repeat
+c_o2_0:0:d1_A_O2	chrom_pair	orig_A_O2	-	pair	1	data/kg38_eur_chr6	sets/GCST90239676_6_32850007/gwas.txt	sets/GCST90239676_6_32850007/datasets/QTD000116_ENSG00000204351.txt		1

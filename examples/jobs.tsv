@@ -1,0 +1,4 @@
+sum_stats1	sum_stats2
+../tests/data/gwas_t3a.txt	../tests/data/gwas_t0.txt
+../tests/data/gwas_t3a.txt	../tests/data/gwas_t3b.txt
+../tests/data/gwas_t3a.txt	../tests/data/gwas_t1a.txt

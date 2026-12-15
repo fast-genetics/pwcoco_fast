@@ -1,0 +1,3 @@
+exit 2
+Note: correction 11 (errors): the run ends with the error that follows; the original goes on here, or crashes
+pwcoco_fast: error: unknown option "--nonsense" (pwcoco_fast --help lists the options)

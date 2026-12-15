@@ -1,0 +1,4 @@
+job	series	program	mode	form	threads	n_pairs	exit	cpu_s	user_s	sys_s	wall_s	peak_mb	coloc_rows	cpu_model	repeat
+r20_table_8t_port:0:r20_default_8t	regions20_table	port	default	table	8	1200	0	96.210	95.130	1.080	22.793	550.7	20065	25/1	1
+r20_table_8t_port:1:r20_default_8t	regions20_table	port	default	table	8	1200	0	92.430	91.140	1.290	21.972	556.1	20065	25/1	2
+r20_table_8t_port:2:r20_exact_8t	regions20_table	port	exact	table	8	1200	0	91.090	89.970	1.120	21.793	508.9	20065	25/1	1

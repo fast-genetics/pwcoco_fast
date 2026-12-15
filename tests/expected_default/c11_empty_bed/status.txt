@@ -1,0 +1,3 @@
+exit 5
+Note: correction 11 (errors): the run ends with the error that follows; the original goes on here, or crashes
+pwcoco_fast: error: panel_emptybed.bed: not a PLINK 1 variant-major genotype file (the first three bytes are not 6c 1b 01)

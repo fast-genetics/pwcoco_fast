@@ -1,0 +1,19 @@
+Build A of the answer key: the two constructor lines of cond_analysis that the authors meant
+(conditional.cpp:18-19). As written, "cond_ssize = cond_ssize; verbose = verbose;" assigns each
+parameter to itself, so the two members are never set and hold whatever the heap held. This patch
+is the whole difference between /opt/pwcoco/pwcoco (the README build) and /opt/pwcoco/pwcoco_A.
+Apply with: git apply <this file>, in the root of the pwcoco checkout (commit 357eb2f).
+
+--- a/src/conditional.cpp
++++ b/src/conditional.cpp
+@@ -15,8 +15,8 @@
+ 	a_top_snp = top_snp;
+ 
+ 	num_snps = 0;
+-	cond_ssize = cond_ssize;
+-	verbose = verbose;
++	this->cond_ssize = cond_ssize;
++	this->verbose = verbose;
+ }
+ 
+ /*

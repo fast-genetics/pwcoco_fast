@@ -1,0 +1,1 @@
+SNP	A1	A2	A1_freq	beta	se	p	n

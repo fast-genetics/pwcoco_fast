@@ -1,0 +1,5 @@
+job	series	program	mode	form	threads	panel	sum_stats1	sum_stats2	options	repeat
+h_chr6:0:GCST90239664_6_31410718_QTD000356_ENSG00000196735_port_exact	hard_whole_chrom	port	exact	pair	1	data/kg38_eur_chr6	campaign/GCST90239664_6_31410718_QTD000356_ENSG00000196735/gwas.txt	campaign/GCST90239664_6_31410718_QTD000356_ENSG00000196735/eqtl.txt	--out_cond	1
+h_chr6:1:GCST90239664_6_31410718_QTD000356_ENSG00000196735_port_default	hard_whole_chrom	port	default	pair	1	data/kg38_eur_chr6	campaign/GCST90239664_6_31410718_QTD000356_ENSG00000196735/gwas.txt	campaign/GCST90239664_6_31410718_QTD000356_ENSG00000196735/eqtl.txt	--out_cond	1
+h_chr6:2:GCST90239664_6_31410718_QTD000356_ENSG00000196735_orig_A_O2_-	hard_whole_chrom	orig_A_O2	-	pair	1	data/kg38_eur_chr6	campaign/GCST90239664_6_31410718_QTD000356_ENSG00000196735/gwas.txt	campaign/GCST90239664_6_31410718_QTD000356_ENSG00000196735/eqtl.txt	--out_cond	1
+h_chr6:3:GCST90239664_6_31410718_QTD000356_ENSG00000196735_orig_A_-	hard_whole_chrom	orig_A	-	pair	1	data/kg38_eur_chr6	campaign/GCST90239664_6_31410718_QTD000356_ENSG00000196735/gwas.txt	campaign/GCST90239664_6_31410718_QTD000356_ENSG00000196735/eqtl.txt	--out_cond	1

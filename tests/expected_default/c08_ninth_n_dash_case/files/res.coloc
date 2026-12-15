@@ -1,0 +1,10 @@
+Dataset1	Dataset2	SNP1	SNP2	nsnps	H0	H1	H2	H3	H4	log_abf_all
+cc_n_dash_case.txt	gwas_t2b.txt	unconditioned	unconditioned	240	1.69313e-29	8.62916e-19	5.95617e-12	0.302863	0.697137	66.2484
+cc_n_dash_case.txt	gwas_t2b.txt	snp187	snp187	208	1.68316e-31	2.73374e-25	6.16154e-10	7.35354e-07	0.999999	70.8595
+cc_n_dash_case.txt	gwas_t2b.txt	snp187	snp90	208	5.51142e-16	6.57645e-13	0.000837348	0.999157	5.24327e-06	35.1345
+cc_n_dash_case.txt	gwas_t2b.txt	snp187	unconditioned	209	1.75133e-27	2.84446e-21	6.16154e-10	7.35435e-07	0.999999	61.6094
+cc_n_dash_case.txt	gwas_t2b.txt	snp54	snp187	208	3.90806e-24	2.03302e-15	1.92229e-09	1	1.63758e-11	53.899
+cc_n_dash_case.txt	gwas_t2b.txt	snp54	snp90	209	1.26524e-21	6.58192e-13	1.92229e-09	1	2.02225e-10	48.119
+cc_n_dash_case.txt	gwas_t2b.txt	snp54	unconditioned	209	2.53284e-20	1.31761e-11	1.92229e-09	1	5.58533e-11	45.1224
+cc_n_dash_case.txt	gwas_t2b.txt	unconditioned	snp187	209	1.62701e-33	5.95617e-12	8.29218e-23	0.302863	0.697137	75.4986
+cc_n_dash_case.txt	gwas_t2b.txt	unconditioned	snp90	209	1.29441e-23	1.96662e-11	6.58192e-13	1	6.24429e-13	52.7014

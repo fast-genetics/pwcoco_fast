@@ -1,0 +1,356 @@
+# How pwcoco_fast was validated, and how to repeat it
+
+The claim is that pwcoco_fast, with `--exact`, writes the files that PWCoCo 1.1.1 writes. It was
+tested by running both on the same inputs and comparing every byte of every output file, the log
+and both output streams. The bundled cases need nothing but this repository. The public campaign
+runs on public data and can be repeated with the scripts in [`validation/`](../validation).
+Timings are in [BENCHMARKS.md](BENCHMARKS.md). Every count on this page comes from a table that the
+test or script itself wrote, in [`results/`](results) (listed at the end) or in
+`validation/public/campaign/`; where the page and a table disagree, the table is right.
+
+## The original, and what "the original" is here
+
+PWCoCo 1.1.1, <https://github.com/jwr-git/pwcoco>, commit `357eb2f`, built by
+[`container/original/pwcoco_1.1.1.def`](../container/original/pwcoco_1.1.1.def) with g++ 13.3.0 and
+glibc 2.39. The README of PWCoCo builds it with `cmake ..; make`, which gives no optimisation flag
+(`-O0`). That is the "README build".
+
+The constructor of the original's `cond_analysis` never sets two of its members, `cond_ssize` and
+`verbose` (`conditional.cpp:18-19`). They hold what was in the heap when the object was made, so a
+README build gives one of 16 outputs (four values: `cond_ssize` and `verbose` of each of the two
+data sets), and mostly not the one the options ask for. The comparison therefore needs a version
+of the original whose output is defined:
+
+* **Build A**: the README build with those two lines corrected
+  ([`cond_ssize_verbose.patch`](../container/original/cond_ssize_verbose.patch)), so that
+  `cond_ssize` follows `--cond_ssize` and `verbose` follows `--verbose`, for both data sets. It is
+  what the authors meant. `--exact` is compared with build A. Build A at `-O2` gave
+  build A's files in all 1,063 pairs of the campaign (`validation/public/campaign/times_pairs.tsv`,
+  column `against_reference`).
+* **Build P**: the README build with
+  [`cond_per_object.patch`](../container/original/cond_per_object.patch), which sets the four
+  values from the environment. It writes the other 15 outputs, and is what `--exact-members`
+  (four values `CS1,CS2,V1,V2`) is compared with.
+
+## Results
+
+| What was compared with PWCoCo 1.1.1 | Cases | Identical | Not compared | Table |
+|---|---:|---:|---:|---|
+| Bundled cases, `--exact` against build A | 954 | 818 | 136 (`--exact` stops) | [golden_exact.tsv](results/golden_exact.tsv) |
+| Per-object member cases, `--exact-members` against build P's stored output | 693 | 693 | 0 |
+| Per-object member cases whose setting is that of build A (`1100`, `0011`), against the port's run of that setting | 27 | 27 | 0 | [golden_exact.tsv](results/golden_exact.tsv) |
+| Public campaign, one pair per run: 1,063 pairs | 1,063 | 1,063 | 0 | [campaign_pairs.tsv](results/campaign_pairs.tsv) |
+| Public campaign, 10 regions against 60 data sets each, as 600 pairs | 600 | 600 | 0 | [campaign_sets.tsv](results/campaign_sets.tsv) |
+| The same 10 regions as batches (`--exact`, 1 and 8 threads) | 600 pairs | 600 | 0 | [campaign_sets_batch.tsv](results/campaign_sets_batch.tsv) |
+| Runs of the original as its README builds it, each against the 16 member settings | 328 | 328 match a setting | 0 | [`readme_members.tsv`](../validation/public/campaign/readme_members.tsv) |
+| The same 328 runs against `--exact --exact-members` with the first setting they match | 328 | 328 | 0 | [campaign_readme_members.tsv](results/campaign_readme_members.tsv) (110), [campaign_readme_earlier.tsv](results/campaign_readme_earlier.tsv) (218) |
+
+The 954 bundled cases are synthetic (`tests/data`, made by `validation/synthetic/make_cases.py` and, for the 65 cases taken from the held-out review, `validation/synthetic/make_review_cases.py`);
+the campaign is on public data. Nothing here rests on restricted data.
+
+## What is compared
+
+For every case, both programs get the same files and the same command line, and write into a new
+folder `res.coloc`, the `.included`, `.cojo` and `.badfreq` files that apply, the log `log.txt` and
+standard output. A case is identical when the exit status, the standard error and every file have
+the same SHA-256. Three things are removed before the comparison (the same three in the stored
+key and in the test, `tests/make_golden.py`): the time stamp at the start of each log line, the
+run time on the last line (`Computational time: ... secs`), and the thread count that the log
+echoes (cases that run with 1 and with 8 threads).
+
+## The bundled cases
+
+[`tests/cases.tsv`](../tests/cases.tsv) lists 954 cases in these classes: 272 input formats and
+damaged inputs, 188 option values, 105 failures (missing option values, unknown options, bad
+values), 89 signal configurations, 41 combinations of options, 38 allele-frequency cases, 37
+collinearity cases, 37 panels, 26 folder-mode cases, 22 panel failures, 21 allele flips and 13
+thread settings, and from the held-out review (an independent run of 932 calls of its own;
+the cases whose ids start with `rv_`): 29 repeated options (`repeat`), 17 panels that are empty,
+truncated or have a one-column `.fam` (`panel_zero_pivot`), 11 hard summary-statistics files
+(`input_hard`), 7 panels with odd names, alleles or positions (`panel_odd`) and 1 thread
+setting. The review's failing calls are among them (their notes in `cases.tsv` name the call);
+its classes that the key lacked were sampled with a fixed seed, and every input is small and
+synthetic. Like every other case, they were made by the original through `tests/make_golden.py`. Each was run with build A at 1 and 8 threads, twice each (four times for the folder
+cases, where the original reads out of bounds), and is part of the key only when all runs gave the
+same bytes; the stored files are in `tests/expected/` (a SHA-256 manifest and gzip blobs). The
+results of the README build at 1 and 8 threads are in [`tests/readme_build.tsv`](../tests/readme_build.tsv).
+
+`cargo test --release` runs them (`tests/golden.rs`, test `golden`). The 720 per-object cases
+(`tests/cases_members.tsv`, made with build P) are run with `--exact-members` in the same test:
+693 against the stored output of their setting (a row `same_as` another setting is resolved to
+that setting's stored files), 27 whose setting is one of build A's flags (`1100`, `0011`, not
+stored) against the port's run of that setting, counted apart. The test fails on a case with no
+key entry, a key entry no case uses, and a data file that is missing, unlisted or whose SHA-256
+differs from `tests/data/MAKE.txt`.
+
+**Repeat:** `cargo test --release golden`. To make the key again, in the image of
+`container/original/pwcoco_1.1.1.def`: `python3 tests/make_golden.py` (see its header).
+
+## The original against itself
+
+An answer key is only worth something if the original gives one answer. Two kinds of check:
+
+* **The 16 outputs.** `validation/self_check.sh` runs the original on 15 cases (the wiki's example
+  and public pairs; `validation/self_check_cases.tsv`) in up to 15 configurations: the
+  README build, the `-O2` build and a build without OpenMP, at 1, 2 and 8 threads, repeated, and compares every file (`validation/compare_runs.py`). Repeats of one
+  configuration agree. Different builds and thread counts do not always agree, because of the two
+  unset members above, which make the output depend on the heap.
+  `validation/public/campaign/readme_vs_a.tsv` lists, for each of 218 earlier runs of the original
+  (README, `-O2` and no-OpenMP builds), the settings of the 16 whose files it equals: every run
+  equals at least one (`validation/public/readme_vs_a.py` and `readme_members.py scoping`).
+* **README builds on the campaign.** `validation/public/readme_members.py` runs the README build
+  again on a sample of the campaign (60 pairs and the sets) and runs build P in each of the 16
+  settings: the README build's files match at least one setting in each of the 328 runs (110 on
+  the campaign and the 218 earlier runs above), none matches none
+  (`validation/public/campaign/readme_members.tsv`). pwcoco_fast `--exact --exact-members` with
+  the first setting each run matches writes its files in all 328 (`readme_port.py`;
+  [`campaign_readme_members.tsv`](results/campaign_readme_members.tsv),
+  [`campaign_readme_earlier.tsv`](results/campaign_readme_earlier.tsv)). Several settings often give the
+  same files. For 281 of the 328 runs, build A with its flags (the settings `0000`, `1100`, `0011` and `1111`
+  of `CS1,CS2,V1,V2`) can give the same files; for 47
+  it cannot, and `--exact-members` is needed.
+* **How often the README build differs from build A.** At one thread, the files of the README
+  build differ from build A's in 615 of the 771 bundled cases in which it was run
+  (`tests/readme_build.tsv`; in the other 118 it was not run). So
+  for a README build, `--exact` mostly does not give the output that the build gave; to reproduce
+  a given run, find its setting ([AGENTS.md](../AGENTS.md), "Which output of the original").
+
+## What `--exact` stops on, and why
+
+136 of the 954 cases are not compared, because the original has no defined output there.
+`--exact` stops with a message that names the cause and the source line, and exit status 3
+([`tests/exact_stops.tsv`](../tests/exact_stops.tsv) lists each case with its reason). The test
+passes such a case when `--exact` stops. A case goes on the list only when the original crashes
+(116 cases: exit 134, an uncaught exception or a failed assertion; exit 139, a segmentation
+fault) or its result is undefined (20 cases). No case is on the list for convenience.
+
+| Cause | Where in the original | Cases |
+|---|---|---:|
+| the median of no values | `helper_funcs.cpp:295` | 23 |
+| `SimplicialLDLT` of a 0 x 0 matrix, after the backward step erased the last selected variant | `conditional.cpp:436` | 18 |
+| `std::stod` or `std::stoi` on a value that is empty, not a number or out of range | `options.cpp:145-302` | 48 |
+| an option without its value | `options.cpp:112-305` | 8 |
+| no variant to select from | `conditional.cpp:224-226` | 10 |
+| folder mode, a second pair that reaches the panel (2 crash, 11 undefined) | `data.cpp:499` | 13 |
+| `--bfile` shorter than 5 characters | `options.cpp:114` | 3 |
+| every candidate failed the collinearity test | `conditional.cpp:480-481` | 2 |
+| the `.bed` file cannot be opened | `data.cpp:894` | 1 |
+| a zero pivot: no genotype was read (empty or truncated `.bed`, a `.fam` that is not a sample file), `SimplicialLDLT` stops and `solve()` leaves `B_i` unset; the original exits 0 with values from memory it never set (9; valgrind shows it, [`valgrind_zero_pivot.tsv`](../validation/valgrind_zero_pivot.tsv)) or crashes (1) | `conditional.cpp:646` | 10 |
+
+How the original's errors were found is in [PWCOCO_NOTES.md](PWCOCO_NOTES.md).
+
+## The public campaign
+
+Inputs, all public:
+
+* reference panel: the 633 European samples of the 1000 Genomes high-coverage release (GRCh38),
+  cut to each window;
+* GWAS summary statistics from the GWAS Catalog (harmonised files): coronary artery disease
+  (GCST90132314) and LDL cholesterol, triglycerides and total cholesterol (GCST90239658,
+  GCST90239664, GCST90239676);
+* eQTL summary statistics from the eQTL Catalogue, GTEx gene expression in liver, whole blood and
+  adipose tissue (QTD000266, QTD000356, QTD000116).
+
+`validation/public/select_pairs.py` chooses by a seeded rule 1,063 pairs of a GWAS window and a
+gene (windows of 1 Mb around lead variants, in and outside the MHC, with 0 to 42 signals);
+`make_sets.py` chooses 10 regions of the GWAS windows with at least 3 signals and fills each with
+60 data sets (the other GWAS of the same window and genes of the three tissues with at least 300
+rows in it), 600 pairs. The tables are in `validation/public/campaign/` (`pairs.tsv`, `sets.tsv`).
+
+* **Pairs.** `run_campaign.py` runs build A on each (the reference), build A at `-O2`, and the README
+  build on a seeded sample of 60; the SHA-256 of every file of the reference run is in
+  `manifest_pairs.tsv`. `compare_port.py` runs the port's `--exact` the same way and compares:
+  1,063 of 1,063 identical, with the original's exit status.
+* **Sets.** The same for the 600 pairs of the ten regions (`manifest_sets.tsv`): 600 of 600.
+* **Sets as batches.** `batch_sets.py` runs each region as one batch call in `--exact`, at 1 and at
+  8 threads. Each pair's files (its rows of `res.coloc` after the header, its `.included` files)
+  are compared with the original's manifest of the two-file run, and the 8-thread files with the
+  1-thread files: 600 of 600 identical. The default mode is run as a batch too, and compared
+  with its own 60 two-file runs: 600 of 600 identical at 1 and at 8 threads
+  ([`campaign_sets_batch.tsv`](results/campaign_sets_batch.tsv): pair, mode, threads).
+
+Together 1,663 of 1,663 runs are identical in `--exact` (1,063 + 600).
+
+**Repeat:** the data and the panel are made by `validation/make_inputs.py` and
+`validation/public/select_pairs.py` and `make_sets.py` (see their headers for the files to
+download); `campaign_cases.py` writes the case lists; then, in the image of the original:
+
+```bash
+python3 validation/public/run_campaign.py --cases validation/public/campaign/cases_pairs.tsv --inputs INPUTS --out OUT_ORIGINAL
+python3 validation/public/summarise.py validation/public/campaign/cases_pairs.tsv OUT_ORIGINAL RESULT
+# the port, run the same way (scratch folder, link `in`, the case's options, --out res --log log --threads 1 --exact):
+python3 validation/public/compare_port.py --manifest validation/public/campaign/manifest_pairs.tsv \
+    --times validation/public/campaign/times_pairs.tsv --port PORT.tsv
+python3 validation/public/batch_sets.py --binary target/release/pwcoco_fast --inputs INPUTS \
+    --cases validation/public/campaign/cases_sets.tsv --manifest validation/public/campaign/manifest_sets.tsv \
+    --group REGION --work WORK --out result.tsv
+```
+
+## The default mode against `--exact`
+
+The default mode corrects the errors of the original that [CORRECTIONS.md](CORRECTIONS.md)
+lists, and says so in a `Note:` line for each value it changes. The test `default_vs_exact`
+(`tests/golden.rs`) runs every case of the key that `--exact` reproduces (818) in both modes. A
+difference passes only when the Notes of that run name the corrections that explain it: the test
+runs the case again with exactly the corrections its Notes name switched off (`--no-fix`), adds
+those that the new run's Notes name, and requires every result file to equal `--exact`'s
+(what is compared: [CORRECTIONS.md](CORRECTIONS.md), "What the claim covers").
+
+* **114 of the 818 cases** give the same files in both modes
+  ([`default_vs_exact.tsv`](results/default_vs_exact.tsv), one row per case with the corrections
+  that explain it).
+* **Every other case** (704) differs by named corrections. The number of cases in which each
+  correction changed a result (one case can have several; the counts by correction and by
+  combination are in [`default_vs_exact_summary.tsv`](results/default_vs_exact_summary.tsv)):
+
+| Correction | Cases |
+|---|---:|
+| 4, H1 and H2 of the rows with `unconditioned` in data set 1 | 685 |
+| 7, values of exactly 1 kept as values | 83 |
+| 11, failures reported with a message and a status | 75 |
+| 16, option ranges said | 35 |
+| 8, header | 18 |
+| 2, `.cojo` reference alleles | 7 |
+| 9, folder mode | 7 |
+
+* **Each correction on its own.** [`tests/default_cases.tsv`](../tests/default_cases.tsv) has, for
+  each correction, one case in which it changes a result and one in which it does not, against
+  files that were reviewed by hand (`tests/expected_default/`; `PWCOCO_DEFAULT_BLESS=1` rewrites
+  them, to be reviewed again). `tests/default.rs` also checks which files differ from `--exact`
+  and which Notes are written.
+
+**Repeat:** `cargo test --release default`.
+
+## The batch
+
+`tests/batch.rs` runs nine shapes of batch: one data set against many, many against one, many
+against many, a table with options per row, two panels, a list cell and an `@file` cell, and
+four tables that leave columns out (no `sum_stats1`, no `sum_stats2`, no files at all, options
+only on the command line): an absent column or an empty cell takes the command line's value;
+and files followed by a list for the same data set (`--sum_stats2 A B --sum_stats2_list L`), which adds to them.
+Each is run in both modes at 1, 2 and 8 threads, and the files of the batch must be, byte for byte,
+those of the two-file runs of its pairs run one after the other: 31 pairs by 2 modes by 3 thread
+counts, 186 pair comparisons ([`batch_vs_twofile.tsv`](results/batch_vs_twofile.tsv), one row each). It also tests the failure paths (exit status, message, files
+left), a killed batch, a clash of two jobs that would write different contents to one file, and
+that memory follows the jobs in progress and not the size of the batch. The batch on the public
+sets is above.
+
+**Repeat:** `cargo test --release batch`.
+
+## The platforms
+
+Linux on x86-64 is the reference platform: the original was run there, all comparisons above were
+made there, and the release binary is built there.
+
+* **What was run elsewhere.** Nothing of this repository is run on Linux arm64, macOS or Windows by
+  a workflow, and no result from there is stored. The code is checked to compile for Linux arm64,
+  macOS on Apple silicon and Windows x86-64 (`cargo check --release --tests --target ...`, as
+  [AGENTS.md](../AGENTS.md) asks before a push). That finds code that does not compile there and
+  runs none of it. It is weaker than running the tests there. Last check: 2026-12-15, on Linux
+  x86-64, with rustc 1.99.1 (58cf8f9c3 2026-10-13) and cargo 1.99.1 (the toolchain of
+  `rust-toolchain.toml`), source of commit 47e19d0 (the source files are unchanged since):
+
+  | Target | Command (after `rustup target add TARGET`) | Result |
+  |---|---|---|
+  | `aarch64-unknown-linux-gnu` | `cargo check --release --tests --target aarch64-unknown-linux-gnu` | compiles |
+  | `aarch64-apple-darwin` | `cargo check --release --tests --target aarch64-apple-darwin` | compiles |
+  | `x86_64-pc-windows-msvc` | `cargo check --release --tests --target x86_64-pc-windows-msvc` | compiles |
+* **What the results rest on.** The number formatting and parsing, glibc's mathematical functions
+  (`exp`, `log`, `pow`), Eigen's reductions and DCDFLIB's chi-square come from
+  [fast_core](https://github.com/fast-genetics/fast_core) 0.25.0, whose routines are tested on
+  Linux x86-64 and arm64, macOS arm64 and Windows before each of its releases, each against its own
+  answer key. The routines are written to give the same bits on every platform.
+* **Paths on Windows.** The original has no Windows build. The port treats `\` and `/` as
+  separators and a drive letter or UNC prefix as an absolute path (`util::filename_on`,
+  `parent_on`, `is_absolute_on`), tested on Linux for both rules; on Linux and macOS nothing
+  changes.
+* **On your machine.** `pwcoco_fast selftest` and `cargo test --release` check a build where it is
+  made.
+
+## The result tables
+
+In [`results/`](results), written by the tests and scripts, not typed, all with the source files of
+commit 47e19d0 on 2026-12-15:
+
+| File | Rows | Written by |
+|---|---|---|
+| [`golden_exact.tsv`](results/golden_exact.tsv) | every key and member case: identical, or stop with the reason of `tests/exact_stops.tsv` | `PWCOCO_RESULTS_DIR=docs/results cargo test --release --test golden golden` |
+| [`default_vs_exact.tsv`](results/default_vs_exact.tsv), [`default_vs_exact_summary.tsv`](results/default_vs_exact_summary.tsv) | the 818 cases `--exact` reproduces: identical, or the corrections that explain the difference; counts by correction and by combination | the same, test `default_vs_exact` |
+| [`batch_vs_twofile.tsv`](results/batch_vs_twofile.tsv) | the 186 pair comparisons of the batch: mode, threads, shape, pair | `PWCOCO_RESULTS_DIR=docs/results cargo test --release --test batch batch_equals_two_file_runs` |
+| [`campaign_pairs.tsv`](results/campaign_pairs.tsv), [`campaign_sets.tsv`](results/campaign_sets.tsv) | each campaign case, `--exact` two-file run against build A's manifest | `validation/public/compare_port.py --run BIN --table` |
+| [`campaign_sets_batch.tsv`](results/campaign_sets_batch.tsv) | each pair of the 10 sets as batches, both modes, 1 and 8 threads | `validation/public/batch_sets.py --pairs-out` |
+| [`campaign_readme_members.tsv`](results/campaign_readme_members.tsv) | the 110 README-build runs of the campaign against `--exact --exact-members` | `validation/public/readme_port.py` |
+| [`campaign_readme_earlier.tsv`](results/campaign_readme_earlier.tsv) | the 218 earlier runs of the original against `--exact --exact-members` (the first setting they match) | the port run on each run's case and compared with its files in the same way; those runs' files are not in this repository, only their settings in `readme_vs_a.tsv` |
+
+## Held-out review
+
+On 15 December 2026 the port (written by Claude Opus 5.5) was reviewed by Claude Sonnet 5.5, both in
+Claude Code: a fresh agent that had only a brief, the original's source and documentation, the
+part of [AGENTS.md](../AGENTS.md) for users and the recipe of the original's image. It made its set
+of calls and the original's expected output before the tool was run, and the SHA-256 of its
+manifest (`85251c29…43e8`) was posted in fast-genetics/skills#96 first. The whole set, its scripts
+and the summaries of both runs are in
+[`validation/heldout/2026-12-15/`](../validation/heldout/2026-12-15/) (`NOTE.md` says what was
+left out).
+
+**The set.** 932 calls: 845 two-file, 17 folder mode, 70 batch (66 with 398 pairs in all, 4 that
+must be refused), on 7 simulated cohorts, 68 hand-made (many damaged) summary-statistics files, 27
+damaged or odd panels and public data (1000 Genomes EUR panels, GWAS Catalog and eQTL Catalogue
+files of 11 loci). The expected output is build A's, each run made twice. 24 calls were taken out
+before the hash: 21 where the original did not finish in 150 s, and 3 by the reviewer's mistake
+(two log names its normaliser missed, one command whose last option took the appended `--threads`).
+Overlap with the development key: no input data in common (four empty files match); 400 of the 845
+two-file calls use an option list that the key also has, on other data.
+
+**First run** (binary `808c2e80…`, commit 47e19d0):
+
+* `--exact`: 854 identical, 70 stops where the original crashes, 8 differing. Two were defects: a
+  repeated `--sum_stats1` ran a batch where the original keeps the last value (c0757), and a batch
+  table without a `sum_stats1` column was refused, against [AGENTS.md](../AGENTS.md) (c0941). Four
+  were damaged panels (c0657, c0676, c0677, c0697) where the tool stopped at a zero pivot and the
+  original exits 0: valgrind shows the original reading an uninitialised value there, so the stop
+  was right. Two (c0942, c0943, a dataset that cannot be read in a batch) were the reviewer's rule:
+  the tool exits 1 as documented. The batch calls gave the same files at 1 and 8 threads.
+* Default mode: no result file differs without a named correction. Of the 582 calls whose result
+  files differ from the original's, 579 give the original's files with the corrections their Notes
+  name switched off (`--no-fix`); 2 (c0666, c0668, a panel of chromosome X) need correction 11 too,
+  whose Note comes with the error that ends the run once the others are off; 1 is the repeated
+  option. 36 calls differ in the log only:
+  the thread count it echoes (33) and the spelling "statistics" (3).
+
+**Findings and what became of them** (all fixed at the cause, in the commit after the first run):
+
+| | finding | now |
+|---|---|---|
+| F1 | a batch table needed `sum_stats1` and `sum_stats2` columns | an absent column, or an empty cell, takes the command line's value in both modes; absent in both places is an error; four table shapes compared with two-file runs |
+| F2 | a repeated `--sum_stats1`/`--sum_stats2` became a batch | `--exact` keeps the last value of every option, as the original; the default mode refuses any repeated option that takes a value and says how to give several files; 29 key cases |
+| F3 | the README said glibc 2.17, true only of the release build | the README says what `objdump -T` shows for the manylinux2014 build (`GLIBC_2.16`) |
+| F4 | the zero-pivot stops had no case and no row here | 17 key cases of damaged panels, 10 of them stops with valgrind's evidence ([above](#what---exact-stops-on-and-why), [`PWCOCO_NOTES.md`](PWCOCO_NOTES.md)); the default mode refuses such panels before writing anything |
+| F5 | `default_vs_exact` turned off corrections no Note named | it turns off exactly the corrections the Notes name; [CORRECTIONS.md](CORRECTIONS.md) says what is compared |
+| F6 | member cases `same_as` another setting were compared with the port's own output | resolved to the original's stored output (693); the 27 of build A's flag settings counted apart |
+| F7 | the key test did not fail on a case without a key entry | it fails on that, on an unused key entry and on a bad data file |
+
+The failing calls and a seeded sample of the classes the key lacked are now key cases (`rv_` in
+`tests/cases.tsv`, made by the original through `tests/make_golden.py`).
+
+**Second run** (binary `ac5bb446…`, commit 1db9453), the same set unchanged: `--exact` 856
+identical and 70 stops; the 6 others are the reviewer's own rules (the 4 damaged panels and the 2
+batch calls above). Default mode: no result file differs without a Note.
+
+**Run it again.** In the original's image (`container/original/pwcoco_1.1.1.def`), from
+`validation/heldout/2026-12-15/`: `python3 scripts/prep.py OUT DATA` (DATA: the public files named
+in its `README.md`), `python3 scripts/plan.py OUT/in OUT/plan`, `HELD_ROOT=OUT HELD_DATA=DATA
+python3 scripts/run_stage.py main` (and `again`, `o2`, `threads`, `readme`), `HELD_ROOT=OUT
+HELD_DATA=DATA python3 scripts/assemble.py OUT OUT/manifest`; the SHA-256 of `manifest.json` must be
+the one above. Then `HELD_ROOT=OUT HELD_DATA=DATA PW_SRC=BINARY PW_SHA=ITS_SHA256 OUT=RESULTS bash
+scripts/phase2.sh`.
+
+## What is not tested
+
+* Anything run on the other three platforms (above).
+* Data other than the 1000 Genomes European panels and the summary statistics above, apart from
+  the synthetic cases.
+* Runs of the original's folder mode beyond the first pair (undefined in the original), and the
+  original's Python interface and Windows builds, which are not ported.
+* The original's own behaviour on other C++ libraries, compilers or CPUs than the pinned ones.
+  The answer key is that of g++ 13.3.0 and glibc 2.39 (see the first section), on x86-64.

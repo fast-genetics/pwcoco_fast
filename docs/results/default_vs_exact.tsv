@@ -1,0 +1,819 @@
+case	result	corrections
+al_flip_a_b_differ_outcond	differs	2,4
+al_flip_a_outcond	differs	2,4
+al_flip_all_a	differs	4
+al_flip_all_b	differs	4
+al_flip_all_both	differs	4
+al_flip_b_outcond	differs	2,4
+al_flip_leads_a	differs	4
+al_flip_leads_b	differs	4
+al_flip_leads_both	differs	4
+al_flip_some_a	differs	4
+al_flip_some_b	differs	4
+al_flip_some_both	differs	4
+al_indel	differs	4
+al_mismatch	differs	2,4
+al_mismatch_one	differs	2,4
+al_missing_a2	differs	4
+al_multi	differs	4
+al_numeric	differs	4
+al_same	differs	4
+al_strand_flip	differs	2,4
+al_swap_no_beta	differs	2,4
+coll_no_failure_panel	differs	4
+coll_t0_tcoll_c0.5	differs	4
+coll_t0_tcoll_c0.9	differs	4
+coll_t0_tcoll_c0.99	differs	4
+coll_t2a_x_t2b_x_c0.1	differs	4
+coll_t2a_x_t2b_x_c0.5	differs	4
+coll_t2a_x_t2b_x_c0.8	differs	4
+coll_t2a_x_t2b_x_c0.9	differs	4
+coll_t2a_x_t2b_x_c0.95	differs	4
+coll_t2a_x_t2b_x_c0.99	differs	4
+coll_t2a_x_tcoll_x_c0.1	differs	4
+coll_t2a_x_tcoll_x_c0.5	differs	4
+coll_t2a_x_tcoll_x_c0.8	differs	4
+coll_t2a_x_tcoll_x_c0.9	differs	4
+coll_t2a_x_tcoll_x_c0.95	differs	4
+coll_t2a_x_tcoll_x_c0.99	differs	4
+coll_tcoll2_x_tcoll_x_c0.1	differs	4
+coll_tcoll2_x_tcoll_x_c0.5	differs	4
+coll_tcoll2_x_tcoll_x_c0.8	differs	4
+coll_tcoll2_x_tcoll_x_c0.9	differs	4
+coll_tcoll2_x_tcoll_x_c0.95	differs	4
+coll_tcoll2_x_tcoll_x_c0.99	differs	4
+coll_tcoll_t0_c0.5	identical	
+coll_tcoll_t0_c0.9	identical	
+coll_tcoll_t0_c0.99	identical	
+coll_tcoll_x_t2b_x_c0.1	differs	4
+coll_tcoll_x_t2b_x_c0.5	differs	4
+coll_tcoll_x_t2b_x_c0.8	differs	4
+coll_tcoll_x_t2b_x_c0.9	differs	4
+coll_tcoll_x_t2b_x_c0.95	differs	4
+coll_tcoll_x_t2b_x_c0.99	differs	4
+coll_tcoll_x_tcoll_x_c0.1	differs	4
+coll_tcoll_x_tcoll_x_c0.5	differs	4
+coll_tcoll_x_tcoll_x_c0.8	differs	4
+coll_tcoll_x_tcoll_x_c0.9	differs	4
+coll_tcoll_x_tcoll_x_c0.95	differs	4
+coll_tcoll_x_tcoll_x_c0.99	differs	4
+combo_00	differs	4,11
+combo_01	differs	4
+combo_02	differs	4
+combo_03	differs	4
+combo_04	differs	4
+combo_05	differs	4,11
+combo_06	differs	4,11
+combo_07	differs	4,11
+combo_08	differs	4
+combo_09	differs	4
+combo_10	differs	4
+combo_11	identical	
+combo_12	differs	4
+combo_13	differs	4
+combo_14	identical	
+combo_15	identical	
+combo_16	identical	
+combo_17	identical	
+combo_18	differs	4
+combo_19	differs	4
+combo_20	differs	4
+combo_21	differs	4,11
+combo_22	differs	4
+combo_23	differs	4
+combo_24	differs	4
+combo_25	differs	4
+combo_26	differs	4
+combo_27	differs	4
+combo_28	differs	4
+combo_29	differs	4
+combo_30	differs	4
+combo_31	differs	4
+combo_32	differs	4
+combo_33	differs	4
+combo_34	differs	4
+combo_35	differs	4
+combo_36	identical	
+combo_37	differs	4
+combo_38	differs	4
+combo_39	differs	4
+combo_everything	differs	4
+f_bfile_5chars	differs	11
+f_bfile_is_bed_file	identical	
+f_bfile_nothing	differs	11
+f_bfile_nothing_early	identical	
+f_chr_big	differs	4,16
+f_chr_not_in_panel	identical	
+f_equals_form	identical	
+f_help	identical	
+f_help_run	differs	4
+f_init_h4_inf	differs	4,11
+f_init_h4_nan	differs	4,11
+f_ld_window_big	differs	4,11
+f_log_unwritable	differs	4
+f_maf_inf	identical	
+f_maf_nan	differs	4,11
+f_maf_removes_all	identical	
+f_n1_inf	differs	16
+f_n1_nan	differs	11
+f_no_args	identical	
+f_no_bfile	identical	
+f_no_signal_in_both_default	identical	
+f_no_snps_matching_panel	identical	
+f_no_ss	identical	
+f_no_ss1	identical	
+f_no_ss2	identical	
+f_nothing_common_between	identical	
+f_out_is_dir	differs	4
+f_out_unwritable	identical	
+f_positional	identical	
+f_single_dash	identical	
+f_ss1_dir_ss2_missing	identical	
+f_ss1_is_dir	identical	
+f_ss1_missing	identical	
+f_ss1_ss2_swapped_with_bfile	identical	
+f_ss2_is_dir	identical	
+f_ss2_missing	identical	
+f_ss_both_missing	identical	
+f_ss_unreadable_dir_mix	identical	
+f_threads_big	differs	4,11
+f_top_snp_inf	differs	4,16
+f_top_snp_nan	differs	4,11
+f_unknown_flag	differs	4,11
+f_unknown_option	differs	4,11
+f_version	identical	
+f_version_run	differs	4
+fold_1x1	differs	4,9
+fold_1x1_outcond	differs	4,9
+fold_1x1_pairwise	differs	4,9
+fold_append	differs	4,9
+fold_empty_a	identical	
+fold_empty_b	identical	
+fold_panel_missing_files	identical	
+fold_panel_trunc	differs	4,9,11
+fold_same_names	differs	4,9
+fold_same_names_pairwise	differs	4,9
+fold_ss1_dir_ss2_file	identical	
+fold_ss1_file_ss2_dir	identical	
+fq_all_half	differs	4
+fq_all_half_a	differs	4
+fq_rare	differs	4
+fq_shift_a_default	differs	4
+fq_shift_a_thr0.1	differs	4
+fq_shift_a_thr0.19	differs	4
+fq_shift_a_thr0.2	differs	4
+fq_shift_a_thr0.3	differs	4
+fq_shift_a_thr1	differs	4
+fq_shift_b_default	differs	4
+fq_shift_b_thr0.1	differs	4
+fq_shift_b_thr0.19	differs	4
+fq_shift_b_thr0.2	differs	4
+fq_shift_b_thr0.3	differs	4
+fq_shift_b_thr1	differs	4
+fq_shift_leads_b_default	differs	4
+fq_shift_leads_b_verbose	differs	4
+fq_shift_many_a_default	differs	4
+fq_shift_many_a_thr0.1	differs	4
+fq_shift_many_a_thr0.19	differs	4
+fq_shift_many_a_thr0.2	differs	4
+fq_shift_many_a_thr0.3	differs	4
+fq_shift_many_a_thr1	differs	4
+fq_shift_many_b_default	differs	4
+fq_shift_many_b_thr0.1	differs	4
+fq_shift_many_b_thr0.19	differs	4
+fq_shift_many_b_thr0.2	differs	4
+fq_shift_many_b_thr0.3	differs	4
+fq_shift_many_b_thr1	differs	4
+inp_dup_first_wins_b	differs	4
+inp_dup_lead_dup_a1_b	differs	4
+inp_dup_rows_other_a	differs	4
+inp_dup_rows_other_b	differs	4
+inp_dup_rows_same_b	differs	4
+inp_eight_a_nine_b	differs	4
+inp_fmt_6cols_a	differs	4,7,8,11
+inp_fmt_6cols_b	differs	7,8,11
+inp_fmt_7cols_a	differs	4,7,8,11
+inp_fmt_7cols_b	differs	7,8,11
+inp_fmt_blank_end_a	differs	4
+inp_fmt_blank_end_b	differs	4
+inp_fmt_blank_mid_a	differs	4
+inp_fmt_blank_mid_b	differs	4
+inp_fmt_blank_spaces_line_a	differs	4,7,8
+inp_fmt_blank_spaces_line_b	differs	4,7,8
+inp_fmt_comma_a	differs	4
+inp_fmt_comma_b	differs	4
+inp_fmt_crlf_a	differs	4
+inp_fmt_crlf_b	differs	4
+inp_fmt_extra_cols_a	differs	4,8
+inp_fmt_extra_cols_b	differs	4,8
+inp_fmt_header_lower_a	differs	4
+inp_fmt_header_lower_b	differs	4
+inp_fmt_header_mid_a	differs	4,8
+inp_fmt_header_mid_b	differs	4,8
+inp_fmt_header_other_a	differs	4
+inp_fmt_header_other_b	differs	4
+inp_fmt_header_snp_elsewhere_a	differs	4
+inp_fmt_header_snp_elsewhere_b	differs	4
+inp_fmt_header_twice_a	differs	4,8
+inp_fmt_header_twice_b	differs	4,8
+inp_fmt_long_names_a	differs	4
+inp_fmt_long_names_b	differs	4
+inp_fmt_mixed_a	differs	4,7,8
+inp_fmt_mixed_b	differs	4,7,8
+inp_fmt_nine_cols_all_a	differs	4
+inp_fmt_nine_cols_all_b	differs	4
+inp_fmt_nine_cols_gtn_a	differs	4
+inp_fmt_nine_cols_gtn_b	differs	4
+inp_fmt_nine_cols_some_a	differs	4,8
+inp_fmt_nine_cols_some_b	differs	4,8
+inp_fmt_nine_cols_zero_a	differs	4
+inp_fmt_nine_cols_zero_b	differs	4
+inp_fmt_no_delim_line_a	differs	4,7
+inp_fmt_no_delim_line_b	differs	4,7
+inp_fmt_no_final_newline_a	differs	4
+inp_fmt_no_final_newline_b	differs	4
+inp_fmt_noheader_a	differs	4,8
+inp_fmt_noheader_b	differs	4,8
+inp_fmt_one_col_a	identical	
+inp_fmt_one_col_b	identical	
+inp_fmt_one_row_a	differs	4
+inp_fmt_one_row_b	identical	
+inp_fmt_sci_notation_a	differs	4
+inp_fmt_sci_notation_b	differs	4
+inp_fmt_semicolon_a	identical	
+inp_fmt_semicolon_b	identical	
+inp_fmt_space_a	differs	4
+inp_fmt_space_b	differs	4
+inp_fmt_trailing_tab_a	differs	4
+inp_fmt_trailing_tab_b	differs	4
+inp_fmt_two_rows_a	differs	4
+inp_fmt_two_rows_b	differs	4
+inp_fmt_upper_alleles_mixed_a	differs	4
+inp_fmt_upper_alleles_mixed_b	differs	4
+inp_fmt_utf8_bom_a	differs	4
+inp_fmt_utf8_bom_b	differs	4
+inp_in_A1_dot_a	differs	4
+inp_in_A1_dot_b	differs	4
+inp_in_A1_empty_b	differs	4
+inp_in_A1_na_a	differs	4
+inp_in_A1_na_b	differs	4
+inp_in_A2_dot_b	differs	4
+inp_in_A2_empty_b	differs	4
+inp_in_A2_na_b	differs	4
+inp_in_SNP_dot_b	differs	4,7
+inp_in_SNP_empty_b	differs	4,7
+inp_in_SNP_na_b	differs	4,7
+inp_in_beta_dot_b	differs	4,7
+inp_in_beta_empty_b	differs	4,7
+inp_in_beta_na_b	differs	4,7
+inp_in_freq_dot_b	differs	4,7
+inp_in_freq_empty_b	differs	4,7
+inp_in_freq_na_b	differs	4,7
+inp_in_n_dot_b	differs	4,7
+inp_in_n_empty_a	differs	4,7
+inp_in_n_empty_b	differs	4,7
+inp_in_n_na_b	differs	4,7
+inp_in_p_dot_b	differs	4
+inp_in_p_empty_b	differs	4
+inp_in_p_na_b	differs	4
+inp_in_se_dot_a	differs	4,7
+inp_in_se_dot_b	differs	4,7
+inp_in_se_empty_b	differs	4,7
+inp_in_se_na_a	differs	4,7
+inp_in_se_na_b	differs	4,7
+inp_n1_in_file_and_cmd	differs	4
+inp_nine_a_eight_b	differs	4
+inp_nine_both_ncases	differs	4
+inp_nine_both_nn	differs	4
+inp_nine_gtn	differs	4
+inp_nine_n1_case_zero	differs	4
+inp_nm_a_sub_b	differs	4
+inp_nm_b_sub_a	differs	4
+inp_nm_b_sub_b	differs	4
+inp_nm_case_a	identical	
+inp_nm_case_b	identical	
+inp_nm_extra_not_in_panel_b	differs	4
+inp_nm_few_common_a	differs	4
+inp_nm_few_common_b	differs	4
+inp_nm_half_missing_b	differs	4
+inp_nm_in_both_equal_b	differs	4
+inp_nm_none_common_b	identical	
+inp_nm_numeric_b	identical	
+inp_nm_one_common_a	differs	4
+inp_nm_one_common_b	identical	
+inp_nm_prefix_changed_b	identical	
+inp_nm_sorted_random_a	differs	4
+inp_nm_sorted_random_b	differs	4
+inp_nm_sorted_reverse_a	differs	4
+inp_nm_sorted_reverse_b	differs	4
+inp_nm_space_in_name_b	differs	4
+inp_num_beta_big400_a	differs	4,7
+inp_num_beta_big400_b	differs	4,7
+inp_num_beta_d_a	differs	4,7
+inp_num_beta_d_b	differs	4,7
+inp_num_beta_dotonly_b	differs	4
+inp_num_beta_e400_b	differs	4,7
+inp_num_beta_minus_a	differs	4,7
+inp_num_beta_minus_b	differs	4,7
+inp_num_beta_nan_b	differs	4,7
+inp_num_beta_neg0_b	differs	4
+inp_num_beta_ok_b	differs	4
+inp_num_beta_plus_b	differs	4
+inp_num_beta_sp_b	differs	4
+inp_num_beta_trail_b	differs	4,7
+inp_num_freq_big400_a	differs	4,7
+inp_num_freq_big400_b	differs	4,7
+inp_num_freq_d_a	differs	4,7
+inp_num_freq_d_b	differs	4,7
+inp_num_freq_dotonly_b	identical	
+inp_num_freq_e400_b	differs	4,7
+inp_num_freq_hex_a	differs	4,7
+inp_num_freq_hex_b	differs	4,7
+inp_num_freq_inf_b	differs	4,7
+inp_num_freq_minus_a	differs	4,7
+inp_num_freq_minus_b	differs	4,7
+inp_num_freq_nan_b	differs	4,7
+inp_num_freq_neg0_b	identical	
+inp_num_freq_ok_b	differs	4
+inp_num_freq_plus_b	differs	4
+inp_num_freq_sp_b	differs	4
+inp_num_freq_trail_b	differs	4,7
+inp_num_n_big400_b	differs	4,7
+inp_num_n_d_b	differs	4,7
+inp_num_n_dotonly_a	differs	4
+inp_num_n_dotonly_b	differs	4
+inp_num_n_e400_a	differs	4,7
+inp_num_n_e400_b	differs	4,7
+inp_num_n_hex_b	differs	4,7
+inp_num_n_inf_b	differs	4,7
+inp_num_n_minus_b	differs	4,7
+inp_num_n_nan_b	differs	4,7
+inp_num_n_neg0_b	differs	4
+inp_num_n_ok_b	differs	4
+inp_num_n_plus_b	identical	
+inp_num_n_sp_b	identical	
+inp_num_n_trail_a	differs	4,7
+inp_num_n_trail_b	differs	4,7
+inp_num_se_big400_b	differs	4,7
+inp_num_se_d_b	differs	4,7
+inp_num_se_dotonly_b	differs	4
+inp_num_se_e400_b	differs	4,7
+inp_num_se_hex_b	differs	4,7
+inp_num_se_inf_a	differs	4,7
+inp_num_se_inf_b	differs	4,7
+inp_num_se_minus_b	differs	4,7
+inp_num_se_nan_a	differs	4,7
+inp_num_se_nan_b	differs	4,7
+inp_num_se_neg0_a	differs	4
+inp_num_se_neg0_b	differs	4
+inp_num_se_ok_a	differs	4
+inp_num_se_ok_b	differs	4
+inp_num_se_plus_a	differs	4
+inp_num_se_plus_b	differs	4
+inp_num_se_sp_a	differs	4
+inp_num_se_sp_b	differs	4
+inp_num_se_trail_b	differs	4,7
+inp_one_row_both	identical	
+inp_p_all_zero_b	differs	4
+inp_p_empty_col_a	differs	4
+inp_p_empty_col_b	differs	4
+inp_p_wrong_b	differs	4
+inp_same_file	differs	4
+inp_same_file_default	identical	
+inp_two_rows_a	differs	4
+inp_two_rows_both	differs	4
+inp_val_beta0_a	differs	4
+inp_val_beta0_b	differs	4
+inp_val_beta1_a	differs	4,7
+inp_val_beta1_b	differs	4,7
+inp_val_beta1_float_a	differs	4,7
+inp_val_beta1_float_b	differs	4,7
+inp_val_betaneg_huge_a	differs	4
+inp_val_betaneg_huge_b	differs	4
+inp_val_freq0_a	differs	4
+inp_val_freq0_b	identical	
+inp_val_freq1_a	differs	4
+inp_val_freq1_b	differs	4
+inp_val_freq_gt1_a	identical	
+inp_val_freq_gt1_b	identical	
+inp_val_freq_neg_a	identical	
+inp_val_freq_neg_b	identical	
+inp_val_hugez4_a	differs	4
+inp_val_hugez4_a_a	differs	4
+inp_val_hugez4_a_b	differs	4
+inp_val_hugez4_b	differs	4
+inp_val_hugez_a	differs	4
+inp_val_hugez_b	differs	4
+inp_val_lower_a	differs	4
+inp_val_lower_b	differs	4
+inp_val_n0_a	differs	4
+inp_val_n0_b	differs	4
+inp_val_n1_a	differs	4
+inp_val_n1_b	differs	4
+inp_val_n2_a	differs	4
+inp_val_n2_b	differs	4
+inp_val_nfloat_a	differs	4
+inp_val_nfloat_b	differs	4
+inp_val_nneg_a	identical	
+inp_val_nneg_b	identical	
+inp_val_nvary_a	differs	4
+inp_val_nvary_b	differs	4
+inp_val_p0_a	differs	4
+inp_val_p0_b	differs	4
+inp_val_pbad_a	differs	4
+inp_val_pbad_b	differs	4
+inp_val_se0_a	differs	4
+inp_val_se0_b	differs	4
+inp_val_se1_a	differs	4,7
+inp_val_se1_b	differs	4,7
+inp_val_senegative_a	differs	4
+inp_val_senegative_b	differs	4
+inp_val_sensmall_a	differs	4
+inp_val_sensmall_b	differs	4
+inp_val_tinyz_a	differs	4
+inp_val_tinyz_b	identical	
+maf_edge_0.099	differs	4
+maf_edge_0.0999	differs	4
+maf_edge_0.1	differs	4
+maf_edge_0.101	differs	4
+maf_edge_0.9	identical	
+opt_arg_order_1	differs	4
+opt_bfile_dot_slash	differs	4
+opt_bfile_ends_bed	differs	11
+opt_bfile_suffix	differs	11
+opt_chr0	differs	4,16
+opt_chr1	differs	4
+opt_chr2	identical	
+opt_chr23	identical	
+opt_chr24	identical	
+opt_chr_big	identical	
+opt_chr_neg	differs	16
+opt_coll_-2	differs	4,16
+opt_coll_0	differs	4,16
+opt_coll_0.01	differs	4
+opt_coll_0.1	differs	4
+opt_coll_0.3	differs	4
+opt_coll_0.5	differs	4
+opt_coll_0.7	differs	4
+opt_coll_0.9	differs	4
+opt_coll_0.99	differs	4
+opt_coll_0.995	differs	4,16
+opt_coll_1	differs	4,16
+opt_coll_1.5	differs	4,16
+opt_condssize	differs	4
+opt_defaults_only	differs	4
+opt_freqthr_0.05	differs	4
+opt_freqthr_0.2	differs	4
+opt_freqthr_0.5	differs	4
+opt_freqthr_1	differs	4
+opt_freqthr_1.5	differs	4,16
+opt_inith4_-5	identical	
+opt_inith4_0	identical	
+opt_inith4_10	differs	4
+opt_inith4_100	differs	4
+opt_inith4_150	differs	4,16
+opt_inith4_1e-3	differs	4
+opt_inith4_50	differs	4
+opt_inith4_80	differs	4
+opt_inith4_99	differs	4
+opt_ldwin_-3	differs	4,16
+opt_ldwin_0	differs	4
+opt_ldwin_1	differs	4
+opt_ldwin_10	differs	4
+opt_ldwin_100	differs	4
+opt_ldwin_10000	differs	4
+opt_ldwin_1e3	differs	4,11
+opt_ldwin_2.5	differs	4,11
+opt_ldwin_20	differs	4
+opt_ldwin_20000	differs	4,16
+opt_ldwin_5	differs	4
+opt_ldwin_50	differs	4
+opt_log_empty	differs	4
+opt_log_exists	differs	4
+opt_log_named	differs	4
+opt_log_nested	differs	4
+opt_maf_-1	differs	4,16
+opt_maf_0	differs	4
+opt_maf_0.01	differs	4
+opt_maf_0.05	differs	4
+opt_maf_0.0999	differs	4
+opt_maf_0.1	differs	4
+opt_maf_0.1001	differs	4
+opt_maf_0.125	differs	4
+opt_maf_0.15	differs	4
+opt_maf_0.2	differs	4
+opt_maf_0.3	differs	4
+opt_maf_0.4	differs	4
+opt_maf_0.5	identical	
+opt_maf_0.6	identical	
+opt_n1_-1	differs	4,16
+opt_n1_0	differs	4
+opt_n1_1	differs	4
+opt_n1_1000	differs	4
+opt_n1_10000	differs	4
+opt_n1_3000	differs	4
+opt_n1_n2	differs	4
+opt_n1case_0	differs	4
+opt_n1case_100	differs	4
+opt_n1case_n1	differs	4
+opt_n1case_neg	differs	4,16
+opt_n2_-1	differs	4,16
+opt_n2_0	differs	4
+opt_n2_1	identical	
+opt_n2_1000	differs	4
+opt_n2_10000	differs	4
+opt_n2_3000	differs	4
+opt_n2case_100	differs	4
+opt_n2case_n2	differs	4
+opt_ncase_all	differs	4
+opt_out_append	differs	4
+opt_out_append_early_stop	identical	
+opt_out_append_empty	differs	4
+opt_out_append_noheader	differs	4
+opt_out_empty	differs	4
+opt_out_included_exists	differs	4
+opt_out_named	differs	4
+opt_out_named_log_named	differs	4
+opt_out_nested	identical	
+opt_outcond	differs	4
+opt_pairwise	differs	4
+opt_pcut1_0.01	differs	4
+opt_pcut1_1e-12	differs	4
+opt_pcut1_1e-3	differs	4
+opt_pcut1_pcut2	differs	4
+opt_pcut1_then_pcut	differs	4
+opt_pcut2_0.01	differs	4
+opt_pcut2_1e-12	differs	4
+opt_pcut2_1e-3	differs	4
+opt_pcut2_pcut1	differs	4
+opt_pcut_-1	differs	16
+opt_pcut_0	differs	16
+opt_pcut_0.01	differs	4
+opt_pcut_0.05	differs	4
+opt_pcut_0.5	differs	4
+opt_pcut_1	differs	4
+opt_pcut_1e-10	differs	4
+opt_pcut_1e-100	identical	
+opt_pcut_1e-3	differs	4
+opt_pcut_1e-30	differs	4
+opt_pcut_1e-5	differs	4
+opt_pcut_5e-8	differs	4
+opt_pcut_then_pcut1	differs	4
+opt_pcut_twice	differs	4,11
+opt_phen_aliases	differs	4
+opt_pp_-1_-1_-1	differs	4,16
+opt_pp_0.5_0.5_0.5	differs	4
+opt_pp_0_0_0	differs	4,16
+opt_pp_1_1_1	differs	4
+opt_pp_1e-2_1e-2_1e-3	differs	4
+opt_pp_1e-3_1e-3_1e-4	differs	4
+opt_pp_1e-4_1e-4_1e-5	differs	4
+opt_pp_1e-4_1e-5_1e-6	differs	4
+opt_pp_1e-60_1e-60_1e-60	differs	4,16
+opt_pp_1e-6_1e-4_1e-4	differs	4
+opt_pp_2_2_2	differs	4,16
+opt_pve1_-1	differs	4,16
+opt_pve1_0	differs	4
+opt_pve1_0.5	differs	4
+opt_pve1_1	differs	4
+opt_pve1_100	differs	4
+opt_pve1_5	differs	4
+opt_pve2_-1	differs	4,16
+opt_pve2_0	differs	4
+opt_pve2_0.5	differs	4
+opt_pve2_1	differs	4
+opt_pve2_100	differs	4
+opt_pve2_5	differs	4
+opt_pve_and_file	differs	4
+opt_pve_both	differs	4
+opt_pvefile1	differs	4
+opt_pvefile2	differs	4
+opt_pvefile_both	differs	4
+opt_pvefile_cc	differs	4
+opt_pvefile_missing	identical	
+opt_pvefile_nan	differs	4,7
+opt_pvefile_odd	differs	4
+opt_pvefile_small	differs	4
+opt_repeat_maf	differs	4,11
+opt_top_-5	differs	4,16
+opt_top_0	differs	4,16
+opt_top_1	differs	4
+opt_top_10	differs	4
+opt_top_10000	differs	4
+opt_top_1e6	differs	4,16
+opt_top_2	differs	4
+opt_top_2.5	differs	4
+opt_top_3	differs	4
+opt_top_5	differs	4
+opt_verbose	differs	4
+opt_verbose_outcond	differs	4
+panel_chr2_chr1	differs	4
+panel_chr2_chr1_maf	differs	4
+panel_chr2_chr2	differs	4
+panel_chr2_chr23	identical	
+panel_chr2_chr24	identical	
+panel_chr2_pair	differs	4
+panel_chr2_pair_small_sig	differs	4
+panel_chrx_chr1	differs	4
+panel_chrx_chr1_maf	differs	4
+panel_chrx_chr2	identical	
+panel_chrx_chr23	differs	16
+panel_chrx_chr24	identical	
+panel_chrx_pair	differs	4,16
+panel_chrx_pair_small_sig	differs	4,16
+panel_crlf_pair	differs	4
+panel_crlf_pair_small_sig	differs	4
+panel_dupnames_pair	differs	4
+panel_dupnames_pair_small_sig	differs	4
+panel_famlong_pair	differs	4,11
+panel_famlong_pair_small_sig	differs	4,11
+panel_few_maf0	differs	4
+panel_few_pair	differs	4
+panel_few_pair_small_sig	differs	4
+panel_miss_maf0	differs	4
+panel_miss_pair	differs	4
+panel_miss_pair_small_sig	differs	4
+panel_mono_maf0	differs	4
+panel_mono_maf0_outcond_verbose	differs	4
+panel_mono_pair	differs	4
+panel_mono_pair_small_sig	differs	4
+panel_n3_pair	differs	4
+panel_n3_pair_small_sig	differs	4
+panel_spaces_pair	differs	4
+panel_spaces_pair_small_sig	differs	4
+panel_x_pair	differs	4
+panel_x_pair_small_sig	differs	4
+panelbad_badmagic	differs	4,11
+panelbad_badmagic_default_h4	identical	
+panelbad_bim5	differs	11
+panelbad_bim5_default_h4	identical	
+panelbad_bimbad	differs	4
+panelbad_bimbad_default_h4	identical	
+panelbad_bimnoallele_default_h4	identical	
+panelbad_crlf_maf0	differs	4
+panelbad_emptybed	differs	11
+panelbad_emptybed_default_h4	identical	
+panelbad_famshort	differs	4,11
+panelbad_famshort_default_h4	identical	
+panelbad_nobed_default_h4	identical	
+panelbad_nobim	differs	11
+panelbad_nobim_default_h4	identical	
+panelbad_nofam	differs	11
+panelbad_nofam_default_h4	identical	
+panelbad_nothere	differs	11
+panelbad_nothere_default_h4	identical	
+panelbad_trunc	differs	4,11
+panelbad_trunc_default_h4	identical	
+rv_pan_bim7	differs	11
+rv_pan_chr_prefix	differs	4,16
+rv_pan_complement	differs	4
+rv_pan_indel	differs	4
+rv_pan_lower	differs	4
+rv_pan_swapped	differs	4
+rv_rep_bfile_first_missing	differs	4,11
+rv_rep_bfile_last_missing	differs	11
+rv_rep_chr	differs	4,11
+rv_rep_collinear	differs	4,11
+rv_rep_coloc_pp	differs	4,11
+rv_rep_flags	differs	4
+rv_rep_freq_threshold	differs	4,11
+rv_rep_init_h4	differs	4,11
+rv_rep_ld_window	differs	4,11
+rv_rep_log	differs	4,11
+rv_rep_maf	differs	4,11
+rv_rep_n1	differs	4,11
+rv_rep_n1_case	differs	4,11
+rv_rep_n2	differs	4,11
+rv_rep_n2_case	differs	4,11
+rv_rep_out	differs	4,11
+rv_rep_p_cutoff	differs	4,11
+rv_rep_p_cutoff1	differs	4,11
+rv_rep_p_cutoff2	differs	4,11
+rv_rep_pairwise	differs	4
+rv_rep_phen1_file_alias	differs	4,11
+rv_rep_pve1	differs	4,11
+rv_rep_pve2	differs	4,11
+rv_rep_pve_file1	differs	4,11
+rv_rep_pve_file2	differs	4,11
+rv_rep_sum_stats1	differs	4,11
+rv_rep_sum_stats2	differs	4,11
+rv_rep_sum_stats2_several	differs	4,11
+rv_rep_threads	differs	4,11
+rv_rep_top_snp	differs	4,11
+rv_ss_cut_mid_a	differs	4,7
+rv_ss_cut_mid_b	differs	4,7
+rv_ss_huge_n_b	differs	4
+rv_ss_n_text_a	differs	4,7
+rv_ss_n_text_b	differs	4,7
+rv_ss_ninth_text_b	differs	4,7,11
+rv_ss_p_inconsistent_a	differs	4
+rv_ss_p_inconsistent_b	differs	4
+rv_ss_short_rows_a	differs	4,7
+rv_ss_short_rows_b	differs	4,7
+rv_zp_panel_famshort_maf0_outcond	differs	4,11
+rv_zp_panel_famshort_maf0_t2	differs	4,11
+rv_zp_panel_trunc_maf0_outcond	differs	4,11
+rv_zp_panel_trunc_maf0_t2	differs	4,11
+rv_zp_rv_bed_cut_quarter_maf0_outcond	differs	4,11
+rv_zp_rv_bed_one_short_maf0_outcond	differs	4,11
+rv_zp_rv_bed_one_short_maf0_t2	differs	4,11
+sig_t0_t0	identical	
+sig_t0_t0_default	identical	
+sig_t0_t1a	differs	4
+sig_t0_t1a_default	differs	4
+sig_t0_t3a	differs	4
+sig_t0_t3a_condssize	differs	4
+sig_t0_t3a_condssize_verbose	differs	4
+sig_t0_t3a_default	differs	4
+sig_t0_t3a_outcond	differs	4
+sig_t0_t3a_verbose	differs	4
+sig_t1a_t0	identical	
+sig_t1a_t0_default	identical	
+sig_t1a_t1b	differs	4
+sig_t1a_t1b_default	identical	
+sig_t1a_t1c	differs	4
+sig_t1a_t1c_condssize	differs	4
+sig_t1a_t1c_condssize_verbose	differs	4
+sig_t1a_t1c_default	differs	4
+sig_t1a_t1c_outcond	differs	4
+sig_t1a_t1c_verbose	differs	4
+sig_t1a_t3a	differs	4
+sig_t1a_t3a_default	differs	4
+sig_t1c_t1a	differs	4
+sig_t1c_t1a_default	differs	4
+sig_t2a_cc_t2a_cc	differs	4
+sig_t2a_cc_t2a_cc_default	identical	
+sig_t2a_cc_t2b	differs	4
+sig_t2a_cc_t2b_default	differs	4
+sig_t2a_t2b	differs	4
+sig_t2a_t2b_condssize	differs	4
+sig_t2a_t2b_condssize_verbose	differs	4
+sig_t2a_t2b_default	differs	4
+sig_t2a_t2b_outcond	differs	4
+sig_t2a_t2b_verbose	differs	4
+sig_t2a_t2c	differs	4
+sig_t2a_t2c_default	differs	4
+sig_t2a_t6a	differs	4
+sig_t2a_t6a_default	differs	4
+sig_t2a_thuge	differs	4
+sig_t2a_thuge_default	differs	4
+sig_t2b_t2a	differs	4
+sig_t2b_t2a_cc	differs	4
+sig_t2b_t2a_cc_default	differs	4
+sig_t2b_t2a_default	differs	4
+sig_t3a_t0	identical	
+sig_t3a_t0_condssize	identical	
+sig_t3a_t0_condssize_verbose	identical	
+sig_t3a_t0_default	identical	
+sig_t3a_t0_outcond	identical	
+sig_t3a_t0_verbose	identical	
+sig_t3a_t1a	differs	4
+sig_t3a_t1a_default	differs	4
+sig_t3a_t3a	differs	4
+sig_t3a_t3a_default	identical	
+sig_t3a_t3b	differs	4
+sig_t3a_t3b_condssize	differs	4
+sig_t3a_t3b_condssize_verbose	differs	4
+sig_t3a_t3b_default	differs	4
+sig_t3a_t3b_outcond	differs	4
+sig_t3a_t3b_topsnp1	differs	4
+sig_t3a_t3b_verbose	differs	4
+sig_t3b_t3a	differs	4
+sig_t3b_t3a_default	differs	4
+sig_t6a_t2a	differs	4
+sig_t6a_t2a_default	differs	4
+sig_t6a_t6b	differs	4
+sig_t6a_t6b_condssize	differs	4
+sig_t6a_t6b_condssize_verbose	differs	4
+sig_t6a_t6b_default	identical	
+sig_t6a_t6b_outcond	differs	4
+sig_t6a_t6b_pc1e-3	differs	4
+sig_t6a_t6b_pc1e12	differs	4
+sig_t6a_t6b_topsnp2	differs	4
+sig_t6a_t6b_topsnp5	differs	4
+sig_t6a_t6b_verbose	differs	4
+sig_t6b_t6a	differs	4
+sig_t6b_t6a_default	identical	
+sig_thuge_thuge	differs	4
+sig_thuge_thuge2	differs	4
+sig_thuge_thuge2_condssize	differs	4
+sig_thuge_thuge2_condssize_verbose	differs	4
+sig_thuge_thuge2_default	identical	
+sig_thuge_thuge2_outcond	differs	4
+sig_thuge_thuge2_verbose	differs	4
+sig_thuge_thuge_default	identical	
+sig_tweak_t2a	differs	4
+sig_tweak_t2a_default	differs	4
+sig_tweak_tweak	identical	
+sig_tweak_tweak_default	identical	
+threads_1	differs	4
+threads_16	differs	4
+threads_2	differs	4
+threads_3	differs	4
+threads_4	differs	4
+threads_8	differs	4
+threads_default_no_option	differs	4
+threads_odd_-1	differs	4,16
+threads_odd_0	differs	4,16
+threads_odd_1.5	differs	4,11
+threads_odd_1000	differs	4

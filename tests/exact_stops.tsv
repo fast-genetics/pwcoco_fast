@@ -1,0 +1,137 @@
+case	reason	file:line
+f_bfile_4chars	the original crashes (exit 134): --bfile shorter than 5 characters: std::string::substr throws std::out_of_range, uncaught	src/options.cpp:114
+f_bfile_empty	the original crashes (exit 134): --bfile shorter than 5 characters: std::string::substr throws std::out_of_range, uncaught	src/options.cpp:114
+f_bfile_last	the original crashes (exit 139): an option without its value: std::string is assigned from argv[argc], a null pointer (segmentation fault)	src/options.cpp:112-305
+f_bfile_short	the original crashes (exit 134): --bfile shorter than 5 characters: std::string::substr throws std::out_of_range, uncaught	src/options.cpp:114
+f_chr_empty	the original crashes (exit 134): std::stoi throws InvalidArgument on "", uncaught	src/options.cpp:202-287
+f_chr_inf	the original crashes (exit 134): std::stoi throws InvalidArgument on "inf", uncaught	src/options.cpp:202-287
+f_chr_nan	the original crashes (exit 134): std::stoi throws InvalidArgument on "nan", uncaught	src/options.cpp:202-287
+f_chr_text	the original crashes (exit 134): std::stoi throws InvalidArgument on "abc", uncaught	src/options.cpp:202-287
+f_collinear_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_collinear_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_coloc_pp_one	the original crashes (exit 134): an option without its value: std::string is constructed from argv[argc], a null pointer (std::logic_error, uncaught)	src/options.cpp:145-302
+f_coloc_pp_text	the original crashes (exit 134): std::stod throws InvalidArgument on "a", uncaught	src/options.cpp:145-302
+f_coloc_pp_two	the original crashes (exit 134): an option without its value: std::string is constructed from argv[argc], a null pointer (std::logic_error, uncaught)	src/options.cpp:145-302
+f_freq_threshold_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_freq_threshold_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_init_h4_big	the original crashes (exit 134): std::stod throws OutOfRange on "1e999", uncaught	src/options.cpp:145-302
+f_init_h4_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_init_h4_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_ld_window_empty	the original crashes (exit 134): std::stoi throws InvalidArgument on "", uncaught	src/options.cpp:202-287
+f_ld_window_inf	the original crashes (exit 134): std::stoi throws InvalidArgument on "inf", uncaught	src/options.cpp:202-287
+f_ld_window_nan	the original crashes (exit 134): std::stoi throws InvalidArgument on "nan", uncaught	src/options.cpp:202-287
+f_ld_window_text	the original crashes (exit 134): std::stoi throws InvalidArgument on "abc", uncaught	src/options.cpp:202-287
+f_log_last	the original crashes (exit 139): an option without its value: std::string is assigned from argv[argc], a null pointer (segmentation fault)	src/options.cpp:112-305
+f_maf_big	the original crashes (exit 134): std::stod throws OutOfRange on "1e999", uncaught	src/options.cpp:145-302
+f_maf_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_maf_last	the original crashes (exit 134): an option without its value: std::string is constructed from argv[argc], a null pointer (std::logic_error, uncaught)	src/options.cpp:145-302
+f_maf_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_n1_big	the original crashes (exit 134): std::stod throws OutOfRange on "1e999", uncaught	src/options.cpp:145-302
+f_n1_case_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_n1_case_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_n1_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_n1_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_n2_case_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_n2_case_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_n2_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_n2_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_out_last	the original crashes (exit 139): an option without its value: std::string is assigned from argv[argc], a null pointer (segmentation fault)	src/options.cpp:112-305
+f_p_cutoff1_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_p_cutoff1_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_p_cutoff2_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_p_cutoff2_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_p_cutoff_big	the original crashes (exit 134): std::stod throws OutOfRange on "1e999", uncaught	src/options.cpp:145-302
+f_p_cutoff_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_p_cutoff_inf	the original crashes (exit 139): every candidate failed the collinearity test (or none was left): min_element of an empty vector is dereferenced	src/conditional.cpp:480-481
+f_p_cutoff_nan	the original crashes (exit 139): every candidate failed the collinearity test (or none was left): min_element of an empty vector is dereferenced	src/conditional.cpp:480-481
+f_p_cutoff_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_pve1_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_pve1_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_pve2_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_pve2_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+f_pve_file_dir	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+f_ss1_last	the original crashes (exit 139): an option without its value: std::string is assigned from argv[argc], a null pointer (segmentation fault)	src/options.cpp:112-305
+f_ss_dot	the original crashes (exit 139): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+f_threads_empty	the original crashes (exit 134): std::stoi throws InvalidArgument on "", uncaught	src/options.cpp:202-287
+f_threads_inf	the original crashes (exit 134): std::stoi throws InvalidArgument on "inf", uncaught	src/options.cpp:202-287
+f_threads_nan	the original crashes (exit 134): std::stoi throws InvalidArgument on "nan", uncaught	src/options.cpp:202-287
+f_threads_text	the original crashes (exit 134): std::stoi throws InvalidArgument on "abc", uncaught	src/options.cpp:202-287
+f_top_snp_big	the original crashes (exit 134): std::stod throws OutOfRange on "1e999", uncaught	src/options.cpp:145-302
+f_top_snp_empty	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught	src/options.cpp:145-302
+f_top_snp_text	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught	src/options.cpp:145-302
+fold_2x3	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+fold_2x3_condssize	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+fold_2x3_maf	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+fold_2x3_outcond	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+fold_2x3_pairwise	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+fold_bad_file_b	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+fold_chr	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+fold_early_pairwise_default	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+fold_early_stop_mixed	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+fold_early_stop_mixed_default	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+fold_same_folder	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+fold_same_folder_pairwise	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+fold_sub	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+fold_sub_pairwise	the original crashes (exit 139): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel	src/data.cpp:499 (reset_vectors, data.cpp:608-618)
+fq_shift_a_thr0	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced	src/conditional.cpp:224-226
+fq_shift_b_thr0	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced	src/conditional.cpp:224-226
+fq_shift_many_a_thr0	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced	src/conditional.cpp:224-226
+fq_shift_many_b_thr0	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced	src/conditional.cpp:224-226
+inp_empty_both	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_4cols_a	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_4cols_b	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_cr_only_a	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_cr_only_b	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_empty_a	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_empty_b	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_garbage_a	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_garbage_b	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_header_only_a	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_header_only_b	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_leading_tab_a	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_leading_tab_b	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_quoted_a	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_quoted_b	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_tab_space_a	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced	src/conditional.cpp:224-226
+inp_fmt_tab_space_b	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced	src/conditional.cpp:224-226
+inp_fmt_two_spaces_a	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_fmt_two_spaces_b	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+inp_num_beta_hex_a	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+inp_num_beta_hex_b	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+inp_num_beta_inf_b	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+inp_val_nsmall_a	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+inp_val_nsmall_b	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_freqthr_-1	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced	src/conditional.cpp:224-226
+opt_freqthr_0	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced	src/conditional.cpp:224-226
+opt_n1_100	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_n1_2	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_n1_30.5	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_n1_5	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_n1case_big	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_n2_100	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_n2_2	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_n2_30.5	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_n2_5	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_pcut_1e-400	the original crashes (exit 134): std::stod throws OutOfRange on "1e-400", uncaught	src/options.cpp:145-302
+opt_pve1_0.01	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_pve1_1e-5	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_pve2_0.01	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_pve2_1e-5	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults	src/conditional.cpp:436
+opt_pvefile_empty	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+opt_pvefile_notable	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+panelbad_bimnoallele	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced	src/conditional.cpp:224-226
+panelbad_nobed	the original crashes (exit 134): the .bed file cannot be opened: the original throws the file name (std::string), uncaught	src/data.cpp:894
+rv_pan_pos_big	the original crashes (exit 134): no variant to select from: max_element of an empty vector is dereferenced	src/conditional.cpp:224-226
+rv_ss_binary_b	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)	src/helper_funcs.cpp:295
+rv_zp_panel_emptybed_maf0_outcond	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set	src/conditional.cpp:646
+rv_zp_panel_emptybed_maf0_t2	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set	src/conditional.cpp:646
+rv_zp_rv_bed_cut_first_maf0_outcond	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set	src/conditional.cpp:646
+rv_zp_rv_bed_cut_first_maf0_t2	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set	src/conditional.cpp:646
+rv_zp_rv_bed_cut_quarter_maf0_t2	the original crashes (exit 134; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set	src/conditional.cpp:646
+rv_zp_rv_bed_magic_only_maf0_outcond	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set	src/conditional.cpp:646
+rv_zp_rv_bed_magic_only_maf0_t2	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set	src/conditional.cpp:646
+rv_zp_rv_fam_one_col_default_maf	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set	src/conditional.cpp:646
+rv_zp_rv_fam_one_col_maf0_outcond	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set	src/conditional.cpp:646
+rv_zp_rv_fam_one_col_maf0_t2	undefined in the original (it exits 0; valgrind: validation/valgrind_zero_pivot.tsv): every pivot of SimplicialLDLT is 0 (no genotype read), solve() returns without writing and B_i is copied from memory never set	src/conditional.cpp:646
+threads_odd_abc	the original crashes (exit 134): std::stoi throws InvalidArgument on "abc", uncaught	src/options.cpp:202-287
+threads_odd_empty	the original crashes (exit 134): an option without its value: std::string is constructed from argv[argc], a null pointer (std::logic_error, uncaught)	src/options.cpp:145-302
