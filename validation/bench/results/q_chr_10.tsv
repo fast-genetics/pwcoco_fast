@@ -1,0 +1,4 @@
+job	series	program	mode	form	threads	n_pairs	exit	cpu_s	user_s	sys_s	wall_s	peak_mb	coloc_rows	cpu_model	repeat
+q_chr_10:0:d14_A	chrom_pair	orig_A	-	pair	1	1	0	246.670	246.600	0.070	252.709	201.0	5	25/1	1
+q_chr_10:1:d33_A	chrom_pair	orig_A	-	pair	1	1	0	239.100	239.050	0.050	245.084	200.9	5	25/1	1
+q_chr_10:2:d52_A	chrom_pair	orig_A	-	pair	1	1	0	240.300	240.250	0.050	246.750	207.0	5	25/1	1
