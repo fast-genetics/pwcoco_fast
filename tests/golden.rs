@@ -644,16 +644,16 @@ fn golden() {
     assert!(fails.is_empty(), "{} cases differ from the key", fails.len());
 }
 
-/// The result files of a run (`.coloc`, `.included`, `.cojo`, `.badfreq`).
+/// The result files of a run (`.coloc`, `.included`, `.cojo`, `.badfreq`, and the default mode's
+/// `.badsnps` and `.freq.badsnps`).
 fn result_files(o: &Outputs) -> BTreeMap<String, Vec<u8>> {
     o.iter()
-        .filter(|(k, _)| {
-            k.starts_with("file:") && [".coloc", ".included", ".cojo", ".badfreq"].iter().any(|e| k.ends_with(e))
-        })
+        .filter(|(k, _)| k.starts_with("file:") && [".coloc", ".included", ".cojo", ".badfreq", ".badsnps"].iter().any(|e| k.ends_with(e)))
         .map(|(k, v)| (k.clone(), v.clone()))
         .collect()
 }
 
+/// The numbers of the corrections that the run's Notes name.
 fn notes_of(stderr: &[u8]) -> BTreeSet<u32> {
     let mut v = BTreeSet::new();
     for l in String::from_utf8_lossy(stderr).lines() {
@@ -666,11 +666,220 @@ fn notes_of(stderr: &[u8]) -> BTreeSet<u32> {
     v
 }
 
-/// The default mode on every case of the key: its result files are those of `--exact` unless a
-/// correction applies, and each difference is explained by corrections: with the corrections the
-/// run names in its Notes (and, where it ends with an error, the error corrections) turned off
-/// (`--no-fix`), the files are those of `--exact` again. Where `--exact` stops, the default mode's
-/// exit status and Notes are reported. Environment: PWCOCO_GOLDEN_ONLY, PWCOCO_DEFAULT_REPORT.
+/// The names of the Notes where the default mode's method differs from PWCoCo's
+/// (`Note: default method (NAME): ...`).
+fn method_notes(stderr: &[u8]) -> BTreeSet<String> {
+    let mut v = BTreeSet::new();
+    for l in String::from_utf8_lossy(stderr).lines() {
+        if let Some(r) = l.strip_prefix("Note: default method (") {
+            if let Some(k) = r.find("): ") {
+                v.insert(r[..k].to_string());
+            }
+        }
+    }
+    v
+}
+
+/// The corrections that are switches (`--no-fix`): turning them off can give `--exact`'s reading,
+/// options, folder mode and errors back. Corrections 3, 4 and 6 are part of the default mode's
+/// methods and are judged by `same_result` instead.
+const SWITCHES: [u32; 6] = [7, 8, 9, 11, 16, 23];
+
+/// Are two numbers of a `.coloc` row the same, up to the last printed digits? coloc_fast's sums
+/// (in R's long double) and PWCoCo's (in double) can differ in the last bits.
+fn close(a: &str, b: &str) -> bool {
+    if a == b {
+        return true;
+    }
+    match (a.parse::<f64>(), b.parse::<f64>()) {
+        (Ok(x), Ok(y)) => (x - y).abs() <= 1e-5 * x.abs().max(y.abs()) || (x - y).abs() < 1e-300,
+        _ => false,
+    }
+}
+
+/// The default mode against `--exact` on one case, with the rules that make them comparable: the
+/// default mode's methods are cojo_fast's and coloc_fast's. Same exit status; the same `.coloc`
+/// rows (names, nsnps) with the same numbers up to the last printed digits, except: rows with
+/// SNP1 = unconditioned and a conditioned SNP2 when correction 4 is named (H1 and H2 exchanged; any
+/// value if p1 and p2 differ), rows that coloc's prior rule changed (its Note names them), and every
+/// row when the selection differs for a reason a Note names (corrections 3 and 6, the selection
+/// above p = 1e-3); the same `.included` variants; the same `.cojo` file names (the layout is
+/// cojo_fast's: Note `.cojo files`); `.badfreq` against `.badsnps` and `.freq.badsnps` only by the
+/// Note `.badfreq files`. Returns the rules that were needed, or what differs.
+fn same_result(ex: &Outputs, de: &Outputs) -> Result<BTreeSet<String>, String> {
+    let mut used = BTreeSet::new();
+    let notes = notes_of(&de["stderr"]);
+    let mnotes = method_notes(&de["stderr"]);
+    let err = String::from_utf8_lossy(&de["stderr"]).into_owned();
+    if ex["exit"] != de["exit"] {
+        let (xe, de_) = (String::from_utf8_lossy(&ex["exit"]).into_owned(), String::from_utf8_lossy(&de["exit"]).into_owned());
+        if xe != "0" && de_ != "0" {
+            // both stop, with their own exit statuses (the default mode's are documented)
+            used.insert("both stop".to_string());
+            return Ok(used);
+        }
+        if de_ != "0" && err.contains("the error that follows") {
+            // an error exit that a Note names: correction 11 (the original goes on, or crashes) or a
+            // stop of cojo_fast's method
+            used.insert(if mnotes.contains("stops") { "stops".to_string() } else { "11".to_string() });
+            return Ok(used);
+        }
+        return Err(format!("exit {} against {}", xe, de_));
+    }
+    let prior_rows: Vec<String> = err
+        .lines()
+        .filter_map(|l| l.strip_prefix("Note: default method (prior rule): "))
+        .map(|r| r.split(" (").next().unwrap_or("").to_string())
+        .collect();
+    let input_changed = ["missing allele", "panel columns", "non-finite values", "colocalisation refused"].iter().any(|x| mnotes.contains(*x));
+    // rows of the data sets that coloc treats otherwise than PWCoCo: the colocalisations differ in
+    // their variants (nsnps) and so in every value
+    let rows_changed: Vec<&str> = ["rows coloc refuses", "b = 0 kept"].into_iter().filter(|x| mnotes.contains(*x)).collect();
+    let selection_changed_ok = notes.contains(&3) || notes.contains(&6) || mnotes.contains("selection above p = 1e-3") || input_changed;
+    let (a, b) = (result_files(ex), result_files(de));
+    let kind = |k: &str| -> &'static str {
+        if k.ends_with(".coloc") {
+            "coloc"
+        } else if k.ends_with(".included") {
+            "included"
+        } else if k.ends_with(".cojo") {
+            "cojo"
+        } else {
+            "bad"
+        }
+    };
+    let names = |m: &BTreeMap<String, Vec<u8>>, kd: &str| -> BTreeSet<String> { m.keys().filter(|k| kind(k) == kd).cloned().collect() };
+    // .badfreq / .badsnps / .freq.badsnps
+    if names(&a, "bad") != names(&b, "bad") || names(&a, "bad").iter().any(|k| a[k] != b[k]) {
+        if !mnotes.contains(".badfreq files") || names(&a, "bad").is_empty() {
+            return Err(format!("allele-check files {:?} against {:?}", names(&a, "bad"), names(&b, "bad")));
+        }
+        used.insert(".badfreq files".to_string());
+    }
+    // .cojo: the same files
+    if names(&a, "cojo") != names(&b, "cojo") {
+        if !selection_changed_ok {
+            return Err(format!(".cojo files {:?} against {:?}", names(&a, "cojo"), names(&b, "cojo")));
+        }
+        used.insert("selection".to_string());
+    } else if names(&a, "cojo").iter().any(|k| a[k] != b[k]) {
+        if !mnotes.contains(".cojo files") {
+            return Err(".cojo contents without the Note".into());
+        }
+        used.insert(".cojo files".to_string());
+    }
+    // .included: the same variants
+    if names(&a, "included") != names(&b, "included") {
+        return Err(format!(".included files {:?} against {:?}", names(&a, "included"), names(&b, "included")));
+    }
+    for k in names(&a, "included") {
+        if a[&k] != b[&k] {
+            let snps = |v: &[u8]| -> BTreeSet<String> { String::from_utf8_lossy(v).lines().skip(1).map(|l| l.split('\t').next().unwrap_or("").to_string()).collect() };
+            if snps(&a[&k]) != snps(&b[&k]) {
+                if !input_changed {
+                    return Err(format!("{}: other variants", k));
+                }
+                for x in ["missing allele", "panel columns", "non-finite values", "colocalisation refused"] {
+                    if mnotes.contains(x) {
+                        used.insert(x.to_string());
+                    }
+                }
+                continue;
+            }
+            used.insert("included values".to_string());
+        }
+    }
+    // .coloc rows
+    if names(&a, "coloc") != names(&b, "coloc") {
+        return Err(format!(".coloc files {:?} against {:?}", names(&a, "coloc"), names(&b, "coloc")));
+    }
+    for k in names(&a, "coloc") {
+        if a[&k] == b[&k] {
+            continue;
+        }
+        let ra: Vec<Vec<String>> = String::from_utf8_lossy(&a[&k]).lines().map(|l| l.split('\t').map(|x| x.to_string()).collect()).collect();
+        let rb: Vec<Vec<String>> = String::from_utf8_lossy(&b[&k]).lines().map(|l| l.split('\t').map(|x| x.to_string()).collect()).collect();
+        let keys = |r: &Vec<Vec<String>>| -> Vec<String> { r.iter().map(|x| x.iter().take(4).cloned().collect::<Vec<_>>().join(" ")).collect() };
+        if ra.len() != rb.len() || keys(&ra) != keys(&rb) {
+            if selection_changed_ok {
+                used.insert("selection".to_string());
+                continue;
+            }
+            return Err(format!("{}: other rows ({} against {})", k, ra.len(), rb.len()));
+        }
+        for (x, y) in ra.iter().zip(&rb) {
+            if x == y {
+                continue;
+            }
+            if x.len() != 11 || y.len() != 11 {
+                return Err(format!("{}: a row of {} against {} fields", k, x.len(), y.len()));
+            }
+            let row = format!("{} and {}, SNP1 {}, SNP2 {}", x[0], x[1], x[2], x[3]);
+            if prior_rows.contains(&row) {
+                used.insert("prior rule".to_string());
+                continue;
+            }
+            if !rows_changed.is_empty() {
+                if !(5..11).all(|i| close(&x[i], &y[i])) || x[4] != y[4] {
+                    for r in &rows_changed {
+                        used.insert(r.to_string());
+                    }
+                    continue;
+                }
+            }
+            let conditioned = x[2] != "unconditioned" || x[3] != "unconditioned";
+            if x[4] != y[4] {
+                if selection_changed_ok {
+                    used.insert("selection".to_string());
+                    continue;
+                }
+                if conditioned {
+                    // the variants of a conditioned data set: those cojo_fast gives an estimate for
+                    used.insert("conditional estimates".to_string());
+                    continue;
+                }
+                return Err(format!("{}: nsnps {} against {} in {}", k, x[4], y[4], row));
+            }
+            let all_close = |p: &[usize]| (5..11).all(|i| close(&x[p[i - 5]], &y[i]));
+            if all_close(&[5, 6, 7, 8, 9, 10]) {
+                used.insert("last digits".to_string());
+                continue;
+            }
+            if x[2] == "unconditioned" && x[3] != "unconditioned" && notes.contains(&4) {
+                // correction 4: the original computes the row with the data sets exchanged
+                used.insert("4".to_string());
+                continue;
+            }
+            if selection_changed_ok {
+                used.insert("selection".to_string());
+                continue;
+            }
+            if conditioned {
+                // cojo_fast's conditional estimates (GCTA's computation) against PWCoCo's
+                used.insert("conditional estimates".to_string());
+                continue;
+            }
+            return Err(format!("{}: {} differs: {:?} against {:?}", k, row, &x[5..], &y[5..]));
+        }
+    }
+    if used.contains("selection") && input_changed {
+        // the input differs for a reason a Note names, and so the selection may
+        used.remove("selection");
+        for x in ["missing allele", "panel columns", "non-finite values", "colocalisation refused"] {
+            if mnotes.contains(x) {
+                used.insert(x.to_string());
+            }
+        }
+    }
+    Ok(used)
+}
+
+/// The default mode on every case of the key, against `--exact`. The default mode's methods are
+/// cojo_fast's and coloc_fast's (src/combined.rs), so its files are compared by `same_result`, and
+/// a case that differs beyond it must be explained by the corrections that are switches: with the
+/// switches the run names in its Notes turned off (`--no-fix`), `same_result` holds. Where `--exact`
+/// stops, the default mode's exit status and Notes are reported. Environment: PWCOCO_GOLDEN_ONLY,
+/// PWCOCO_DEFAULT_REPORT.
 #[test]
 fn default_vs_exact() {
     let exe = PathBuf::from(env!("CARGO_BIN_EXE_pwcoco_fast"));
@@ -689,7 +898,7 @@ fn default_vs_exact() {
     let work = std::env::temp_dir().join(format!("pwcoco_default_{}", std::process::id()));
     fs::create_dir_all(&work).unwrap();
     let queue = Arc::new(Mutex::new(cases.clone()));
-    let results: Arc<Mutex<Vec<(String, String, String)>>> = Arc::new(Mutex::new(Vec::new()));
+    let results: Arc<Mutex<Vec<(String, String, String, String)>>> = Arc::new(Mutex::new(Vec::new()));
     let n = std::thread::available_parallelism().map(|x| x.get()).unwrap_or(2);
     let mut hs = Vec::new();
     for _ in 0..n {
@@ -704,47 +913,47 @@ fn default_vs_exact() {
             let ex_status = String::from_utf8_lossy(&ex["exit"]).into_owned();
             let de_status = String::from_utf8_lossy(&de["exit"]).into_owned();
             let notes = notes_of(&de["stderr"]);
-            let note_s = notes.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(",");
+            let mnotes = method_notes(&de["stderr"]);
+            let note_s = notes.iter().map(|x| x.to_string()).chain(mnotes.iter().cloned()).collect::<Vec<_>>().join(",");
             let err = String::from_utf8_lossy(&de["stderr"]).lines().filter(|l| l.starts_with("pwcoco_fast: error")).collect::<Vec<_>>().join(" ");
-            let (kind, detail) = if ex_status == STOP_STATUS {
-                ("exact_stops".to_string(), format!("default exit {}; notes {}; {}", de_status, note_s, err))
-            } else if result_files(&ex) == result_files(&de) {
-                ("identical".to_string(), format!("default exit {} (exact {}); notes {}", de_status, ex_status, note_s))
+            let row = if ex_status == STOP_STATUS {
+                ("exact_stops".to_string(), String::new(), format!("default exit {}; notes {}; {}", de_status, note_s, err))
+            } else if result_files(&ex) == result_files(&de) && ex["exit"] == de["exit"] {
+                ("identical".to_string(), String::new(), format!("default exit {} (exact {}); notes {}", de_status, ex_status, note_s))
             } else {
-                // the corrections the Notes name, turned off (--no-fix); if the files still differ,
-                // the Notes of that run name the corrections that now act (a correction can act only
-                // when another is off: an error exit writes a Note too), and those are added
-                let files_x = result_files(&ex);
-                let mut set = notes.clone();
-                let mut found = None;
-                for _ in 0..20 {
-                    if set.is_empty() {
-                        break;
-                    }
-                    let list = set.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(",");
-                    let o = run_mode(&exe, &data, &folders, &work, &c, &["--no-fix".into(), list], false, "__n");
-                    if result_files(&o) == files_x {
-                        found = Some(set.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(","));
-                        break;
-                    }
-                    let more: BTreeSet<u32> = notes_of(&o["stderr"]).difference(&set).copied().collect();
-                    if more.is_empty() {
-                        break;
-                    }
-                    set.extend(more);
-                }
-                match found {
-                    Some(l) => (format!("explained:{}", l), format!("default exit {}; notes {}; {}", de_status, note_s, err)),
-                    None => {
-                        let a = result_files(&ex);
-                        let b = result_files(&de);
-                        let names: BTreeSet<&String> = a.keys().chain(b.keys()).collect();
-                        let differ: Vec<String> = names.into_iter().filter(|k| a.get(*k) != b.get(*k)).cloned().collect();
-                        ("UNEXPLAINED".to_string(), format!("files {:?}; default exit {}; notes {}; {}", differ, de_status, note_s, err))
+                match same_result(&ex, &de) {
+                    Ok(used) => ("differs".to_string(), used.into_iter().collect::<Vec<_>>().join(","), format!("default exit {}; notes {}", de_status, note_s)),
+                    Err(why) => {
+                        // the switches the Notes name, turned off (--no-fix); if the result still
+                        // differs, the Notes of that run name the switches that now act
+                        let mut set: BTreeSet<u32> = notes.iter().copied().filter(|n| SWITCHES.contains(n)).collect();
+                        let mut found = None;
+                        for _ in 0..20 {
+                            if set.is_empty() {
+                                break;
+                            }
+                            let list = set.iter().map(|x| x.to_string()).collect::<Vec<_>>().join(",");
+                            let o = run_mode(&exe, &data, &folders, &work, &c, &["--no-fix".into(), list], false, "__n");
+                            if let Ok(used) = same_result(&ex, &o) {
+                                let mut all: Vec<String> = set.iter().map(|x| x.to_string()).collect();
+                                all.extend(used);
+                                found = Some(all.join(","));
+                                break;
+                            }
+                            let more: BTreeSet<u32> = notes_of(&o["stderr"]).into_iter().filter(|n| SWITCHES.contains(n) && !set.contains(n)).collect();
+                            if more.is_empty() {
+                                break;
+                            }
+                            set.extend(more);
+                        }
+                        match found {
+                            Some(l) => ("differs".to_string(), l, format!("default exit {}; notes {}; {}", de_status, note_s, err)),
+                            None => ("UNEXPLAINED".to_string(), String::new(), format!("{}; default exit {} (exact {}); notes {}; {}", why, de_status, ex_status, note_s, err)),
+                        }
                     }
                 }
             };
-            r.lock().unwrap().push((c.id.clone(), kind, detail));
+            r.lock().unwrap().push((c.id.clone(), row.0, row.1, row.2));
         }));
     }
     for h in hs {
@@ -755,42 +964,39 @@ fn default_vs_exact() {
     res.sort();
     let mut report = String::new();
     for r in &res {
-        report.push_str(&format!("{}\t{}\t{}\n", r.0, r.1, r.2.replace('\n', " / ")));
+        report.push_str(&format!("{}\t{}\t{}\t{}\n", r.0, r.1, r.2, r.3.replace('\n', " / ")));
     }
     if let Ok(p) = std::env::var("PWCOCO_DEFAULT_REPORT") {
         fs::write(p, &report).unwrap();
     }
     if let Some(dir) = results_dir() {
-        // docs/results/default_vs_exact.tsv: every case --exact reproduces, "identical" or the
-        // smallest set of corrections that, turned off, gives --exact's files again; and the counts
-        let mut t = String::from("case\tresult\tcorrections\n");
-        let mut by_one: BTreeMap<u32, usize> = BTreeMap::new();
+        // docs/results/default_vs_exact.tsv: every case --exact reproduces, "identical" or "differs"
+        // with what explains it (corrections by number, the default method's differences by name);
+        // and the counts
+        let mut t = String::from("case\tresult\texplained_by\n");
+        let mut by_one: BTreeMap<String, usize> = BTreeMap::new();
         let mut by_set: BTreeMap<String, usize> = BTreeMap::new();
         let (mut n, mut same) = (0, 0);
         for r in res.iter().filter(|r| r.1 != "exact_stops") {
             n += 1;
-            let (result, set) = match r.1.strip_prefix("explained:") {
-                Some(s) => ("differs", s.to_string()),
-                None => (r.1.as_str(), String::new()),
-            };
-            if result == "identical" {
+            if r.1 == "identical" {
                 same += 1;
             }
-            for k in set.split(',').filter_map(|x| x.parse::<u32>().ok()) {
-                *by_one.entry(k).or_default() += 1;
+            for k in r.2.split(',').filter(|x| !x.is_empty()) {
+                *by_one.entry(k.to_string()).or_default() += 1;
             }
-            if !set.is_empty() {
-                *by_set.entry(set.clone()).or_default() += 1;
+            if !r.2.is_empty() {
+                *by_set.entry(r.2.clone()).or_default() += 1;
             }
-            t.push_str(&format!("{}\t{}\t{}\n", r.0, result, set));
+            t.push_str(&format!("{}\t{}\t{}\n", r.0, r.1, r.2));
         }
         fs::write(dir.join("default_vs_exact.tsv"), t).unwrap();
-        let mut s = String::from("table\tcorrections\tcases\n");
+        let mut s = String::from("table\texplained_by\tcases\n");
         s.push_str(&format!("total\t\t{}\nidentical\t\t{}\ndiffers\t\t{}\n", n, same, n - same));
-        let mut ones: Vec<(u32, usize)> = by_one.into_iter().collect();
+        let mut ones: Vec<(String, usize)> = by_one.into_iter().collect();
         ones.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
         for (k, c) in ones {
-            s.push_str(&format!("by_correction\t{}\t{}\n", k, c));
+            s.push_str(&format!("by_reason\t{}\t{}\n", k, c));
         }
         let mut sets: Vec<(String, usize)> = by_set.into_iter().collect();
         sets.sort_by(|a, b| b.1.cmp(&a.1).then(a.0.cmp(&b.0)));
@@ -804,9 +1010,77 @@ fn default_vs_exact() {
         *counts.entry(r.1.clone()).or_default() += 1;
     }
     eprintln!("default mode on {} key cases: {:?}", res.len(), counts);
-    let bad: Vec<&(String, String, String)> = res.iter().filter(|r| r.1 == "UNEXPLAINED").collect();
-    for b in bad.iter().take(40) {
-        eprintln!("UNEXPLAINED {}: {}", b.0, b.2);
+    let bad: Vec<&(String, String, String, String)> = res.iter().filter(|r| r.1 == "UNEXPLAINED").collect();
+    for b in bad.iter().take(60) {
+        eprintln!("UNEXPLAINED {}: {}", b.0, b.3);
     }
     assert!(bad.is_empty(), "{} key cases differ from --exact without an explanation", bad.len());
+}
+
+/// The default mode of this build against the default mode of an earlier release on every case of
+/// the key (`PWCOCO_PREVIOUS_BIN`: its binary; skipped when unset). For the release notes: what
+/// changed for a user of that release, with `same_result`'s rules and the same --no-fix search.
+/// PWCOCO_PREVIOUS_REPORT: the table (case, result, explained_by, detail).
+#[test]
+fn default_vs_previous() {
+    let prev = match std::env::var("PWCOCO_PREVIOUS_BIN") {
+        Ok(p) => PathBuf::from(p),
+        Err(_) => return,
+    };
+    let exe = PathBuf::from(env!("CARGO_BIN_EXE_pwcoco_fast"));
+    let t = here();
+    let data = t.join("data");
+    let folders: BTreeSet<String> = fs::read_to_string(data.join("FOLDERS.txt")).unwrap().split_whitespace().map(|s| s.to_string()).collect();
+    let mut cases: Vec<Case> = Vec::new();
+    for f in read_cases(&t.join("cases.tsv")) {
+        let g = |i: usize| f.get(i).cloned().unwrap_or_default();
+        cases.push(Case { id: g(0), class: g(1), args: g(2), prelude: g(3), extra: vec![], expect: Expect::Key(0, g(0)) });
+    }
+    let work = std::env::temp_dir().join(format!("pwcoco_previous_{}", std::process::id()));
+    fs::create_dir_all(&work).unwrap();
+    let queue = Arc::new(Mutex::new(cases.clone()));
+    let results: Arc<Mutex<Vec<String>>> = Arc::new(Mutex::new(Vec::new()));
+    let n = std::thread::available_parallelism().map(|x| x.get()).unwrap_or(2);
+    let mut hs = Vec::new();
+    for _ in 0..n {
+        let (q, r, exe, prev, data, folders, work) = (queue.clone(), results.clone(), exe.clone(), prev.clone(), data.clone(), folders.clone(), work.clone());
+        hs.push(std::thread::spawn(move || loop {
+            let c = match q.lock().unwrap().pop() {
+                Some(c) => c,
+                None => break,
+            };
+            let old = run_mode(&prev, &data, &folders, &work, &c, &[], false, "__p");
+            let new = run_mode(&exe, &data, &folders, &work, &c, &[], false, "__d");
+            let mut new_notes = method_notes(&new["stderr"]).into_iter().collect::<Vec<_>>().join(",");
+            if new_notes.is_empty() {
+                new_notes = "-".into();
+            }
+            let line = if result_files(&old) == result_files(&new) && old["exit"] == new["exit"] {
+                format!("{}\tidentical\t\tnew notes {}\n", c.id, new_notes)
+            } else {
+                // 0.1.0's default mode had corrections 2, 3, 4, 6 inside its methods: the rows of
+                // correction 4 are already in data set order there, so judge with --exact's rules
+                // on the old files as "exact" and the new as "default"
+                match same_result(&old, &new) {
+                    Ok(used) => format!("{}\tdiffers\t{}\tnew notes {}\n", c.id, used.into_iter().collect::<Vec<_>>().join(","), new_notes),
+                    Err(why) => format!("{}\tother\t\t{}; old exit {} new exit {}; new notes {}\n", c.id, why, String::from_utf8_lossy(&old["exit"]), String::from_utf8_lossy(&new["exit"]), new_notes),
+                }
+            };
+            r.lock().unwrap().push(line);
+        }));
+    }
+    for h in hs {
+        h.join().unwrap();
+    }
+    let _ = fs::remove_dir_all(&work);
+    let mut res = results.lock().unwrap().clone();
+    res.sort();
+    let mut counts: BTreeMap<String, usize> = BTreeMap::new();
+    for l in &res {
+        *counts.entry(l.split('\t').nth(1).unwrap_or("").to_string()).or_default() += 1;
+    }
+    eprintln!("default mode against the earlier release on {} key cases: {:?}", res.len(), counts);
+    if let Ok(p) = std::env::var("PWCOCO_PREVIOUS_REPORT") {
+        fs::write(p, format!("case\tresult\texplained_by\tdetail\n{}", res.concat())).unwrap();
+    }
 }

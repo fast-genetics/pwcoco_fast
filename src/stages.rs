@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! Time per stage of a run, for the comparison of the two engines of the default mode
-//! (docs/COMBINED.md). Off unless the environment variable `PWCOCO_FAST_STAGES` is set; then the
+//! (docs/BENCHMARKS.md). Off unless the environment variable `PWCOCO_FAST_STAGES` is set; then the
 //! seconds spent in each stage (summed over threads) and the number of times it was entered go to
 //! standard error at the end of the run. Nothing else changes.
 use std::sync::atomic::{AtomicU64, Ordering};

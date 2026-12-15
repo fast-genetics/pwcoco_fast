@@ -7,7 +7,10 @@ Eigen 3.3.90, spdlog 1.8.1 (fmt 7.0.3) and DCDFLIB it bundles. Source lines belo
 
 This file holds the original's errors and how they were found. What the default mode does about
 each is in [CORRECTIONS.md](CORRECTIONS.md) and is not repeated here; how to call the tool, and
-what `--exact` writes, is in [AGENTS.md](../AGENTS.md).
+what `--exact` writes, is in [AGENTS.md](../AGENTS.md). Since 0.2.0 the default mode does not run
+PWCoCo's selection, conditioning and colocalisation code (it uses cojo_fast and coloc_fast), so
+the errors that live in that code (2, 3, 5, 6, 13) do not arise there; what is
+written below is about PWCoCo, and so about `--exact`.
 
 ## The build the README gives is unoptimised
 

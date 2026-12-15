@@ -1,5 +1,0 @@
-list	mode	runs	exit_not_0	cpu_s	wall_s	largest_peak_mb	cpu_models
-pairs	own	1063	0	447.2	455.8	121	25/1
-pairs	combined	1063	0	312.6	298.3	122	25/1
-sets	own	600	0	316.5	322.6	113	25/1
-sets	combined	600	0	250.0	226.6	79	25/1

@@ -1,2 +1,3 @@
 exit 0
 Note: correction 7 (missing values): in_beta_na.txt: 4 rows dropped for a missing or non-numeric value (b 4); the original reads such a value as -1 and keeps the row unless freq is missing
+Note: correction 4 (H1/H2 order): 3 rows of res.coloc with SNP1 = unconditioned (in_beta_na.txt not conditioned, gwas_t3b.txt conditioned): H1 is in_beta_na.txt's and H2 gwas_t3b.txt's; the original computes these rows with the data sets exchanged (H1 and H2 swapped, other values too if --coloc_pp p1 and p2 differ)

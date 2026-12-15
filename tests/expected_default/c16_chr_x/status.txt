@@ -1,2 +1,4 @@
-exit 0
-Note: correction 16 (ranges): 5 panel variants with chromosome X, Y, XY or MT read as 23 to 26 (the original skips them)
+exit 6
+Note: default method (panel chromosomes): panel_chrx.bim: the variants from line 151 on are not read: its chromosome is not an integer (X, Y, XY, MT and the like), and cojo_fast reads only integer chromosome codes, as GCTA does; 0.1.0's default mode read X, Y, XY and MT as 23 to 26, and --exact skips them as PWCoCo does. To use them, recode the panel with integer codes (plink --output-chr 26)
+Note: correction 11 (errors): the run ends with the error that follows; the original goes on here, or crashes
+pwcoco_fast: error: no variant of the panel is left after the filters (--chr, --maf)

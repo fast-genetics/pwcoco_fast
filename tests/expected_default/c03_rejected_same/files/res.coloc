@@ -6,5 +6,5 @@ gwas_tcoll_x.txt	gwas_tcoll_x.txt	snp242	unconditioned	186	7.92957e-37	2.00889e-
 gwas_tcoll_x.txt	gwas_tcoll_x.txt	snp244	snp242	140	0.0628986	0.00177437	0.6094	0.0168822	0.309045	2.76623
 gwas_tcoll_x.txt	gwas_tcoll_x.txt	snp244	snp244	168	4.99082e-25	3.13198e-14	3.13198e-14	0.000966433	0.999034	55.957
 gwas_tcoll_x.txt	gwas_tcoll_x.txt	snp244	unconditioned	168	5.04272e-23	3.16455e-12	3.07991e-14	0.000933727	0.999066	51.3415
-gwas_tcoll_x.txt	gwas_tcoll_x.txt	unconditioned	snp242	186	7.92957e-37	2.00889e-19	7.82312e-21	0.000982904	0.999017	83.1251
-gwas_tcoll_x.txt	gwas_tcoll_x.txt	unconditioned	snp244	168	5.04272e-23	3.16455e-12	3.07991e-14	0.000933727	0.999066	51.3415
+gwas_tcoll_x.txt	gwas_tcoll_x.txt	unconditioned	snp242	186	7.92957e-37	7.82312e-21	2.00889e-19	0.000982904	0.999017	83.1251
+gwas_tcoll_x.txt	gwas_tcoll_x.txt	unconditioned	snp244	168	5.04272e-23	3.07991e-14	3.16455e-12	0.000933727	0.999066	51.3415

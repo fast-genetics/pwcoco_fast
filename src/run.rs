@@ -8,7 +8,6 @@ use crate::out::{self, critical, error, info, warn, D};
 use crate::panel::Reference;
 use crate::pheno::{init_pheno, CType, Pheno};
 use crate::util::{bytes_of_os, filename, path_of, stop, B, EXIT_INPUT, EXIT_NO_ANALYSIS, EXIT_PANEL, EXIT_USAGE, R};
-use std::collections::HashMap;
 
 /// The values of the four members that the original never sets (bug 1; see AGENTS.md):
 /// `cond_ssize` and `verbose` of the object of data set 1 and of data set 2.
@@ -804,63 +803,9 @@ impl Prepared {
     pub fn ctype(&self) -> CType { self.an.ctype }
 }
 
-/// The reference allele of every included variant of `an` for its `.cojo` file: with correction 2
-/// its own; in the original `ref_A` as both matchings left it.
-pub fn cojo_refs(an: &CondAnalysis, ref_a: &dyn Fn(usize) -> B) -> Vec<B> {
-    (0..an.n_included()).map(|j| if fix::on(Fix::OwnAlleles) { an.own_ref_of(j).clone() } else { ref_a(an.included_variant(j)) }).collect()
-}
-
-/// Note of correction 2 for the `.badfreq` file of the data set matched second.
-pub fn note_badfreq(name: &[u8], b: &[u8], orig: &[u8]) {
-    if b != orig {
-        let n = b.split(|&c| c == b'\n').zip(orig.split(|&c| c == b'\n')).filter(|(x, y)| x != y).count();
-        fix::note(Fix::OwnAlleles, msg!("", n, " rows of ", name, " show the data set's own reference allele (RefA); the original shows the other data set's (bug 2)"));
-    }
-}
-
-/// Note of correction 2 for the `.cojo` files of data set 1 (`refs`: its own alleles; `orig(t)`:
-/// `ref_A` as both matchings left it in the original).
-pub fn note_cojo_refs(a: &CondAnalysis, b: &CondAnalysis, refs: &[B], orig: &dyn Fn(usize) -> B, out: &[u8], r: &Reference) {
-    if !fix::on(Fix::OwnAlleles) || a.get_num_ind() < 2 {
-        return;
-    }
-    let n = (0..a.n_included()).filter(|&j| refs[j] != orig(a.included_variant(j))).count();
-    if n > 0 {
-        let _ = r;
-        fix::note(
-            Fix::OwnAlleles,
-            msg!(
-                "",
-                n,
-                " variants of ",
-                &a.cname,
-                " are shown with its own reference allele in ",
-                out,
-                ".",
-                &a.cname,
-                ".<SNP>.cojo (",
-                a.get_num_ind(),
-                " files: refA and the orientation of the LD r2 columns); the original uses ",
-                &b.cname,
-                "'s alleles there (bug 2)"
-            ),
-        );
-    }
-}
-
-/// The `.badfreq` reference alleles: with correction 2 the data set's own writes (else the panel's
-/// allele 1); in the original `ref_A` as it is after this data set's matching.
-pub fn badfreq_ref<'a>(an: &CondAnalysis, r: &'a Reference, ref_a_after: &'a [B]) -> impl Fn(usize) -> B + 'a {
-    let own: HashMap<usize, B> = if fix::on(Fix::OwnAlleles) { an.ref_writes.iter().cloned().collect() } else { HashMap::new() };
-    let f2 = fix::on(Fix::OwnAlleles);
-    move |t: usize| {
-        if f2 {
-            own.get(&t).cloned().unwrap_or_else(|| r.bim_allele1[t].clone())
-        } else {
-            ref_a_after[t].clone()
-        }
-    }
-}
+/// The reference allele of every included variant of `an` for its `.cojo` file: `ref_A` as both
+/// matchings left it (QUIRK(bug 2): the data set matched last wrote the shared alleles).
+pub fn cojo_refs(an: &CondAnalysis, ref_a: &dyn Fn(usize) -> B) -> Vec<B> { (0..an.n_included()).map(|j| ref_a(an.included_variant(j))).collect() }
 
 /// Function (b) for the two-file and folder runs: the matching, its writes into the panel's `ref_A`,
 /// the `.badfreq` and `.included` files, then the stepwise selection.
@@ -873,13 +818,8 @@ fn prepare_classic(p: &mut Prepared, ph: &Pheno, r: &mut Reference) -> R<()> {
         r.ref_a[*t] = a.clone();
     }
     if let Some(name) = p.an.badfreq_name() {
-        let refa = badfreq_ref(&p.an, r, &r.ref_a);
-        let b = p.an.badfreq_bytes(r, &refa);
-        if fix::on(Fix::OwnAlleles) {
-            let ra = &r.ref_a;
-            let orig = p.an.badfreq_bytes(r, &|t| ra[t].clone());
-            note_badfreq(&name, &b, &orig);
-        }
+        let ra = &r.ref_a;
+        let b = p.an.badfreq_bytes(r, &|t| ra[t].clone());
         write_file(&name, &b);
     }
     if let Some(inc) = &p.an.included {
@@ -912,9 +852,6 @@ pub fn pwcoco_sub(exposure: &Pheno, outcome: &Pheno, m1: &[usize], m2: &[usize],
     drop(tc);
     let exp_refs = cojo_refs(&exp.an, &|t| r.ref_a[t].clone());
     let out_refs = cojo_refs(&out.an, &|t| r.ref_a[t].clone());
-    if o.out_cond {
-        note_cojo_refs(&exp.an, &out.an, &exp_refs, &|t| r.ref_a[t].clone(), &o.out, r);
-    }
     let mut sink = |w: Write| match w {
         Write::Cojo(name, bytes) => write_cojo(&name, &bytes),
         Write::Row(row) => {
@@ -960,7 +897,6 @@ pub fn pair_work(
     let mut cojo2: Vec<Option<B>> = vec![None; no];
     let rows1 = if o.out_cond && ne > 1 { Some(p1.an.cojo_rows(r, refs1)) } else { None };
     let mut rows2: Option<crate::cond::CojoRows> = None;
-    let mut swapped_rows = 0usize;
     let mut rows = 0usize;
     for i in 0..ne + 1 {
         let exp_snp_name: B = if i < ne {
@@ -994,13 +930,7 @@ pub fn pair_work(
             let md = if exp_snp_name == b"unconditioned" {
                 // QUIRK(bug 4, options.cpp:640): data set 2 goes first, so H1 and H2 of this row
                 // belong to the other data set than the names say
-                let md = MData::from_cond_pheno(&res2[j], p2.ctype(), exposure, m1);
-                if fix::on(Fix::HypothesisOrder) {
-                    swapped_rows += 1;
-                    md.swapped()
-                } else {
-                    md
-                }
+                MData::from_cond_pheno(&res2[j], p2.ctype(), exposure, m1)
             } else if out_snp_name == b"unconditioned" {
                 MData::from_cond_pheno(&res1[i], p1.ctype(), outcome, m2)
             } else {
@@ -1016,26 +946,6 @@ pub fn pair_work(
                 rows += 1;
             }
         }
-    }
-    if swapped_rows > 0 {
-        fix::note(
-            Fix::HypothesisOrder,
-            msg!(
-                "",
-                swapped_rows,
-                " rows of ",
-                &o.out,
-                ".coloc with SNP1 = unconditioned (",
-                &p1.an.cname,
-                " not conditioned, ",
-                &p2.an.cname,
-                " conditioned): H1 is ",
-                &p1.an.cname,
-                "'s and H2 ",
-                &p2.an.cname,
-                "'s; the original computes these rows with the data sets exchanged (H1 and H2 swapped, other values too if --coloc_pp p1 and p2 differ)"
-            ),
-        );
     }
     Ok(rows)
 }

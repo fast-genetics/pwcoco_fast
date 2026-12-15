@@ -93,24 +93,6 @@ impl MData {
         (md, m1, m2)
     }
 
-    /// Data set 1 and 2 exchanged (correction 4).
-    pub fn swapped(self) -> MData {
-        MData {
-            snps1: self.snps2,
-            betas1: self.betas2,
-            ses1: self.ses2,
-            mafs1: self.mafs2,
-            ns1: self.ns2,
-            snps2: self.snps1,
-            betas2: self.betas1,
-            ses2: self.ses1,
-            mafs2: self.mafs1,
-            ns2: self.ns1,
-            type1: self.type2,
-            type2: self.type1,
-        }
-    }
-
     /// `mdata(ca1, ca2)`: both data sets conditioned.
     pub fn from_conds(ca1: &CondResult, t1: CType, ca2: &CondResult, t2: CType) -> MData {
         let mut md = MData::empty();

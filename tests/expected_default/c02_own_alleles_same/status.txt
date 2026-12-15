@@ -1,2 +1,2 @@
 exit 0
-
+Note: default method (.cojo files): the .cojo files are cojo_fast's conditional results (GCTA's .cma.cojo columns Chr SNP bp refA freq b se p n freq_geno bC bC_se pC, NA where a variant has no estimate, each data set with its own reference alleles), without PWCoCo's r2 column for each signal; --exact writes PWCoCo's files

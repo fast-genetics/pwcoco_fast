@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! The default mode's own cases (tests/default_cases.tsv): for each correction, a case where it
-//! changes the result and one where it does not. Each case is run in the default mode and with
-//! `--exact`; the test checks
+//! changes the result and one where it does not, and for each place where the default mode's
+//! methods (cojo_fast, coloc_fast) differ from PWCoCo's, a case where they do (`m_*`). Each case is
+//! run in the default mode and with `--exact`; the test checks
 //!
-//! * the default mode's result files (`.coloc`, `.included`, `.cojo`, `.badfreq`), exit status, Notes
+//! * the default mode's result files (`.coloc`, `.included`, `.cojo`, `.badfreq`, `.badsnps`), exit status, Notes
 //!   and error lines against tests/expected_default/<case>/ (made by the port and reviewed case by
 //!   case: the table's last column says what was checked);
 //! * which result files differ from `--exact`: exactly those the table's `differs` column names
 //!   (`-` for none; `exact_stops` where `--exact` stops);
-//! * the corrections named in Notes: exactly those of the table's `notes` column.
+//! * the corrections (by number) and the default method's differences (by name) named in Notes:
+//!   exactly those of the table's `notes` column.
 //!
 //! PWCOCO_DEFAULT_BLESS=1 (or =DIR) writes tests/expected_default/ (or DIR) from the current binary;
 //! the result is then reviewed case by case.
@@ -65,7 +67,7 @@ pub struct Run {
     pub log: String,
 }
 
-const RESULT: [&str; 4] = [".coloc", ".included", ".cojo", ".badfreq"];
+const RESULT: [&str; 5] = [".coloc", ".included", ".cojo", ".badfreq", ".badsnps"];
 
 fn run(exe: &Path, work: &Path, id: &str, args: &[String], exact: bool) -> Run {
     let dir = work.join(format!("{}{}", id, if exact { "__x" } else { "__d" }));
@@ -127,8 +129,11 @@ fn run(exe: &Path, work: &Path, id: &str, args: &[String], exact: bool) -> Run {
     Run { exit: o.status.code().unwrap_or(-1), files, notes, log }
 }
 
+/// The corrections (by number) and the default method's differences (by name) that the Notes name.
 fn noted(notes: &[String]) -> BTreeSet<String> {
-    notes.iter().filter_map(|l| l.strip_prefix("Note: correction ")).filter_map(|r| r.split(' ').next().map(|x| x.to_string())).collect()
+    let mut s: BTreeSet<String> = notes.iter().filter_map(|l| l.strip_prefix("Note: correction ")).filter_map(|r| r.split(' ').next().map(|x| x.to_string())).collect();
+    s.extend(notes.iter().filter_map(|l| l.strip_prefix("Note: default method (")).filter_map(|r| r.split(')').next().map(|x| x.to_string())));
+    s
 }
 
 #[test]

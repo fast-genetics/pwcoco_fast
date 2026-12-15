@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""The simulated cohorts of the panel-size ladder (docs/COMBINED.md, "People in the reference panel").
+"""The simulated cohorts of the panel-size ladder (docs/BENCHMARKS.md, "People in the reference panel").
 
     make_ladder_cohorts.py NAME --out DIR [--plan]
     make_ladder_cohorts.py --list

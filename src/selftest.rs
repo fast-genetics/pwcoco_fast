@@ -1,7 +1,8 @@
 // SPDX-License-Identifier: GPL-3.0-or-later
 //! `pwcoco_fast selftest`: runs this binary on the bundled cases of `selftest_cases.rs` (written
-//! by tests/make_selftest.py from the answer key) in a temporary folder, and compares the result
-//! files with those PWCoCo 1.1.1 wrote. Needs no file from the user.
+//! by tests/make_selftest.py) in a temporary folder, and compares the result files with the stored
+//! ones: those PWCoCo 1.1.1 wrote for the `--exact` runs, the reviewed files of the default mode
+//! for its runs. Needs no file from the user.
 use crate::selftest_cases::{CASES, INPUTS};
 use std::path::Path;
 use std::process::{Command, Stdio};
@@ -35,12 +36,12 @@ fn check(exe: &Path, dir: &Path, args: &[&str], want: &[(&str, &[u8])]) -> Vec<S
     names.sort();
     let got = result_files(dir);
     for n in got.iter().filter(|n| !names.contains(n)) {
-        bad.push(format!("{n}: written, but not by the original"));
+        bad.push(format!("{n}: written, but not in the stored files"));
     }
     for (name, bytes) in want {
         match std::fs::read(dir.join(name)) {
             Ok(b) if b == *bytes => {}
-            Ok(_) => bad.push(format!("{name}: differs from the original's")),
+            Ok(_) => bad.push(format!("{name}: differs from the stored file")),
             Err(_) => bad.push(format!("{name}: not written")),
         }
     }
@@ -57,7 +58,7 @@ pub fn run() -> i32 {
     };
     let top = std::env::temp_dir().join(format!("pwcoco_fast_selftest_{}", std::process::id()));
     println!("pwcoco_fast selftest: bundled runs on synthetic data, result files (.coloc, .included, .cojo)");
-    println!("compared byte for byte with those PWCoCo 1.1.1 wrote; working in {}", top.display());
+    println!("compared byte for byte with those PWCoCo 1.1.1 wrote (--exact) and with the default mode's reviewed files; working in {}", top.display());
     let (mut failed, mut files) = (0, 0);
     for (k, (label, args, want)) in CASES.iter().enumerate() {
         let bad = check(&exe, &top.join(format!("run{}", k + 1)), args, want);
@@ -74,10 +75,10 @@ pub fn run() -> i32 {
     }
     let _ = std::fs::remove_dir_all(&top);
     if failed == 0 {
-        println!("selftest passed: {} runs, {} files identical to the original's.", CASES.len(), files);
+        println!("selftest passed: {} runs, {} files identical to the stored ones.", CASES.len(), files);
         0
     } else {
-        println!("selftest FAILED: {} of {} runs differ from the original's.", failed, CASES.len());
+        println!("selftest FAILED: {} of {} runs differ from the stored files.", failed, CASES.len());
         1
     }
 }

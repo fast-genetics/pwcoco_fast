@@ -1,12 +1,22 @@
 # Using pwcoco_fast (notes for AI agents and scripts)
 
-`pwcoco_fast` is one command-line binary. It runs PWCoCo 1.1.1 (pair-wise conditional and
+`pwcoco_fast` is one command-line binary for PWCoCo 1.1.1's analysis (pair-wise conditional and
 colocalisation analysis: GCTA-COJO's stepwise selection on each of two sets of summary
-statistics, then coloc's approximate Bayes factors on every pair of conditioned data sets) and,
-with `--exact`, writes the bytes PWCoCo 1.1.1 writes. Without `--exact` (the default mode) it
-corrects the original's errors, each named in a `Note:` line (docs/CORRECTIONS.md), and gives the
-`--exact` bytes wherever no correction applies. Both modes have a batch mode: one data set against
-many, many against many, or a table of jobs, in one call (see "Batch mode").
+statistics, then coloc's approximate Bayes factors on every pair of conditioned data sets). It
+has two modes, with different code underneath:
+
+* **default mode** (no mode option): PWCoCo's flow and files, with the selection and conditioning
+  of [cojo_fast](https://github.com/fast-genetics/cojo_fast) (GCTA-COJO's method) and the
+  colocalisation of [coloc_fast](https://github.com/fast-genetics/coloc_fast) (coloc's `coloc.abf`,
+  including its rule for priors), both used as libraries; the original's errors corrected. Every
+  value that differs from `--exact` is named in a `Note:` line (docs/CORRECTIONS.md). Use this
+  unless an existing analysis must be reproduced.
+* **`--exact`**: the direct port of PWCoCo 1.1.1's own code (`src/cond.rs`, `src/coloc.rs`,
+  `src/panel.rs`, `src/run.rs`); it writes the bytes PWCoCo 1.1.1 writes, errors included. It is
+  slower than the default mode with large reference panels (docs/BENCHMARKS.md).
+
+Both modes have a batch mode: one data set against many, many against many, or a table of jobs,
+in one call (see "Batch mode").
 
 ## What of the original is here, and what is not
 
@@ -17,7 +27,7 @@ many, many against many, or a table of jobs, in one call (see "Batch mode").
 | every option of `options.cpp` (list below), unknown options ignored as the original ignores them | yes |
 | `--out_cond` (`.cojo` files), `--verbose` (`.badfreq` files), appending to an existing `<out>.coloc` | yes |
 | the log (`<log>.txt` and standard output), with fmt 7.0.3's number formats and spdlog's layout | yes; time stamps in UTC (the original uses local time) |
-| OpenMP threads (`--threads`) | `--exact` in a two-file run (one call with one `--sum_stats1` and one `--sum_stats2` file, that is one pair): echoed in the log, as the original does; batch and folder modes, and the default mode: threads over pairs and data sets (results do not depend on it) |
+| OpenMP threads (`--threads`) | `--exact` in a run of one pair (one call with one `--sum_stats1` and one `--sum_stats2` file): echoed in the log, as the original does; batch and folder modes, and the default mode: threads over pairs and data sets (results do not depend on it) |
 | the Python interface of the original (`PYTHON_INC`), Windows builds | no |
 | where the original crashes (exit 134 or 139) or reads undefined memory | `--exact` stops: a message on standard error naming the cause and the source line, exit status 3 (`tests/exact_stops.tsv`) |
 
@@ -56,10 +66,10 @@ original) does; "default" is what the default mode does differently. Defaults in
 | `--cond_ssize` | coloc uses the conditional effective sample size |
 | `--verbose` | `--out_cond`, plus `.badfreq` files (below) |
 | `--pairwise` | folder mode: every pair of files, names kept as they are |
-| `--threads T` | exact two-file run: echoed in the log only (8). Batch and folder modes, and every default-mode run: threads used (default mode: all cores; 1-4096, else exit 2). Results never depend on it |
+| `--threads T` | exact run of one pair: echoed in the log only (8). Batch and folder modes, and every default-mode run: threads used (default mode: all cores; 1-4096, else exit 2). Results never depend on it |
 | `--help`, `--version` | print, then go on (as the original does) |
-| `--exact` | the original's bytes and stops; without it, the default mode |
-| `--no-fix N[,N...]` | default mode with these corrections off (numbers of docs/CORRECTIONS.md; for tests) |
+| `--exact` | the port of PWCoCo's code: the original's bytes and stops; without it, the default mode (cojo_fast and coloc_fast) |
+| `--no-fix N[,N...]` | default mode with these corrections off (7, 8, 9, 11, 16, 23; for tests). 1-6 and 13 are part of the default mode's methods: accepted, ignored, with a Note. `--no-fix 9` runs folder mode through the port of PWCoCo's code |
 | `--exact-members CS1,CS2,V1,V2` | `--exact` only (exit 2 otherwise): four 0/1 values, `cond_ssize` of data set 1's and of data set 2's analysis, `verbose` of data set 1's and of data set 2's; see "Which output of the original" |
 | `--sum_stats1_list F`, `--sum_stats2_list F`, `--batch T`, `--batch-stop-on-error` | batch mode (below) |
 
@@ -103,18 +113,23 @@ without `--pairwise`, `<file>.exp` for data set 1 and `<file>.out` for data set 
 * `<out>.<name>.<SNP>.cojo` with `--out_cond` or `--verbose`, for each signal `<SNP>` of a data set
   with two or more signals: its estimates conditioned on the other signals.
 * `<out>.<name>.badfreq` with `--verbose`, when variants of the data set failed the allele or
-  frequency check.
+  frequency check (`--exact`); in the default mode `<out>.<name>.badsnps` (allele check) and
+  `<out>.<name>.freq.badsnps` (frequency check), cojo_fast's files with GCTA's columns.
+* In the default mode the `.cojo` files are cojo_fast's (GCTA's `.cma.cojo` columns, without
+  PWCoCo's r2 column per signal).
 * `<log>.txt`; batch and default folder mode: also `<out>.batch.tsv` (below).
 
-Standard error: Notes (default mode, `Note: correction N (name): ...`), warnings, and errors
+Standard error: Notes (default mode: `Note: correction N (name): ...` for an error of the original
+that is corrected, `Note: default method (name): ...` where GCTA-COJO's or coloc's method gives
+another value than PWCoCo's, for example coloc's prior rule), warnings, and errors
 (`pwcoco_fast: error: ...`; in `--exact`, the stop message).
 
 Exit status. Exact: as the original, 0 after most fatal errors and 1 when a summary-statistics
 file cannot be read; 1 also when a batch pair failed; 2 malformed `--exact-members` or batch
 arguments; 3 where `--exact` stops. Default: 0 finished (also: stopped at `--init_h4`, or no
 signal); 1 a batch or folder-mode pair failed; 2 command line or batch table; 4 summary-statistics
-file; 5 panel; 6 no analysis possible (no variant in common, none left after the MAF filter); 7 an
-undefined numerical state not covered (should not happen). docs/CORRECTIONS.md lists every
+file; 5 panel; 6 no analysis possible (no variant in common, none left after the MAF filter); 7
+cojo_fast's selection or conditioning stops (its message follows). docs/CORRECTIONS.md lists every
 correction with its Note.
 
 ## Batch mode
@@ -140,14 +155,14 @@ A run is a batch when either side has more than one file, a list option is given
   paths (`sum_stats*`, `@file`, `bfile`, `out`) are relative to the table's folder. Every other
   option comes from the command line and holds for every job.
 * Files: one `<out>.coloc` per distinct `out`, rows in job order whatever `--threads`; `.included`,
-  `.cojo`, `.badfreq` named as a two-file run names them (a file several jobs write holds the same
-  bytes for all). Each pair's files are those of its two-file run of the same mode. Exit 2 before
+  `.cojo`, `.badfreq` named as a run of one pair names them (a file several jobs write holds the same
+  bytes for all). Each pair's files are those of its own run (one run per pair) in the same mode. Exit 2 before
   anything runs for duplicate jobs (same two files, same `out`) and for the same `<name>` from two
   different files under one `out`. Two jobs that would write different contents to one file name
   (in `--exact`, data set 1's `.cojo` files, which depend on the partner, bug 2) are found when the
   later of them has run: exit 2, and no file of the batch is written: give them different `out`.
 * `<out>.coloc` is written to `<out>.coloc.part` (an existing `<out>.coloc` copied in first, so
-  appending works as in two-file runs) and renamed at the end; the other files likewise go to
+  appending works as in runs of one pair) and renamed at the end; the other files likewise go to
   `<file>.part` first. A killed batch leaves the old files unchanged and its results so far in the
   `.part` files. Run it again.
 * `<out>.batch.tsv` (the command line's `--out`; replaced each run): one row per job, columns `job`
@@ -200,7 +215,7 @@ data set 2 in turn.
 sub-folders skipped (Note); without `--pairwise` a file of DIR1 is paired with the file of the same
 name in DIR2 (data sets named `<file>.exp` and `<file>.out`; no common name: exit 4), with
 `--pairwise` every file of DIR1 with every file of DIR2 (names as they are). The pairs run as a
-batch (one `<out>.coloc`, `<out>.batch.tsv`, exit 1 if a pair failed), each with its two-file
+batch (one `<out>.coloc`, `<out>.batch.tsv`, exit 1 if a pair failed), each with its one-pair
 result.
 
 `--exact`:
@@ -227,7 +242,7 @@ entry and its "too low" warning (bug 5), ties of conditional p-values that under
 
 * (a) the panel, `panel.rs`: `Reference::read_bimfile`, `match_bim`, `sanitise_list`,
   `read_famfile`, `read_bedfile`, `filter_snp_maf`. Depends on the panel files, `--chr`, `--maf`
-  and, in two-file mode, on the union of the variant names of both data sets (the subset kept).
+  and, in a run of one pair, on the union of the variant names of both data sets (the subset kept).
   The genotypes, allele counts and the MAF filter are per variant and do not depend on the subset.
 * (b) one data set, `cond.rs`: `CondAnalysis::prepare` (matching to the panel, the stepwise
   selection). Depends on the data set, the panel of (a), `--freq_threshold`, its p cut-off,
@@ -257,18 +272,22 @@ cargo test --release      # a few minutes on 8 cores
   needs no original. `PWCOCO_GOLDEN_ONLY` (part of the case ids) runs a subset,
   `PWCOCO_GOLDEN_REPORT` (a file) writes the per-case table.
 * `tests/golden.rs`, test `default_vs_exact`: every key case in the default mode too: the files
-  of `--exact`, or a difference explained by the corrections that the run's Notes name (it searches
-  `--no-fix` sets for the explanation).
-* `tests/default.rs`: `tests/default_cases.tsv`, a changing and a non-changing case per correction,
+  of `--exact`, or a difference explained by the Notes of the run (corrections, found by
+  turning switches off with `--no-fix`, and the default method's differences, checked on the rows
+  and files they name); nothing unexplained. `default_vs_previous` (with `PWCOCO_PREVIOUS_BIN`)
+  compares the default mode with an earlier release's.
+* `tests/default.rs`: `tests/default_cases.tsv`, a changing and a non-changing case per correction
+  and a case per difference of the default method (`m_*`),
   against `tests/expected_default/` (the port's own output, reviewed by hand;
   `PWCOCO_DEFAULT_BLESS=1` rewrites it, then review each case). Extra inputs in
   `tests/data_default/`.
-* `tests/batch.rs`: batch runs against the two-file runs of the same pairs (both modes, 1, 2 and 8
+* `tests/batch.rs`: batch runs against one run per pair of the same pairs (both modes, 1, 2 and 8
   threads), the failure paths, a killed batch.
 * `tests/examples.rs`: `selftest`, and the commands of `examples/README.md` against
   `examples/expected`.
-* `pwcoco_fast selftest`: six bundled runs (two-file in both modes, one batch) against the
-  original's files, compiled into the binary.
+* `pwcoco_fast selftest`: six bundled runs compiled into the binary: four with `--exact` (three
+  runs of one pair, one batch) against the original's files, two in the default mode against its
+  reviewed files.
 * The public campaign (`validation/public/`, below) compares `--exact` with the original on
   public data; it is run on demand, not by `cargo test`.
 
@@ -276,7 +295,7 @@ cargo test --release      # a few minutes on 8 cores
 
 | File | Holds |
 |---|---|
-| `src/run.rs` | the original's `options.cpp`: options, the order of a two-file run's steps, the initial colocalisation, the pair (`pair_work`), the log lines, folder mode of `--exact`, the help text |
+| `src/run.rs` | the original's `options.cpp`: options, the order of the steps of a run of one pair, the initial colocalisation, the pair (`pair_work`), the log lines, folder mode of `--exact`, the help text |
 | `src/pheno.rs` | reading summary statistics (`data.cpp`), both modes; phenotypic variance |
 | `src/panel.rs` | the PLINK panel as the original reads it: `.bim`, `.fam`, `.bed`, name matching, MAF filter |
 | `src/cond.rs` | `cond_analysis` (`conditional.cpp`): allele matching, stepwise selection, joint and conditional estimates, `.cojo` and `.badfreq` |
@@ -284,10 +303,12 @@ cargo test --release      # a few minutes on 8 cores
 | `src/coloc.rs` | coloc's approximate Bayes factors (`coloc.cpp`, `helper_funcs.cpp`), the `.coloc` rows |
 | `src/out.rs` | standard output and the log as spdlog writes them, file opening |
 | `src/util.rs` | the original's helpers (`checkEntry`, the median with `std::stable_sort`, `getline`), file reading, exit statuses |
-| `src/fix.rs` | the corrections of the default mode, one switch each (docs/CORRECTIONS.md) |
+| `src/fix.rs` | the corrections of the default mode (switches 7, 8, 9, 11, 16, 23) and the Notes (docs/CORRECTIONS.md) |
+| `src/combined.rs` | the default mode's methods: the glue to cojo_fast (library) and coloc_fast, PWCoCo's flow and files around them |
 | `src/batch.rs` | batch mode and default folder mode: jobs, what is shared, threads, `<out>.batch.tsv` |
 | `src/main.rs` | the command line around the original's options (`--exact`, `--no-fix`, batch options), `selftest` |
 | `src/selftest.rs`; `src/selftest_cases.rs`, `src/selftest_expected/` | `selftest`; its cases and expected files, written by `tests/make_selftest.py` (do not edit) |
+| [cojo_fast](https://github.com/fast-genetics/cojo_fast) and [coloc_fast](https://github.com/fast-genetics/coloc_fast), pinned by tag in `Cargo.toml` | the default mode's selection, conditioning and colocalisation (their library interfaces) |
 | [fast_core](https://github.com/fast-genetics/fast_core), pinned by tag in `Cargo.toml` | number formatting and parsing as C++ and fmt do it (`fast_cxx`), glibc's maths (`fast_libm`), Eigen's reductions (`fast_eigen`), DCDFLIB's chi-square (`fast_dcdflib`); each with its own answer key |
 | `tests/cases.tsv`, `tests/expected/` | the answer key: the bundled cases and what build A of the original wrote (SHA-256 manifest and gzip blobs), made by `tests/make_golden.py` |
 | `tests/cases_members.tsv`, `tests/expected_members/`, `tests/members_base.tsv` | the per-object member cases (`--exact-members`), made by `tests/make_golden_members.py` |
@@ -306,8 +327,10 @@ cargo test --release      # a few minutes on 8 cores
   `batch.rs` and `selftest*`, and the tag of fast_core) comes with the validation rerun: the
   whole of `cargo test --release`, and the public campaign compared with the original
   (`validation/public/compare_port.py` on the port's runs of `campaign/cases_pairs.tsv` and
-  `cases_sets.tsv`). `--exact` must keep writing the original's files byte for byte; the default
-  mode must keep giving the `--exact` files wherever no correction applies. A change to
+  `cases_sets.tsv`), and the default mode against `--exact` on the campaign
+  (`validation/default_mode/run_modes.py` and `compare.py`). `--exact` must keep writing the
+  original's files byte for byte; every difference of the default mode from `--exact` must be
+  named by a Note. A change to
   `batch.rs` comes with `tests/batch.rs` and `validation/public/batch_sets.py`.
 * The order of floating-point operations is part of the result. Do not reorder a sum, replace a
   division by a multiplication, or let the compiler fuse a multiply and an add.

@@ -30,22 +30,24 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
 
 [[package]]
-name = "cojo_fast_lib"
-version = "2.2.1"
+name = "cojo_fast"
+version = "2.3.0"
 dependencies = [
- "fast_dcdflib 0.7.0",
+ "fast_dcdflib 0.14.0",
  "fast_tabix",
+ "flate2",
+ "md-5",
  "memchr",
  "rayon",
 ]
 
 [[package]]
 name = "coloc_fast"
-version = "0.1.2"
-source = "git+https://github.com/fast-genetics/coloc_fast?tag=v0.1.2#138265cca01499216ed2b1e650f182e44a220773"
+version = "0.1.3"
+source = "git+https://github.com/fast-genetics/coloc_fast?tag=v0.1.3#041fbd8e72a2b7b3a4ec9a727faa7cec28a87a0f"
 dependencies = [
- "fast_base 0.3.0",
- "fast_libm 0.3.0",
+ "fast_base 0.14.0",
+ "fast_libm 0.14.0",
  "fast_rlib",
  "fast_rstats",
  "flate2",
@@ -126,8 +128,8 @@ checksum = "0e9c71c2167ca323c882b99918929403426e2373ea17242ff5653e0d5e1058be"
 
 [[package]]
 name = "fast_base"
-version = "0.3.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.3.0#c94801f90e28a78f4f5af8ed1cea65d7fcb51397"
+version = "0.14.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.14.0#e59cd59e18dba3476424785f23b7917b6b5a7f74"
 
 [[package]]
 name = "fast_base"
@@ -141,10 +143,10 @@ source = "git+https://github.com/fast-genetics/fast_core?tag=v0.25.0#8750121b789
 
 [[package]]
 name = "fast_dcdflib"
-version = "0.7.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.7.0#1c0e43f3dbad449d18a5ee2e86c57c508198e229"
+version = "0.14.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.14.0#e59cd59e18dba3476424785f23b7917b6b5a7f74"
 dependencies = [
- "fast_libm 0.7.0",
+ "fast_libm 0.14.0",
 ]
 
 [[package]]
@@ -165,13 +167,8 @@ dependencies = [
 
 [[package]]
 name = "fast_libm"
-version = "0.3.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.3.0#c94801f90e28a78f4f5af8ed1cea65d7fcb51397"
-
-[[package]]
-name = "fast_libm"
-version = "0.7.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.7.0#1c0e43f3dbad449d18a5ee2e86c57c508198e229"
+version = "0.14.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.14.0#e59cd59e18dba3476424785f23b7917b6b5a7f74"
 
 [[package]]
 name = "fast_libm"
@@ -194,26 +191,27 @@ dependencies = [
 
 [[package]]
 name = "fast_rlib"
-version = "0.3.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.3.0#c94801f90e28a78f4f5af8ed1cea65d7fcb51397"
+version = "0.14.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.14.0#e59cd59e18dba3476424785f23b7917b6b5a7f74"
 dependencies = [
- "fast_base 0.3.0",
- "fast_libm 0.3.0",
+ "fast_base 0.14.0",
+ "fast_libm 0.14.0",
 ]
 
 [[package]]
 name = "fast_rstats"
-version = "0.3.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.3.0#c94801f90e28a78f4f5af8ed1cea65d7fcb51397"
+version = "0.14.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.14.0#e59cd59e18dba3476424785f23b7917b6b5a7f74"
 dependencies = [
- "fast_base 0.3.0",
- "fast_libm 0.3.0",
+ "fast_base 0.14.0",
+ "fast_libm 0.14.0",
+ "flate2",
 ]
 
 [[package]]
 name = "fast_tabix"
-version = "0.7.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.7.0#1c0e43f3dbad449d18a5ee2e86c57c508198e229"
+version = "0.14.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.14.0#e59cd59e18dba3476424785f23b7917b6b5a7f74"
 dependencies = [
  "flate2",
 ]
@@ -301,14 +299,15 @@ dependencies = [
 
 [[package]]
 name = "pwcoco_fast"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
- "cojo_fast_lib",
+ "cojo_fast",
  "coloc_fast",
- "fast_base 0.3.0",
+ "fast_base 0.14.0",
  "fast_cxx",
  "fast_dcdflib 0.25.0",
  "fast_eigen",
+ "fast_libm 0.14.0",
  "fast_libm 0.25.0",
  "flate2",
  "rayon",

@@ -189,40 +189,93 @@ python3 validation/public/batch_sets.py --binary target/release/pwcoco_fast --in
     --group REGION --work WORK --out result.tsv
 ```
 
+## The two modes
+
+* **`--exact`** is the direct port of PWCoCo 1.1.1's own code (`src/run.rs`, `src/pheno.rs`, `src/panel.rs`,
+  `src/cond.rs`, `src/coloc.rs`). Everything above this section is about it: it writes PWCoCo's files byte for byte.
+* **The default mode** runs PWCoCo's flow and writes its files, but the selection and conditioning are cojo_fast's
+  (GCTA-COJO's method) and the colocalisation is coloc_fast's (coloc's `coloc.abf`, with its rule for priors), both
+  used as libraries (`src/combined.rs`); PWCoCo's errors in the steps around them are corrected. Every value that
+  differs from `--exact` is named by a Note ([CORRECTIONS.md](CORRECTIONS.md)). cojo_fast and coloc_fast are each
+  validated against GCTA-COJO and coloc in their own repositories; this page checks the default mode against `--exact`.
+
 ## The default mode against `--exact`
 
-The default mode corrects the errors of the original that [CORRECTIONS.md](CORRECTIONS.md)
-lists, and says so in a `Note:` line for each value it changes. The test `default_vs_exact`
-(`tests/golden.rs`) runs every case of the key that `--exact` reproduces (818) in both modes. A
-difference passes only when the Notes of that run name the corrections that explain it: the test
-runs the case again with exactly the corrections its Notes name switched off (`--no-fix`), adds
-those that the new run's Notes name, and requires every result file to equal `--exact`'s
-(what is compared: [CORRECTIONS.md](CORRECTIONS.md), "What the claim covers").
+The test `default_vs_exact` (`tests/golden.rs`) runs every case of the key that `--exact` reproduces (818) in both
+modes. A difference passes only when the Notes of the default run explain it: a correction whose switch, turned off
+(`--no-fix`), removes the difference; or a difference of the default method whose Note names the rows or files that
+differ (what is compared: [CORRECTIONS.md](CORRECTIONS.md), "What the tests compare").
 
-* **114 of the 818 cases** give the same files in both modes
-  ([`default_vs_exact.tsv`](results/default_vs_exact.tsv), one row per case with the corrections
-  that explain it).
-* **Every other case** (704) differs by named corrections. The number of cases in which each
-  correction changed a result (one case can have several; the counts by correction and by
-  combination are in [`default_vs_exact_summary.tsv`](results/default_vs_exact_summary.tsv)):
+* **51 of the 818 cases** give the same files in both modes;
+* **767** differ, every difference named by a Note; **0** are unexplained
+  ([`default_vs_exact.tsv`](results/default_vs_exact.tsv), one row per case with what explains it; counts by reason and
+  by combination in [`default_vs_exact_summary.tsv`](results/default_vs_exact_summary.tsv));
+* in the other **136** cases `--exact` stops (the original crashes or reads undefined memory).
 
-| Correction | Cases |
+| What explains a difference | Cases |
 |---|---:|
-| 4, H1 and H2 of the rows with `unconditioned` in data set 1 | 685 |
-| 7, values of exactly 1 kept as values | 83 |
-| 11, failures reported with a message and a status | 75 |
-| 16, option ranges said | 35 |
-| 8, header | 18 |
-| 2, `.cojo` reference alleles | 7 |
-| 9, folder mode | 7 |
+| correction 4, H1 and H2 of the rows with `unconditioned` in data set 1 | 547 |
+| correction 11, failures reported with a message and a status | 134 |
+| default method: `.cojo` files are cojo_fast's | 83 |
+| correction 7, values of exactly 1 kept as values | 59 |
+| default method: `.badfreq` files are cojo_fast's `.badsnps` | 34 |
+| both modes stop (with different messages or statuses) | 29 |
+| default method: the run stops where GCTA-COJO's method stops (`stops`) | 21 |
+| default method: rows coloc refuses | 18 |
+| the last digits of a posterior (relative difference below 1e-5) | 11 |
+| conditional estimates (rows conditioned on a signal; GCTA-COJO's and PWCoCo's sums) | 9 |
+| default method: non-finite values | 6 |
+| default method: b = 0 kept | 4 |
+| default method: coloc's prior rule | 4 |
+| correction 8, header | 2 |
+| correction 9, folder mode | 2 |
+| default method: colocalisation refused | 1 |
+| default method: panel columns | 1 |
 
-* **Each correction on its own.** [`tests/default_cases.tsv`](../tests/default_cases.tsv) has, for
-  each correction, one case in which it changes a result and one in which it does not, against
-  files that were reviewed by hand (`tests/expected_default/`; `PWCOCO_DEFAULT_BLESS=1` rewrites
-  them, to be reviewed again). `tests/default.rs` also checks which files differ from `--exact`
-  and which Notes are written.
+One case can have several reasons. **Each correction and each default method on its own:**
+[`tests/default_cases.tsv`](../tests/default_cases.tsv) has 56 cases: for each correction one in which it changes a
+result and one in which it does not, and for each difference of the default method a case in which it acts (`m_*`),
+against files that were reviewed by hand (`tests/expected_default/`; `PWCOCO_DEFAULT_BLESS=1` rewrites them, to be
+reviewed again). `tests/default.rs` also checks which files differ from `--exact` and which Notes are written.
 
 **Repeat:** `cargo test --release default`.
+
+## The default mode on the public campaign
+
+The campaign's inputs (1000 Genomes Europeans, 633 people, each region cut to 1 Mb; GWAS Catalog and eQTL Catalogue
+summary statistics), run in both modes with this release's binary, one thread, each pair on its own
+(`validation/default_mode/run_modes.py`), and compared by `validation/default_mode/compare.py`. The tables are in
+[`results/`](results), `default_vs_exact_campaign_pairs_*.tsv` and `default_vs_exact_campaign_sets_*.tsv`.
+
+| | 1,063 pairs | 10 regions of 60 traits (600 pairs) |
+|---|---:|---:|
+| pairs that fail in either mode | 0 | 0 |
+| selected signals (pair sides with the same variants) | 2,104 of 2,104 | 1,168 of 1,168 |
+| `.included` files with the same variants | 2,104 of 2,104 | 1,168 of 1,168 |
+| first (unconditioned) row: pairs that differ by more than 1e-6 (at all) | 106 (125) | 38 (51) |
+| first row: largest difference of a posterior | 0.105 | 0.287 |
+| first row: pairs whose H4 crosses 0.8 | 0 | 0 |
+| first row: pairs whose number of variants differs | 1 | 0 |
+| rows conditioned on a signal, in both modes | 7,419 | 9,931 |
+| of these, rows whose H4 differs by more than 1e-6 | 8 (largest 0.0019) | 0 |
+| pairs with a row at H4 >= 0.8: `--exact` / default | 30 / 30 | 42 / 42 |
+| pairs with a row at H3 >= 0.8: `--exact` / default | 165 / 165 | 86 / 86 |
+| pairs whose conclusion at 0.8 differs | 0 | 0 |
+
+* **Every pair whose first row differs has 10,000 variants or more** in its colocalisation: coloc's prior rule lowers
+  p1 and p2 there (`Note: default method (prior rule)`), PWCoCo does not. With fewer variants the first rows are the same.
+* **The one pair whose number of variants differs** (`GCST90239664_6_30802341_QTD000266_ENSG00000204528`, 11,455 against
+  11,454 in the first row) is in the MHC; the cause was not examined (open).
+* **Rows conditioned on a signal** differ where the conditional estimates of GCTA-COJO's method and of PWCoCo's code
+  differ in the last digits, and where the prior rule applies.
+* **The 10 regions as batch calls** (one call per region, one thread): 10,531 rows in both modes,
+  10,286 with the same number of variants and the same posteriors as text; the others differ as the pairs do.
+* **Against the prototype of the default mode** (measured before this release, on cojo_fast and coloc_fast of the same
+  methods): every row is the same, in all 8,482 rows of the pairs, 10,531 of the regions and 182 of the two
+  whole-chromosome pairs.
+
+**Repeat:** `validation/default_mode/run_modes.py` on `validation/public/campaign/cases_pairs.tsv` and `cases_sets.tsv`
+(both modes), then `compare.py --runs DIR --cases CASES --out PREFIX`.
 
 ## The batch
 
@@ -251,7 +304,7 @@ made there, and the release binary is built there.
   [AGENTS.md](../AGENTS.md) asks before a push). That finds code that does not compile there and
   runs none of it. It is weaker than running the tests there. Last check: 2026-12-15, on Linux
   x86-64, with rustc 1.99.1 (58cf8f9c3 2026-10-13) and cargo 1.99.1 (the toolchain of
-  `rust-toolchain.toml`), source of commit 47e19d0 (the source files are unchanged since):
+  `rust-toolchain.toml`), source of release 0.2.0 (all three targets pass):
 
   | Target | Command (after `rustup target add TARGET`) | Result |
   |---|---|---|
@@ -272,16 +325,19 @@ made there, and the release binary is built there.
 
 ## The result tables
 
-In [`results/`](results), written by the tests and scripts, not typed, all with the source files of
-commit 47e19d0 on 2026-12-15:
+In [`results/`](results), written by the tests and scripts, not typed: the default mode's tables
+(`default_vs_exact*`) with the source of release 0.2.0, the others with the source files of commit
+47e19d0 on 2026-12-15 (`--exact` is unchanged since; `golden_exact.tsv` and `batch_vs_twofile.tsv`
+were written again with 0.2.0 and are the same):
 
 | File | Rows | Written by |
 |---|---|---|
 | [`golden_exact.tsv`](results/golden_exact.tsv) | every key and member case: identical, or stop with the reason of `tests/exact_stops.tsv` | `PWCOCO_RESULTS_DIR=docs/results cargo test --release --test golden golden` |
-| [`default_vs_exact.tsv`](results/default_vs_exact.tsv), [`default_vs_exact_summary.tsv`](results/default_vs_exact_summary.tsv) | the 818 cases `--exact` reproduces: identical, or the corrections that explain the difference; counts by correction and by combination | the same, test `default_vs_exact` |
+| [`default_vs_exact.tsv`](results/default_vs_exact.tsv), [`default_vs_exact_summary.tsv`](results/default_vs_exact_summary.tsv) | the 818 cases `--exact` reproduces: identical, or what explains the difference; counts by reason and by combination | the same, test `default_vs_exact` |
+| `default_vs_exact_campaign_pairs_*.tsv`, `default_vs_exact_campaign_sets_*.tsv` | the public campaign in both modes: failures, first rows, signals, conditioned rows, conclusions, `.included` files, CPU time, the median pair | `validation/default_mode/compare.py` |
 | [`batch_vs_twofile.tsv`](results/batch_vs_twofile.tsv) | the 186 pair comparisons of the batch: mode, threads, shape, pair | `PWCOCO_RESULTS_DIR=docs/results cargo test --release --test batch batch_equals_two_file_runs` |
 | [`campaign_pairs.tsv`](results/campaign_pairs.tsv), [`campaign_sets.tsv`](results/campaign_sets.tsv) | each campaign case, `--exact` run of one pair against build A's manifest | `validation/public/compare_port.py --run BIN --table` |
-| [`campaign_sets_batch.tsv`](results/campaign_sets_batch.tsv) | each pair of the 10 sets as batches, both modes, 1 and 8 threads | `validation/public/batch_sets.py --pairs-out` |
+| [`campaign_sets_batch.tsv`](results/campaign_sets_batch.tsv) | each pair of the 10 sets as batches, both modes of 0.1.0 (`--exact` unchanged since), 1 and 8 threads | `validation/public/batch_sets.py --pairs-out` |
 | [`campaign_readme_members.tsv`](results/campaign_readme_members.tsv) | the 110 README-build runs of the campaign against `--exact --exact-members` | `validation/public/readme_port.py` |
 | [`campaign_readme_earlier.tsv`](results/campaign_readme_earlier.tsv) | the 218 earlier runs of the original against `--exact --exact-members` (the first setting they match) | the port run on each run's case and compared with its files in the same way; those runs' files are not in this repository, only their settings in `readme_vs_a.tsv` |
 

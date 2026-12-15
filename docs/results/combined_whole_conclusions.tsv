@@ -1,7 +1,0 @@
-comparison	conclusion	yes_yes	yes_no	no_yes	no_no
-own vs combined	some row H4 >= 0.8	1	0	0	1
-own vs combined	some row H3 >= 0.8	2	0	0	0
-exact vs own	some row H4 >= 0.8	1	0	0	1
-exact vs own	some row H3 >= 0.8	2	0	0	0
-exact vs combined	some row H4 >= 0.8	1	0	0	1
-exact vs combined	some row H3 >= 0.8	2	0	0	0

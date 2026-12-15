@@ -1,53 +1,120 @@
-# The default mode's corrections
+# The default mode, and what it corrects
 
-Without `--exact`, pwcoco_fast corrects the errors of PWCoCo 1.1.1 listed below. Each correction is
-one switch at the one place the original's behaviour is reproduced (marked `QUIRK(bug N)` in the
-source). Where a correction changes a value of a result file, or ends a run with an error where the
-original goes on or crashes, a line goes to standard error and to the log:
+pwcoco_fast has two modes, with different code underneath.
+
+* **The default mode** (no mode option) runs PWCoCo's flow (the initial colocalisation, its
+  `--init_h4` stop, which data sets are conditioned on what, which pairs are colocalised, the
+  output files) with the methods of two other tools of this organisation: the stepwise selection
+  and the conditional estimates of [cojo_fast](https://github.com/fast-genetics/cojo_fast)
+  (GCTA-COJO's method, used as a library) and every colocalisation by
+  [coloc_fast](https://github.com/fast-genetics/coloc_fast) (coloc's `coloc.abf`, including coloc's
+  rule for priors). The reading of the summary statistics, the options, folder mode and the errors
+  are this repository's, with the corrections below.
+* **`--exact`** runs the direct port of PWCoCo 1.1.1's own code (`src/cond.rs`, `src/coloc.rs`,
+  `src/panel.rs`, `src/run.rs`) and writes PWCoCo's files byte for byte, its errors included. It is
+  for reproducing an existing analysis. It is slower than the default mode with large reference
+  panels ([BENCHMARKS.md](BENCHMARKS.md#people-in-the-reference-panel)).
+
+Release 0.1.0's default mode was the port of PWCoCo's code with 13 corrections. From 0.2.0 that
+code runs only with `--exact`; what changed for a 0.1.0 user is in
+[releases/v0.2.0.md](releases/v0.2.0.md).
+
+Every place where the default mode gives another value than `--exact` writes a line to standard
+error and to the log, of one of two kinds:
 
     Note: correction N (name): what was changed, and what the original does
+    Note: default method (name): what the default mode's method does, and what PWCoCo does
 
-An error exit that a correction makes writes this Note just before its `pwcoco_fast: error:` line
-(for example correction 11 for an unknown or repeated option, 8 for a header the default mode
-refuses, 16 for a value outside what an option can take). An error the original makes too (a file
-that cannot be read) has no Note.
+A **correction** is an error of PWCoCo 1.1.1 (numbered as in [PWCOCO_NOTES.md](PWCOCO_NOTES.md)).
+A **default method** Note is a place where GCTA-COJO's or coloc's method differs from PWCoCo's
+without either being an error: the default mode follows the two tools, `--exact` follows PWCoCo.
 
-**What the claim covers, and what the test compares.** The result files are `.coloc`, `.included`,
-`.cojo` and `.badfreq`. For a run whose `--exact` run does not stop (exit 3): with the corrections
-its Notes name turned off (`--no-fix N,...`), the default mode writes the result files of `--exact`,
-byte for byte. A correction can act only when another is off (with 16 off, a panel's chromosome X
-is skipped and correction 11 then ends the run, as in the held-out review's calls c0666 and c0668):
-the run with the named corrections off writes its own Notes, and those corrections are turned off
-too, until the files are those of `--exact`; every correction turned off is one a Note named. The
-test `default_vs_exact` (`tests/golden.rs`) does exactly this for every case of the key, and the
-table [results/default_vs_exact.tsv](results/default_vs_exact.tsv) lists, per case, the corrections
-it turned off. Not compared, and without a Note: the log and standard output, where the default
-mode differs from `--exact` in wording (5, 13, 23), in the thread count it echoes (the default mode
-uses every core unless `--threads` is given) and in the Notes themselves; the exit status and the
-error messages, which differ wherever a correction ends a run.
+## The corrections
 
-`--no-fix N[,N...]` turns corrections off one by one (for tests and comparisons); `--exact` turns all
-of them off and also keeps the original's stops (exit 3). The numbers are those of the list of the
-original's errors; 10 is part of 9; 12, 14, 15 and 17 are part of 11. Where each error is in the
-original's source, how it was found, and the crashes: [PWCOCO_NOTES.md](PWCOCO_NOTES.md).
+Six corrections are switches, tested at the one place where the original makes the error (marked
+`QUIRK(bug N)` in the source): 7, 8, 9, 11, 16 and 23. `--no-fix N[,N...]` turns them off one by
+one (for tests and comparisons); `--exact` turns all of them off and also keeps the original's
+stops (exit 3). The others hold in the default mode because of its methods and cannot be turned
+off: `--no-fix 1`, `2`, `3`, `4`, `5`, `6` or `13` is accepted, has no effect, and writes
+`Note: --no-fix N: ignored, ...` (the numbers 10, 12, 14, 15 and 17 are parts of 9 and 11).
 
-| N | name | PWCoCo 1.1.1 | default mode | Note (shape) |
-|---|---|---|---|---|
-| 1 | members | `cond_ssize` and `verbose` of each analysis are never set (heap contents) | both set from `--cond_ssize` and `--verbose`, as `--exact` does; `--exact-members` is refused without `--exact` (exit 2) | none (the result is that of `--exact`) |
-| 2 | own alleles | matching data set 2 overwrites the shared reference allele, so data set 1's `.cojo` (refA, orientation of the LD r) and data set 2's `.badfreq` show the other data set's alleles | each data set's files use its own reference alleles | `K variants of D are shown with its own reference allele in <out>.D.<SNP>.cojo (S files: refA and the orientation of the LD r2 columns); the original uses E's alleles there (bug 2)`; `K rows of <file>.badfreq show the data set's own reference allele (RefA); ...` |
-| 3 | inverse restored | a candidate rejected by the collinearity test leaves its (one larger) inverse in place; if every remaining candidate is rejected, the empty candidate list is dereferenced | the inverse of the selected signals is restored; when every candidate is rejected the selection ends there | `[D] every remaining candidate failed the collinearity test: the selection ends with K signals (the original dereferences an empty vector)` |
-| 4 | H1/H2 order | rows of `.coloc` with SNP1 = unconditioned and SNP2 conditioned are computed with the data sets exchanged: H1 is data set 2's, H2 data set 1's | H1 belongs to data set 1 and H2 to data set 2 in every row | `K rows of <out>.coloc with SNP1 = unconditioned (...): H1 is D1's and H2 D2's; the original computes these rows with the data sets exchanged (...)` |
-| 5 | cut-off warning | with `--p_cutoff` above 1e-3 it warns "P value level is too low" | warns "too high". The backward step after every entry is kept: the wiki and the paper do not say that PWCoCo should switch to forward selection as GCTA does, so it is not changed | none (log wording) |
-| 6 | zero-p ties | conditional p-values that underflow to 0 tie and the first candidate in name order enters | among candidates tied at the smallest p, the one with the largest conditional chi-square enters (p = 0 in an input file is a value, not missing) | `[D] K candidates tie at conditional p = 0.0: X (conditional chi-square C) is taken; the original takes Y (chi-square C'), the first in name order` |
-| 7 | missing values | rows with b or se exactly 1 are dropped; `NA`, `.`, empty or non-numeric fields read as -1 (kept) | b or se of 1 are values; a row with a missing or non-numeric SNP, freq, b, se, N (and N_case when used) is dropped; se 0 rows are dropped as before | `F: K rows dropped for a missing or non-numeric value (column counts); the original reads such a value as -1 and keeps the row unless freq is missing`; `F: K rows with b or se exactly 1 kept as values (the original drops them)` |
-| 8 | header | any line with a field `SNP` is a header; the delimiter is chosen per line; any row with a 9th field makes the data set case-control | the header is the first line only (a later line with a field `SNP` is exit 4 naming the line; a first line that looks like data is exit 4); the header's delimiter is used for every line (tab, else comma, else space; runs of spaces are one); a UTF-8 BOM and CR line ends are removed. The header decides the trait type, nothing is guessed: 8 columns (7 when `--n1`/`--n2` gives N) quantitative; a 9th column named `n_case`, `ncase`, `n_cases`, `ncases`, `n_cas`, `ncas`, `cases` or `case` (any case, `-`/`.`/space read as `_`) case-control; a 9th column of any other name, or more than 9 columns, is exit 4 (the message names the columns and says to name the case column `N_case` or remove the extra columns). A row with more fields than the header is exit 4 naming the line; a row with fewer fields has its missing values missing (correction 7: dropped and counted when a needed value is missing) | before an error exit: `the file is refused (the error that follows); the original reads it its own way`; `F: K lines read with the header's delimiter (...)`; `F: K lines with runs of spaces read as one delimiter (...)` |
-| 9 | folder mode | files in the file system's listing order, every pair, sub-folders read as empty files, pairs after the first read the panel subset out of bounds | files in name order; sub-folders skipped; without `--pairwise` only files of the same name are paired (names get `.exp`/`.out`), with `--pairwise` every pair; each pair is run as the batch mode runs it, so each gives its two-file result (the result of a call with one `--sum_stats1` and one `--sum_stats2` file, that is one pair) | `D: K sub-folders skipped (...)`; `folder mode: K pairs, files in name order, ... each pair run as a two-file run (...)` |
-| 11 | errors | crashes, out-of-bounds reads and exit status 0 after fatal errors; unknown options ignored; an option given twice takes the last value | a message naming the option, file or line and a documented exit status (below); an option that takes a value, given twice, is an error (several files: `--sum_stats2 A B` or `--sum_stats2_list FILE`); a sample (`.fam`) line whose sex or phenotype is not a number is an error naming the file; a data set with no variant left, or whose backward step removes its last signal, has no signal (Note) instead of a crash; the genotype file is checked (magic bytes, length = 3 + variants x ceil(samples / 4)); in a run of one pair the panel is read before the unconditioned row is written, so a panel that cannot be read (empty, truncated or not PLINK's `.bed`, a `.fam` that is not a sample file: where the original computes from values it never set, `PWCOCO_NOTES.md`) ends the run with an error naming the file and no result file | `[D] no variant left after matching to the panel: ...`; `[D] the backward step removes the last selected SNP X (...): no signal is left ...`; before an error exit: `the run ends with the error that follows; the original goes on here, or crashes` |
-| 13 | log names | "Selected entry SNP", "does not meet threshold", "Erasing SNP" name the variant at the candidate's list position | name the variant itself | none (log only) |
-| 16 | ranges | `--chr` clamped to 1-23 and non-numeric values crash; panel chromosomes X, Y, XY, MT skipped; `--ld_window`, `--top_snp`, `--collinear`, `--maf`, `--freq_threshold`, `--init_h4`, `--coloc_pp` clamped silently | `--chr` takes 1-26, X, Y, XY, MT, `chr` prefixes; panel X/Y/XY/MT read as 23-26; a value outside a clamped range is clamped as before but said; values that cannot be valid (`--p_cutoff` outside (0, 1], negative sample sizes, `--threads` outside 1-4096) are errors | `K panel variants with chromosome X, Y, XY or MT read as 23 to 26 (the original skips them)`; `--O V is outside A to B: C is used (as the original does, without saying so)`; before an error exit: `the value is refused (the error that follows); the original uses or clamps it` |
-| 23 | spelling | "statistcs", "independednt", "algorthim", "Treshold to termine" | spelled right | none |
+| N | name | PWCoCo 1.1.1 (and `--exact`) | default mode | switch | Note (shape) |
+|---|---|---|---|---|---|
+| 1 | members | `cond_ssize` and `verbose` of each analysis are never set (heap contents) | not applicable: cojo_fast is given `--cond_ssize`; `--exact-members` is refused without `--exact` (exit 2) | no | none |
+| 2 | own alleles | matching data set 2 overwrites the shared reference allele, so data set 1's `.cojo` and data set 2's `.badfreq` show the other data set's alleles | each data set is matched to the panel on its own (cojo_fast) | no | none |
+| 3 | collinear round | a candidate rejected by the collinearity test leaves its inverse in place; if every remaining candidate is rejected, an empty vector is dereferenced | cojo_fast's selection keeps the inverse of the selected signals; when every remaining candidate of a round fails the collinearity test, the selection ends with the signals selected before that round | no | `[D] every remaining candidate failed the collinearity test: the selection ends with K signals (...)` |
+| 4 | H1/H2 order | rows with SNP1 = unconditioned and SNP2 conditioned are computed with the data sets exchanged | H1 belongs to data set 1 and H2 to data set 2 in every row | no | `K rows of <out>.coloc with SNP1 = unconditioned (...): H1 is D1's and H2 D2's; the original computes these rows with the data sets exchanged (...)` |
+| 5 | cut-off warning | with `--p_cutoff` above 1e-3 it warns "P value level is too low" | not applicable: cojo_fast's selection (see "selection above p = 1e-3" below) | no | none |
+| 6 | zero-p ties | conditional p-values that underflow to 0 tie and the first candidate in name order enters | the candidate with the largest conditional chi-square enters (cojo_fast, as GCTA) | no | `[D] K round(s) of the selection with conditional p-values tied at 0: the candidate with the largest conditional chi-square is taken (cojo_fast); ...` |
+| 7 | missing values | rows with b or se exactly 1 are dropped; `NA`, `.`, empty or non-numeric fields read as -1 (kept) | b or se of 1 are values; a row with a missing or non-numeric SNP, freq, b, se, N (and N_case when used) is dropped; se 0 rows are dropped as before | yes | `F: K rows dropped for a missing or non-numeric value (...)`; `F: K rows with b or se exactly 1 kept as values (...)` |
+| 8 | header | any line with a field `SNP` is a header; the delimiter is chosen per line; any row with a 9th field makes the data set case-control | the header is the first line only and decides the trait type; its delimiter is used for every line; a UTF-8 BOM and CR line ends are removed; a 9th column must be named as a case count (`N_case` and the like) | yes | before an error exit: `the file is refused (...)`; `F: K lines read with the header's delimiter (...)` |
+| 9 | folder mode | files in the file system's order, every pair, sub-folders read as empty files, pairs after the first read the panel subset out of bounds | files in name order; sub-folders skipped; without `--pairwise` only files of the same name are paired, with `--pairwise` every pair; each pair gives the result of its own run | yes | `D: K sub-folders skipped (...)`; `folder mode: K pairs, ...` |
+| 11 | errors | crashes, out-of-bounds reads and exit status 0 after fatal errors; unknown options ignored; an option given twice takes the last value | a message naming the option, file or line, and a documented exit status (below); an option that takes a value, given twice, is an error | yes | before an error exit: `the run ends with the error that follows; the original goes on here, or crashes` |
+| 13 | log names | log lines of the selection name the variant at the candidate's list position | not applicable: the selection's log lines are cojo_fast's | no | none |
+| 16 | ranges | `--chr` clamped to 1-23 and non-numeric values crash; `--ld_window`, `--top_snp`, `--collinear`, `--maf`, `--freq_threshold`, `--init_h4`, `--coloc_pp` clamped silently | `--chr` takes 1-26, X, Y, XY, MT and `chr` prefixes; a value outside a clamped range is clamped as before but said; values that cannot be valid are errors | yes | `--O V is outside A to B: C is used (...)`; before an error exit: `the value is refused (...)` |
+| 23 | spelling | "statistcs", "independednt", "algorthim", "Treshold to termine" | spelled right | yes | none |
 
 Not corrected (no effect on a result): 18 (speed only, see `AGENTS.md`), 19-22.
+
+With `--no-fix 9`, folder mode runs as the original's: through the port of PWCoCo's code, with its
+methods (the default mode's other corrections stay on). That is the one place where the default
+mode still runs the port's methods.
+
+## Where the default method differs
+
+These are not errors of PWCoCo: GCTA-COJO or coloc does a step another way, and the default mode
+follows them. Each writes `Note: default method (name): ...` where it changes a result.
+
+| name | PWCoCo 1.1.1 (and `--exact`, and 0.1.0's default mode) | default mode |
+|---|---|---|
+| prior rule | `--coloc_pp` p1, p2, p12 are used as given | coloc's rule: a prior p with p x nsnps >= 1 is lowered to 1/(nsnps + 1). The Note gives the colocalisation (data sets, SNP1, SNP2), the number of variants, the old and the new value, and says that `--exact` keeps PWCoCo's value. With the default priors (1e-4, 1e-4, 1e-5) this happens from 10,000 variants on |
+| selection above p = 1e-3 | a backward step after every entry, whatever the p cut-off | GCTA-COJO's rule: with `--p_cutoff` above 1e-3, signals are added forward only, with one backward elimination at the end; the signals can differ |
+| .cojo files | PWCoCo's conditional results, with an r2 column for each signal | cojo_fast's (GCTA's `.cma.cojo` columns, `NA` where a variant has no estimate), each data set with its own reference alleles; written once per run |
+| .badfreq files | `<out>.<name>.badfreq`, PWCoCo's columns | `<out>.<name>.badsnps` (allele check) and `<out>.<name>.freq.badsnps` (frequency check), cojo_fast's files with GCTA's columns (Note with `--verbose`) |
+| rows coloc refuses | rows with a frequency of 0 or 1, and a variant named twice, are used | left out of the colocalisations (coloc refuses them; the first of two rows of one name is kept) |
+| b = 0 kept | variants with b = 0 are left out of every colocalisation | kept (coloc keeps them) |
+| panel chromosomes | X, Y, XY and MT are skipped (0.1.0's default mode read them as 23 to 26) | cojo_fast reads only integer chromosome codes, as GCTA does, and stops reading the `.bim` at the first other code; recode the panel (`plink --output-chr 26`) to use them |
+| panel duplicate names | the first of two panel variants of one name is used | the second is renamed `<name>_<line>` (cojo_fast, as GCTA); a data set naming it matches the first |
+| panel columns | a `.bim` with more than six columns is read six fields at a time across the line ends, so the names shift and no variant matches | the first six columns of each line, as GCTA and PLINK read them |
+| missing allele | a row without A1 or A2 is checked on A1 only | the row fails the allele check of GCTA-COJO's method, which compares both alleles with the panel's, and is left out of selection and conditioning |
+| non-finite values | rows with `nan` or `inf` in freq, b, se or N are used | left out of selection and conditioning (GCTA-COJO's method cannot use them) |
+| stops | PWCoCo goes on (or crashes; `--exact` exit 3) where GCTA-COJO's method cannot go on, for example a sample size of 0 | the run ends with the error that follows (exit 4, 5 or 7) |
+| colocalisation refused | a colocalisation coloc cannot do (no variant in common after conditioning, or a variance of 0) gives a row anyway | coloc_fast refuses it: the row is not written; for the first (unconditioned) row the run stops |
+
+Every Note of the default method has the form `Note: default method (name): ...`, with the name of
+the table's first column. The prior rule's Note reads, for example:
+
+```
+Note: default method (prior rule): gwas_t3a.txt and gwas_t3b.txt, SNP1 unconditioned, SNP2 unconditioned (240 variants): p1 0.01 -> 0.00414938, p2 0.01 -> 0.00414938; coloc lowers a prior p to 1/(nsnps + 1) when p x nsnps >= 1; PWCoCo does not, and --exact keeps its value
+```
+
+Without a Note, because no value of a result file changes: `log_abf_all` in `.coloc` is the log of
+coloc's normalising sum (coloc computes it but does not return it; it is restated from coloc_fast's
+`logsum` and `logdiff`, so it is the denominator of the posteriors in the row); the log's lines
+about matching and selection are cojo_fast's; `--threads` also sizes the pool of threads that
+cojo_fast uses.
+
+## What the tests compare
+
+`default_vs_exact` (`tests/golden.rs`) runs every case of the answer key in the default mode and
+with `--exact`, and sorts each case into one of three classes; the table
+[results/default_vs_exact.tsv](results/default_vs_exact.tsv) lists them:
+
+* **identical**: the same result files (`.coloc`, `.included`, `.cojo`, `.badfreq`, `.badsnps`)
+  and exit status;
+* **explained**: the files differ, and every difference is named by a Note of the default run
+  (the column `explained_by`): a correction whose switch, turned off, removes the difference; or a
+  default method or a correction without a switch, whose Note is on the rows or files that differ.
+  The posteriors are compared to a relative 1e-5 (the two modes add up in different orders). Rows
+  conditioned on a signal may differ more ("conditional estimates": GCTA-COJO's joint estimates
+  and PWCoCo's agree only to the precision of their sums); both stopping, or the default mode
+  stopping with a `stops` Note, count as explained;
+* **unexplained**: anything else. The test fails on any.
+
+`default_cases` (`tests/default.rs`) runs the default mode's own cases (`tests/default_cases.tsv`,
+for each correction and default method a case where it acts) and compares the files, the exit
+status and the Notes with stored results that were reviewed case by case
+(`tests/expected_default/`).
 
 ## Exit statuses
 
@@ -60,12 +127,11 @@ Not corrected (no effect on a result): 18 (speed only, see `AGENTS.md`), 19-22.
 | 4 | a summary-statistics file (cannot be read, header, no usable row) |
 | 5 | the reference panel (a file missing, malformed `.bim`, wrong or truncated `.bed`) |
 | 6 | no analysis possible (no variant common to the data sets, none left after the MAF filter, negative variance in the initial colocalisation) |
-| 7 | an undefined numerical state the corrections do not cover (should not happen; please report) |
+| 7 | a numerical state that stops the method (in the default mode: cojo_fast's selection stops, with its message) |
 
 ## Threads
 
-In the default mode `--threads` is used (default: every core the system reports): in a run of one
-pair it has nothing to share; in the batch and folder modes pairs and data-set preparations run in
-parallel. The output does not depend on it (each result is computed by one thread in the original's
-order; the files are written in the order of the jobs). In `--exact` a run of one pair echoes the value
-in the log as the original does.
+In the default mode `--threads` is used (default: every core the system reports): pairs and
+data-set preparations of a batch run in parallel, and cojo_fast's own steps use the same number of
+threads. The output does not depend on it (the files are written in the order of the jobs). In
+`--exact` a run of one pair echoes the value in the log as the original does.

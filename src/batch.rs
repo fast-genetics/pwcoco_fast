@@ -25,7 +25,7 @@ use crate::fix::{self, Fix};
 use crate::out::{self, info, warn, Held};
 use crate::panel::Reference;
 use crate::pheno::{init_pheno, Pheno};
-use crate::run::{badfreq_ref, cojo_refs, initial_coloc, pair_work, Initial, Members, Opts, Prepared, Write};
+use crate::run::{cojo_refs, initial_coloc, pair_work, Initial, Members, Opts, Prepared, Write};
 use crate::util::{bytes_of_os, fail, filename, path_of, Stop, B, EXIT_USAGE, R};
 use std::collections::{BTreeMap, HashMap, HashSet};
 use std::io::Write as _;
@@ -432,12 +432,12 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
     let data: Vec<Slot<Pheno>> = dkeys.iter().map(|_| Slot::new(&LIVE_DATA)).collect();
     let panels: Vec<Slot<Reference>> = pkeys.iter().map(|_| Slot::new(&LIVE_PANEL)).collect();
     let preps: Vec<Slot<Prep>> = qkeys.iter().map(|_| Slot::new(&LIVE_PREP)).collect();
-    // the combined engine (docs/COMBINED.md): cojo_fast's panel and preparations in their place
+    // the default mode (docs/CORRECTIONS.md): cojo_fast's panel and preparations in their place
     let comb = crate::combined::on();
     if comb {
         crate::combined::init_threads(o.threads);
     }
-    let cpanels: Vec<Slot<cojo_fast::run::PanelBase>> = pkeys.iter().map(|_| Slot::new(&LIVE_PANEL)).collect();
+    let cpanels: Vec<Slot<cojo_fast::PanelBase>> = pkeys.iter().map(|_| Slot::new(&LIVE_PANEL)).collect();
     let cpreps: Vec<Slot<crate::combined::CPrep>> = qkeys.iter().map(|_| Slot::new(&LIVE_PREP)).collect();
     let csides: Vec<Slot<crate::combined::Side>> = dkeys.iter().map(|_| Slot::new(&LIVE_SIDE)).collect();
     let distinct = |a: usize, b: usize| if a == b { vec![a] } else { vec![a, b] };
@@ -511,14 +511,14 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
     };
 
     let parts: Parts = Mutex::new(HashMap::new());
-    let cload = |p: usize| -> Res<Arc<cojo_fast::run::PanelBase>> {
+    let cload = |p: usize| -> Res<Arc<cojo_fast::PanelBase>> {
         cpanels[p].get(|| {
             let files: Vec<&[u8]> = panel_data[p].iter().map(|&d| dkeys[d].file.as_slice()).collect();
             let _t = crate::stages::t(crate::stages::St::Panel);
             crate::combined::load_panel(&pkeys[p].bfile, &crate::combined::names_of(&files))
         })
     };
-    let cprepare = |q: usize, base: &Arc<cojo_fast::run::PanelBase>, ph: &Pheno| -> Res<Arc<crate::combined::CPrep>> {
+    let cprepare = |q: usize, base: &Arc<cojo_fast::PanelBase>, ph: &Pheno| -> Res<Arc<crate::combined::CPrep>> {
         cpreps[q].get(|| {
             let k = &qkeys[q];
             let mut po = o.clone();
@@ -586,7 +586,8 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
         po.rows.extend(crate::combined::pair_rows(pha, phb, &ua, &ub, &pa, &pb, jo));
     };
 
-    let exact_refs = !fix::on(Fix::OwnAlleles);
+    // in --exact a data set's .cojo files depend on the partner (bug 2)
+    let exact_refs = !comb;
     let kill_after: Option<usize> = std::env::var("PWCOCO_FAST_TEST_ABORT_AFTER").ok().and_then(|v| v.parse().ok());
     let claimed: Mutex<HashSet<(u64, usize, usize, u64)>> = Mutex::new(HashSet::new());
 
@@ -595,7 +596,7 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
         data: &'a [Slot<Pheno>],
         panels: &'a [Slot<Reference>],
         preps: &'a [Slot<Prep>],
-        cpanels: &'a [Slot<cojo_fast::run::PanelBase>],
+        cpanels: &'a [Slot<cojo_fast::PanelBase>],
         cpreps: &'a [Slot<crate::combined::CPrep>],
         csides: &'a [Slot<crate::combined::Side>],
         d: Vec<usize>,
@@ -685,20 +686,12 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
             prints.retain(|(p, _)| *p != path);
             prints.push((path, fp));
         };
-        let own = |q: &Prep| -> B {
-            let f = badfreq_ref(&q.p.an, &r, &[]);
-            q.p.an.badfreq_bytes(&r, &f)
-        };
         let mut files: Vec<(B, B)> = Vec::new();
         for (q, role) in [(&pa, 1u8), (&pb, 2u8)] {
             if let Some(name) = q.p.an.badfreq_name() {
                 let path = msg!(&j.out, &name);
                 // in --exact ref_A after this data set's matching (and, data set 2, data set 1's)
-                let b = if fix::on(Fix::OwnAlleles) { own(q) } else { badfreq_exact(&r, q, if role == 2 { Some(&pa) } else { None }) };
-                if fix::on(Fix::OwnAlleles) && role == 2 {
-                    let orig = badfreq_exact(&r, q, Some(&pa));
-                    crate::run::note_badfreq(&path, &b, &orig);
-                }
+                let b = badfreq_exact(&r, q, if role == 2 { Some(&pa) } else { None });
                 print(path.clone(), hash(&b));
                 files.push((path, b));
             }
@@ -743,9 +736,6 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
             return po;
         }
         let refs2 = cojo_refs(&pb.p.an, &|t| ov(t));
-        if o.out_cond {
-            crate::run::note_cojo_refs(&pa.p.an, &pb.p.an, &refs1, &|t| ov(t), &j.out, &r);
-        }
         let same_name = j.name1 == j.name2;
         let mut rows: Vec<B> = Vec::new();
         let res = {
@@ -1352,7 +1342,7 @@ pub fn folder_mode(o: &Opts, begin: Instant) -> R<i32> {
     fix::note(
         Fix::FolderMode,
         format!(
-            "folder mode: {} pairs, files in name order{}, each pair run as a two-file run (the original takes the folders' directory order, {}, and reads every pair after the first out of bounds)",
+            "folder mode: {} pairs, files in name order{}, each pair run on its own (the original takes the folders' directory order, {}, and reads every pair after the first out of bounds)",
             jobs.len(),
             if o.pairwise { "" } else { ", files of the same name paired" },
             if o.pairwise { "every pair" } else { "every pair whatever the names" }

@@ -1,0 +1,5 @@
+exit 0
+Note: default method (colocalisation refused): gwas_t3a.txt and rv_ss_huge_n.txt, SNP1 snp187, SNP2 snp54*: coloc_fast refuses it (no variant in common), so the row is not written; PWCoCo writes the row it computes (--exact)
+Note: default method (colocalisation refused): gwas_t3a.txt and rv_ss_huge_n.txt, SNP1 snp54, SNP2 snp54*: coloc_fast refuses it (no variant in common), so the row is not written; PWCoCo writes the row it computes (--exact)
+Note: default method (colocalisation refused): gwas_t3a.txt and rv_ss_huge_n.txt, SNP1 snp90, SNP2 snp54*: coloc_fast refuses it (no variant in common), so the row is not written; PWCoCo writes the row it computes (--exact)
+Note: default method (colocalisation refused): gwas_t3a.txt and rv_ss_huge_n.txt, SNP1 unconditioned, SNP2 snp54*: coloc_fast refuses it (no variant in common), so the row is not written; PWCoCo writes the row it computes (--exact)

@@ -1,0 +1,5 @@
+Dataset1	Dataset2	SNP1	SNP2	nsnps	H0	H1	H2	H3	H4	log_abf_all
+gwas_t3a.txt	rv_ss_huge_n.txt	unconditioned	unconditioned	240	2.62146e-53	3.80288e-23	6.89332e-31	0.999996	3.78377e-06	121.073
+gwas_t3a.txt	rv_ss_huge_n.txt	snp187	unconditioned	208	2.27845e-31	5.32637e-16	4.27767e-16	1	5.44659e-14	70.5566
+gwas_t3a.txt	rv_ss_huge_n.txt	snp54	unconditioned	208	1.19471e-43	3.80374e-26	3.14087e-21	7.90686e-11	1	98.8333
+gwas_t3a.txt	rv_ss_huge_n.txt	snp90	unconditioned	208	1.18961e-30	5.32637e-16	2.23343e-15	1	7.65284e-17	68.9039

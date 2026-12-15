@@ -1,2 +1,3 @@
 exit 0
-Note: correction 9 (folder mode): folder mode: 1 pairs, files in name order, files of the same name paired, each pair run as a two-file run (the original takes the folders' directory order, every pair whatever the names, and reads every pair after the first out of bounds)
+Note: correction 9 (folder mode): folder mode: 1 pairs, files in name order, files of the same name paired, each pair run on its own (the original takes the folders' directory order, every pair whatever the names, and reads every pair after the first out of bounds)
+Note: correction 4 (H1/H2 order): 2 rows of res.coloc with SNP1 = unconditioned (one.txt.exp not conditioned, one.txt.out conditioned): H1 is one.txt.exp's and H2 one.txt.out's; the original computes these rows with the data sets exchanged (H1 and H2 swapped, other values too if --coloc_pp p1 and p2 differ)

@@ -1,25 +1,48 @@
-table	corrections	cases
+table	explained_by	cases
 total		818
-identical		114
-differs		704
-by_correction	4	685
-by_correction	7	83
-by_correction	11	75
-by_correction	16	35
-by_correction	8	18
-by_correction	2	7
-by_correction	9	7
-by_combination	4	493
-by_combination	4,7	74
-by_combination	4,11	57
-by_combination	4,16	30
-by_combination	11	12
-by_combination	4,8	10
-by_combination	2,4	7
-by_combination	4,9	6
-by_combination	16	5
-by_combination	4,7,8	4
-by_combination	4,7,8,11	2
-by_combination	7,8,11	2
-by_combination	4,7,11	1
-by_combination	4,9,11	1
+identical		51
+differs		767
+by_reason	4	547
+by_reason	11	134
+by_reason	.cojo files	83
+by_reason	7	59
+by_reason	.badfreq files	34
+by_reason	both stop	29
+by_reason	stops	21
+by_reason	rows coloc refuses	18
+by_reason	last digits	11
+by_reason	conditional estimates	9
+by_reason	non-finite values	6
+by_reason	b = 0 kept	4
+by_reason	prior rule	4
+by_reason	8	2
+by_reason	9	2
+by_reason	colocalisation refused	1
+by_reason	panel columns	1
+by_combination	4	421
+by_combination	11	134
+by_combination	.cojo files,4	50
+by_combination	.badfreq files,.cojo files,4	28
+by_combination	7,4	26
+by_combination	both stop	16
+by_combination	7,both stop	13
+by_combination	stops	12
+by_combination	rows coloc refuses	10
+by_combination	7,stops	9
+by_combination	4,last digits	8
+by_combination	4,conditional estimates	6
+by_combination	7,non-finite values,rows coloc refuses	5
+by_combination	b = 0 kept	4
+by_combination	prior rule	4
+by_combination	.badfreq files,.cojo files	3
+by_combination	.badfreq files,4	3
+by_combination	7,rows coloc refuses	3
+by_combination	4,conditional estimates,last digits	2
+by_combination	7,8,4	2
+by_combination	9	2
+by_combination	.cojo files	1
+by_combination	.cojo files,4,last digits	1
+by_combination	7,non-finite values	1
+by_combination	colocalisation refused	1
+by_combination	conditional estimates	1
+by_combination	panel columns	1
