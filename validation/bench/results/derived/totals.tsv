@@ -1,12 +1,12 @@
 scope	label	runs	cpu_s	wall_s	peak_mb	kind
 pairs	original, README build (build A)	1063	107973.9300	107892.5280	67.2000	measured
-pairs	original -O2 (build A)	1063	6798.6900	6959.8970	67.2000	measured
-pairs	port two-file exact	1063	451.9900	463.9120	115.5000	measured
-pairs	port two-file default	1063	447.8400	459.8660	118.2000	measured
-sets	original -O2 (build A)	600	1987.3600	2040.8880		measured
-sets	original, README build (build A)	600	23686.5915	24153.3257		estimate
-sets	port two-file exact	600	325.0800	333.1200	108.7000	measured
-sets	port two-file default	600	317.5900	325.6130	110.4000	measured
+pairs	port, one run per pair, exact	1063	451.9900	463.9120	115.5000	measured
+pairs	port, one run per pair, default	1063	447.8400	459.8660	118.2000	measured
+sets	original, README build (build A)	600	21754.7300	22302.7760		measured
+o2	original -O2 (build A), 10 sets	600	1987.3600	2040.8880		measured
+o2	original -O2 (build A), 1,063 pairs	1063	6798.6900	6959.8970		measured
+sets	port, one run per pair, exact	600	325.0800	333.1200	108.7000	measured
+sets	port, one run per pair, default	600	317.5900	325.6130	110.4000	measured
 sets	port batch exact, 1 thread	10	31.3200	32.1210	116.0000	measured
 sets	port batch default, 1 thread	10	31.7200	32.5590	118.7000	measured
 sets	port batch exact, 8 threads	10	34.6500	11.5100	268.4000	measured

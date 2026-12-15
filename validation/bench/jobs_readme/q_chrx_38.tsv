@@ -1,0 +1,11 @@
+job	series	program	mode	form	threads	panel	sum_stats1	sum_stats2	options	repeat
+q_chrx_38:0:d99_A	chrom_pair	orig_A	-	pair	1	data/kg38_eur_chr6	sets/GCST90239676_6_32850007/gwas.txt	region/GCST90239676_6_32850007/datasets/QTD000356_ENSG00000168394.txt		1
+q_chrx_38:1:d143_A	chrom_pair	orig_A	-	pair	1	data/kg38_eur_chr6	sets/GCST90239676_6_32850007/gwas.txt	region/GCST90239676_6_32850007/datasets/QTD000116_ENSG00000221988.txt		1
+q_chrx_38:2:d187_A	chrom_pair	orig_A	-	pair	1	data/kg38_eur_chr6	sets/GCST90239676_6_32850007/gwas.txt	region/GCST90239676_6_32850007/datasets/QTD000116_ENSG00000225914.txt		1
+q_chrx_38:3:d231_A	chrom_pair	orig_A	-	pair	1	data/kg38_eur_chr6	sets/GCST90239676_6_32850007/gwas.txt	region/GCST90239676_6_32850007/datasets/QTD000116_ENSG00000289100.txt		1
+q_chrx_38:4:d275_A	chrom_pair	orig_A	-	pair	1	data/kg38_eur_chr6	sets/GCST90239676_6_32850007/gwas.txt	region/GCST90239676_6_32850007/datasets/copy1_QTD000356_ENSG00000237441.txt		1
+q_chrx_38:5:d319_A	chrom_pair	orig_A	-	pair	1	data/kg38_eur_chr6	sets/GCST90239676_6_32850007/gwas.txt	region/GCST90239676_6_32850007/datasets/copy1_QTD000266_ENSG00000112473.txt		1
+q_chrx_38:6:d363_A	chrom_pair	orig_A	-	pair	1	data/kg38_eur_chr6	sets/GCST90239676_6_32850007/gwas.txt	region/GCST90239676_6_32850007/datasets/copy1_QTD000266_ENSG00000243649.txt		1
+q_chrx_38:7:d407_A	chrom_pair	orig_A	-	pair	1	data/kg38_eur_chr6	sets/GCST90239676_6_32850007/gwas.txt	region/GCST90239676_6_32850007/datasets/copy1_QTD000116_ENSG00000204356.txt		1
+q_chrx_38:8:d451_A	chrom_pair	orig_A	-	pair	1	data/kg38_eur_chr6	sets/GCST90239676_6_32850007/gwas.txt	region/GCST90239676_6_32850007/datasets/copy1_QTD000266_ENSG00000284954.txt		1
+q_chrx_38:9:d495_A	chrom_pair	orig_A	-	pair	1	data/kg38_eur_chr6	sets/GCST90239676_6_32850007/gwas.txt	region/GCST90239676_6_32850007/datasets/copy1_QTD000266_ENSG00000244731.txt		1

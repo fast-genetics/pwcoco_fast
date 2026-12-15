@@ -1,0 +1,2 @@
+job	series	program	mode	form	threads	panel	sum_stats1	sum_stats2	options	repeat
+q_w_sig5_1:0:sig5_1_4000kb_A	scaling_window	orig_A	-	pair	1	panels/6_23917997_27917997	win/sig5_1_4000kb/gwas.txt	win/sig5_1_4000kb/eqtl.txt		1

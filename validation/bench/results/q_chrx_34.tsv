@@ -1,0 +1,11 @@
+job	series	program	mode	form	threads	n_pairs	exit	cpu_s	user_s	sys_s	wall_s	peak_mb	coloc_rows	cpu_model	repeat
+q_chrx_34:0:d95_A	chrom_pair	orig_A	-	pair	1	1	0	241.790	241.730	0.060	248.764	202.0	5	25/1	1
+q_chrx_34:1:d139_A	chrom_pair	orig_A	-	pair	1	1	0	240.770	240.700	0.070	247.425	205.0	5	25/1	1
+q_chrx_34:2:d183_A	chrom_pair	orig_A	-	pair	1	1	0	242.760	242.680	0.080	249.172	200.2	5	25/1	1
+q_chrx_34:3:d227_A	chrom_pair	orig_A	-	pair	1	1	0	240.750	240.690	0.060	247.274	202.6	5	25/1	1
+q_chrx_34:4:d271_A	chrom_pair	orig_A	-	pair	1	1	0	243.440	243.380	0.060	249.743	201.8	10	25/1	1
+q_chrx_34:5:d315_A	chrom_pair	orig_A	-	pair	1	1	0	234.800	234.770	0.030	241.010	198.4	5	25/1	1
+q_chrx_34:6:d359_A	chrom_pair	orig_A	-	pair	1	1	0	239.020	238.960	0.060	243.912	198.8	5	25/1	1
+q_chrx_34:7:d403_A	chrom_pair	orig_A	-	pair	1	1	0	240.350	240.240	0.110	245.768	201.3	5	25/1	1
+q_chrx_34:8:d447_A	chrom_pair	orig_A	-	pair	1	1	0	241.590	241.540	0.050	248.430	201.2	10	25/1	1
+q_chrx_34:9:d491_A	chrom_pair	orig_A	-	pair	1	1	0	239.930	239.890	0.040	246.827	198.5	5	25/1	1
