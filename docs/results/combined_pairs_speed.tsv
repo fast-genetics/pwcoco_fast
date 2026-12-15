@@ -1,0 +1,4 @@
+mode	runs	cpu_s	wall_s	largest_peak_mb	median_cpu_s
+exact	1063	470.4	479.0	111.7	0.160
+own	1063	468.2	476.7	116.0	0.160
+combined	1063	355.0	342.0	98.7	0.140

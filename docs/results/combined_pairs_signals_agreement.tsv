@@ -1,0 +1,7 @@
+comparison	unit	class	count
+own vs combined	pair side	same variants	2104
+own vs combined	distinct data set	same variants	2104
+exact vs own	pair side	same variants	2104
+exact vs own	distinct data set	same variants	2104
+exact vs combined	pair side	same variants	2104
+exact vs combined	distinct data set	same variants	2104
