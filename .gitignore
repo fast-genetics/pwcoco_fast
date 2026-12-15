@@ -4,3 +4,4 @@
 examples/out/
 /dist/
 *.o
+/deps/

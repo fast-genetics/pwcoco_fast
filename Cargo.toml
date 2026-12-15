@@ -13,6 +13,13 @@ fast_eigen = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.
 fast_cxx = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.0" }
 fast_dcdflib = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.0" }
 fast_libm = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.0" }
+# the combined engine (--engine combined, docs/COMBINED.md): cojo_fast 2.2.1 unmodified (a clone of
+# its release tag in deps/cojo_fast, mounted as a library by crates/cojo_fast_lib) and coloc_fast
+# 0.1.2 by its release tag; they pin fast_core v0.7.0 and v0.3.0, so three copies of it are built
+cojo_fast = { package = "cojo_fast_lib", path = "crates/cojo_fast_lib" }
+coloc_fast = { git = "https://github.com/fast-genetics/coloc_fast", tag = "v0.1.2" }
+fast_base = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.3.0" }
+rayon = "1"
 
 [dev-dependencies]
 flate2 = "1"
