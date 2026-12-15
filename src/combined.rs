@@ -122,7 +122,21 @@ pub fn side_of_pheno(ph: &Pheno) -> (Side, usize) {
 
 /// The data set as read, for coloc. Notes: rows coloc refuses, and rows with b = 0 that coloc keeps
 /// (PWCoCo leaves them out of every colocalisation).
-pub fn uncond(ph: &Pheno) -> Side {
+pub fn uncond(ph: &Pheno) -> R<Side> {
+    // a share of cases outside [0, 1) (more cases than samples, or fewer than none): PWCoCo warns and
+    // caps it; coloc refuses such a share ("s must be between 0 and 1"); the default mode stops
+    if ph.ctype == CType::Cc {
+        if let Some(&(i, nc, n)) = ph.case_capped.first() {
+            fix::method_note(
+                "case share outside 0 to 1",
+                msg!("[", &ph.name, "] ", ph.case_capped.len(), " rows have a share of cases N_case / N outside [0, 1), which coloc refuses; the run ends with the error that follows; PWCoCo, and so --exact, warns, caps the share and goes on"),
+            );
+            return fail(
+                EXIT_INPUT,
+                s(&msg!("[", &ph.name, "] N_case (", G(nc), ") against N (", G(n), ") for ", &ph.snp_name[i], " (", ph.case_capped.len(), " rows in all): the share of cases must be at least 0 and below 1; correct N or N_case (or --n1_case/--n2_case)")),
+            );
+        }
+    }
     let (side, d) = side_of_pheno(ph);
     if d > 0 {
         fix::method_note(
@@ -137,7 +151,7 @@ pub fn uncond(ph: &Pheno) -> Side {
             msg!("[", &ph.name, "] ", zero, " variants with b = 0 are kept in the colocalisations (coloc keeps them; PWCoCo, and so --exact and 0.1.0's default mode, leaves them out)"),
         );
     }
-    side
+    Ok(side)
 }
 
 fn labf(df: &Frame, name: &str) -> Result<Vec<f64>, String> {
@@ -269,7 +283,7 @@ pub fn initial(ph1: &Pheno, ph2: &Pheno, a: &Side, b: &Side, o: &Opts, rows: &mu
     prior_note(&ph1.name, &ph2.name, b"unconditioned", b"unconditioned", &r, o);
     rows.push(row(&ph1.name, &ph2.name, b"unconditioned", b"unconditioned", &r));
     if r.r[5] > o.init_h4 / 100.0 {
-        info(msg!("Stopping algorithm as H4 for initial colocalisation analysis is already at or above threshold (", crate::out::D(o.init_h4), "%)."));
+        info(msg!("Stopping algorithm as H4 for initial colocalisation analysis is above the threshold (", crate::out::D(o.init_h4), "%)."));
         return Ok(Init::Stop);
     }
     Ok(Init::Go)
@@ -637,14 +651,15 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
     // is a map of the names); cojo_fast's is the panel's order
     let mut ord: Vec<usize> = (0..k).collect();
     ord.sort_by(|&x, &y| vname(sel.slct[x]).cmp(&vname(sel.slct[y])));
+    // GCTA's --cojo-cond conditions every variant that is not given (joint_meta.cpp:230, 290-316),
+    // so variants that the selection's collinearity test set aside get conditional values too;
+    // PWCoCo (and so --exact) conditions only the variants left in the selection's list
+    let in_remain: HashSet<usize> = sel.remain.iter().copied().collect();
+    let mut set_aside: HashSet<usize> = HashSet::new();
     for i in ord {
-        let (given, rem): (Vec<usize>, Vec<usize>) = if k == 1 {
-            (sel.slct.clone(), sel.remain.clone())
-        } else {
-            let mut r = sel.remain.clone();
-            r.push(sel.slct[i]);
-            (sel.slct.iter().copied().filter(|&x| x != sel.slct[i]).collect(), r)
-        };
+        let given: Vec<usize> = if k == 1 { sel.slct.clone() } else { sel.slct.iter().copied().filter(|&x| x != sel.slct[i]).collect() };
+        let gset: HashSet<usize> = given.iter().copied().collect();
+        let rem: Vec<usize> = (0..d.m()).filter(|j| !gset.contains(j)).collect();
         let tc = crate::stages::t(crate::stages::St::CondTool);
         let mut e = Engine::new(d, par());
         e.compute_cma = false;
@@ -659,6 +674,9 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
             let (bc, se, pc) = (vals.0[t], vals.1[t], vals.2[t]);
             if pc > 1.5 {
                 continue; // NA in cojo_fast's .cma.cojo
+            }
+            if !in_remain.contains(&j) && !sel.slct.contains(&j) {
+                set_aside.insert(j);
             }
             let nm = vname(j);
             let n = if o.cond_ssize { d.nd[j] } else { first.get(nm.as_slice()).map(|&r| ph.n[r]).unwrap_or(f64::NAN) };
@@ -684,6 +702,15 @@ pub fn prepare(ph: &Pheno, base: &PanelBase, o: &Opts, p_cutoff: f64) -> R<CPrep
         }
         prep.signals.push(shown);
         prep.cond.push(side);
+    }
+    if !set_aside.is_empty() {
+        fix::method_note(
+            "collinear variants conditioned",
+            msg!(
+                "[", &ph.name, "] ", set_aside.len(),
+                " variants that the stepwise selection set aside (collinear with the signals, or eliminated in a backward step) are in the conditioned data sets with their conditional estimates, as GCTA's --cojo-cond gives them; PWCoCo, and so --exact, leaves them out of the conditioned data sets and their colocalisations"
+            ),
+        );
     }
     Ok(prep)
 }
@@ -763,7 +790,7 @@ pub fn run_two_file(o: &Opts, begin: std::time::Instant) -> R<i32> {
         critical(msg!("Reading of either summary statistic files has failed; have these been moved or altered?"));
         return if fix::on(Fix::Errors) { fix::fail(Fix::Errors, EXIT_INPUT, "a summary-statistics file could not be read (see the log)") } else { Ok(1) };
     }
-    let (u1, u2) = (uncond(&ph1), uncond(&ph2));
+    let (u1, u2) = (uncond(&ph1)?, uncond(&ph2)?);
     let mut rows = Vec::new();
     match initial(&ph1, &ph2, &u1, &u2, o, &mut rows)? {
         Init::Stop => {

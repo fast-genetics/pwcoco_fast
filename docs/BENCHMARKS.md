@@ -99,14 +99,14 @@ QTLs; a run against many different QTL studies is not measured yet.
 
 | set of runs | `--exact`, CPU s | default mode, CPU s | default / `--exact` |
 |---|---:|---:|---:|
-| 1,063 comparisons of two traits in one region, each run on its own: total | 462.8 | 323.0 | 0.70 |
-| 600 pairs of the 10 regions, each run on its own: total | 314.9 | 233.8 | 0.74 |
-| 10 batch calls (one region against 60 traits each): total, best of 2 | 33.3 | 35.9 | 1.08 |
+| 1,063 comparisons of two traits in one region, each run on its own: total | 473.2 | 347.7 | 0.73 |
+| 600 pairs of the 10 regions, each run on its own: total | 332.9 | 260.1 | 0.78 |
+| 10 batch calls (one region against 60 traits each): total, best of 2 | 30.9 | 33.4 | 1.08 |
 
 **Typical single comparison (median).** Of the 1,063 comparisons, the one whose CPU time with the original is the median
 (`GCST90239658_6_25078205_QTD000356_ENSG00000260286`, a 1 Mb region, 633 people): 9.04 s with the original (README build),
-0.18 s with `--exact` (50 times less) and 0.16 s in the default
-mode (56 times less). The port's times are this release's; the timer counts in steps of 0.01 s.
+0.15 s with `--exact` (60 times less) and 0.12 s in the default
+mode (75 times less). The port's times are this release's; the timer counts in steps of 0.01 s.
 
 The tables above this paragraph, and the rest of this page, were measured on 0.1.0: "port ... exact" is `--exact`, which this
 release does not change, and "0.1.0 default" is 0.1.0's default mode, which ran PWCoCo's own code like `--exact`.
@@ -280,9 +280,7 @@ against 63 times for the median pair); the profile of the port at this size was 
 ### People in the reference panel: the default mode against `--exact` (simulated panels)
 
 How the two modes grow with the people in the panel. **Every number of this section is from simulated cohorts** and
-was measured on the prototype of the default mode, before this release; the release's default mode gives the same rows
-on the public campaign (every row identical in 8,482 rows of the 1,063 pairs and 10,531 of the 10 regions), and its times
-were not measured on these panels again. The cohorts are made by `validation/synthetic/simulate.py`
+was measured on the prototype of the default mode, before this release; the prototype gave the same rows as this release on the public campaign until the fix of the held-out review's finding F1 (VALIDATION.md), which conditions more variants, and the release's times were not measured on these panels again. The cohorts are made by `validation/synthetic/simulate.py`
 (`validation/synthetic/make_ladder_cohorts.py` makes them again; the commands and SHA-256 of every cohort are in
 `validation/synthetic/ladder_cohorts.tsv`): one population, a 1 Mb region of 10,000 variants in LD (`--ld 0.98`), the
 traits simulated on the panel's people. The typical pair is trait 1 against trait 2 of a cohort with few causal variants,
@@ -409,12 +407,12 @@ Each ratio below is labelled: "total over" a set of runs, or "typical single com
 1. **695 times less, total over 10 regions**, than PWCoCo built as its README builds it, for one GWAS region against 60 traits (ten regions of the
    campaign, 600 pairs): 21,755 s of the README build (totals, sets, "original, README build") against 31.3 s for ten batch calls (row
    "port batch exact, 1 thread"). For the one region of the ladder, 60 traits: 915 s against 2.35 s (389 times). In the 0.2.0 round
-   (both modes in the same containers): 33.3 s with `--exact` (653 times) and 35.9 s in the default mode (606 times); the README
+   (both modes in the same containers): 30.9 s with `--exact` (704 times) and 33.4 s in the default mode (651 times); the README
    chart shows this round.
 2. **239 times less, total over 1,063 comparisons** of two traits in one region, each run on its own: 107,974 s of the README build
    (measured on every pair) against 452 s (row "port, one run per pair, exact"; 0.1.0 round). In the 0.2.0 round (both modes in
-   the same containers): 462.8 s with `--exact` (233 times) and 323.0 s in the default mode (334 times); the README chart shows this round.
-3. **Typical single comparison (median)**: 9.04 s against 0.18 s (`--exact`) and 0.16 s (default mode).
+   the same containers): 473.2 s with `--exact` (228 times) and 347.7 s in the default mode (311 times); the README chart shows this round.
+3. **Typical single comparison (median)**: 9.04 s against 0.15 s (`--exact`) and 0.12 s (default mode).
 4. **598 times less, total over the five hard cases** of the table "Hard cases by name", 4,858 s against 8.1 s (`--exact`, 0.1.0 round;
    the default mode was not run on them).
 

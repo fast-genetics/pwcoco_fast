@@ -725,6 +725,8 @@ fn same_result(ex: &Outputs, de: &Outputs) -> Result<BTreeSet<String>, String> {
                 "stops".to_string()
             } else if mnotes.contains("panel chromosomes") {
                 "panel chromosomes".to_string()
+            } else if mnotes.contains("case share outside 0 to 1") {
+                "case share outside 0 to 1".to_string()
             } else {
                 "11".to_string()
             });
@@ -834,6 +836,11 @@ fn same_result(ex: &Outputs, de: &Outputs) -> Result<BTreeSet<String>, String> {
                 }
             }
             let conditioned = x[2] != "unconditioned" || x[3] != "unconditioned";
+            if conditioned && mnotes.contains("collinear variants conditioned") && (x[4] != y[4] || !(5..11).all(|i| close(&x[i], &y[i]))) {
+                // the conditioned data sets hold the variants the selection set aside (GCTA's --cojo-cond)
+                used.insert("collinear variants conditioned".to_string());
+                continue;
+            }
             if x[4] != y[4] {
                 if selection_changed_ok {
                     used.insert("selection".to_string());

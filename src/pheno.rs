@@ -27,6 +27,8 @@ pub struct Pheno {
     pub pval: Vec<f64>,
     pub n: Vec<f64>,
     pub n_case: Vec<f64>,
+    /// rows whose case share N_case / N was outside [0, 1) and capped (row, N_case, N)
+    pub case_capped: Vec<(usize, f64, f64)>,
     vp_v: Vec<f64>,
     /// rows matched by the initial colocalisation (`mdata(ph1, ph2)`), in the order it found them
     pub matched_idx: Vec<usize>,
@@ -64,6 +66,7 @@ pub fn init_pheno(filename: &[u8], pheno_name: &[u8], n: f64, n_case: f64, pve: 
         pval: Vec::new(),
         n: Vec::new(),
         n_case: Vec::new(),
+        case_capped: Vec::new(),
         vp_v: Vec::new(),
         matched_idx: Vec::new(),
     };
@@ -593,6 +596,7 @@ impl Pheno {
             self.n.push(n_buf);
             let mut s = if n_buf != 0.0 { nc_buf / n_buf } else { nc_buf };
             if s < 0.0 || s >= 1.0 {
+                self.case_capped.push((self.n.len() - 1, nc_buf, n_buf));
                 warn(msg!("SNP ", &row.name, " in phenotype file ", D(s), " has case proportion outside of range [0, 1) - capping."));
                 s = if s < 0.0 { 0.0 } else { 1.0 - 1e-8 };
             }

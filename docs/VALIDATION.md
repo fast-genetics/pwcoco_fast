@@ -214,7 +214,7 @@ differ (what is compared: [CORRECTIONS.md](CORRECTIONS.md), "What the tests comp
 
 | What explains a difference | Cases |
 |---|---:|
-| correction 4, H1 and H2 of the rows with `unconditioned` in data set 1 | 543 |
+| correction 4, H1 and H2 of the rows with `unconditioned` in data set 1 | 524 |
 | correction 11, failures reported with a message and a status | 131 |
 | default method: `.cojo` files are cojo_fast's | 82 |
 | correction 7, values of exactly 1 kept as values | 59 |
@@ -224,7 +224,9 @@ differ (what is compared: [CORRECTIONS.md](CORRECTIONS.md), "What the tests comp
 | default method: rows coloc refuses | 18 |
 | the last digits of a posterior (relative difference below 1e-5) | 11 |
 | conditional estimates (rows conditioned on a signal; GCTA-COJO's and PWCoCo's sums) | 9 |
+| default method: variants set aside by the selection are conditioned, as GCTA's `--cojo-cond` (`collinear variants conditioned`) | 16 |
 | default method: a panel with X, Y, XY or MT stops the run (`panel chromosomes`) | 8 |
+| default method: a share of cases outside [0, 1) stops the run | 3 |
 | default method: non-finite values | 6 |
 | default method: b = 0 kept | 4 |
 | default method: coloc's prior rule | 4 |
@@ -234,7 +236,7 @@ differ (what is compared: [CORRECTIONS.md](CORRECTIONS.md), "What the tests comp
 | default method: panel columns | 1 |
 
 One case can have several reasons. **Each correction and each default method on its own:**
-[`tests/default_cases.tsv`](../tests/default_cases.tsv) has 57 cases: for each correction one in which it changes a
+[`tests/default_cases.tsv`](../tests/default_cases.tsv) has 60 cases: for each correction one in which it changes a
 result and one in which it does not, and for each difference of the default method a case in which it acts (`m_*`),
 against files that were reviewed by hand (`tests/expected_default/`; `PWCOCO_DEFAULT_BLESS=1` rewrites them, to be
 reviewed again). `tests/default.rs` also checks which files differ from `--exact` and which Notes are written.
@@ -258,10 +260,12 @@ summary statistics), run in both modes with this release's binary, one thread, e
 | first row: pairs whose H4 crosses 0.8 | 0 | 0 |
 | first row: pairs whose number of variants differs | 1 | 0 |
 | rows conditioned on a signal, in both modes | 7,419 | 9,931 |
-| of these, rows whose H4 differs by more than 1e-6 | 8 (largest 0.0019) | 0 |
-| pairs with a row at H4 >= 0.8: `--exact` / default | 30 / 30 | 42 / 42 |
+| of these, rows whose H4 differs by more than 1e-6 | 3,120 | 2,499 |
+| of these, rows whose H4 differs by more than 0.01 (all in MHC regions) | 758 | 641 |
+| largest difference of H4 in such a row | 1 | 1 |
+| pairs with a row at H4 >= 0.8: `--exact` / default | 30 / 31 | 42 / 40 |
 | pairs with a row at H3 >= 0.8: `--exact` / default | 165 / 165 | 86 / 86 |
-| pairs whose conclusion at 0.8 differs | 0 | 0 |
+| pairs whose conclusion at H4 >= 0.8 differs | 5 (2 lose it, 3 gain it) | 2 (both lose it) |
 
 * **Every pair whose first row differs has 10,000 variants or more** in its colocalisation: coloc's prior rule lowers
   p1 and p2 there (`Note: default method (prior rule)`), PWCoCo does not. With fewer variants the first rows are the same.
@@ -269,16 +273,49 @@ summary statistics), run in both modes with this release's binary, one thread, e
   in the default mode against 11,454 with `--exact` in the first row): the eQTL file has the variant `chr6:31380423:A:G` with
   b = 1 exactly. PWCoCo drops a row whose b is exactly 1, meant as a test for a missing value (`data.cpp:194-196`); the
   default mode keeps it as a value (correction 7, "missing values", with its Note). H4 of that row is below 1e-13 in both modes.
-* **Rows conditioned on a signal** differ where the conditional estimates of GCTA-COJO's method and of PWCoCo's code
-  differ in the last digits, and where the prior rule applies.
+* **Rows conditioned on a signal** differ mainly because the default mode conditions every variant except the
+  signals conditioned on, as GCTA's `--cojo-cond` does, including the variants the stepwise selection set aside as
+  collinear or eliminated (`Note: default method (collinear variants conditioned)`); PWCoCo leaves those out of the
+  conditioned data sets. Where a region has many signals in strong LD (the MHC), PWCoCo's conditioned data sets lose
+  much of the region (in the extreme row 87 variants against 142) and the colocalisation can change completely
+  (H4 0.9999 with `--exact`, 3e-6 in the default mode). Every row whose H4 differs by more than 0.01 is in an MHC
+  window of chromosome 6; the pairs whose conclusion changes are all there (`*_changed_pairs.tsv`). Elsewhere the rows
+  differ in the last digits, or where the prior rule applies.
 * **The 10 regions as batch calls** (one call per region, one thread): 10,531 rows in both modes,
-  10,286 with the same number of variants and the same posteriors as text; the others differ as the pairs do.
-* **Against the prototype of the default mode** (measured before this release, on cojo_fast and coloc_fast of the same
-  methods): every row is the same, in all 8,482 rows of the pairs, 10,531 of the regions and 182 of the two
-  whole-chromosome pairs.
+  6,062 with the same number of variants and the same posteriors as text; the others differ as the pairs do.
+* **Against the prototype of the default mode** (measured before the held-out review, below): every row was the same.
+  The fix of finding F1 changed 4,228 of the 8,482 rows of the pairs (263 pairs) and 4,331 of the 10,531 rows of the
+  regions (204 pairs); the first rows and the signals did not change.
 
 **Repeat:** `validation/default_mode/run_modes.py` on `validation/public/campaign/cases_pairs.tsv` and `cases_sets.tsv`
 (both modes), then `compare.py --runs DIR --cases CASES --out PREFIX`.
+
+## Independent held-out review, 0.2.0
+
+Another model reviewed the default mode without seeing its code: it wrote 179 calls (334 pairs) on
+simulated and public data, and their expected results from GCTA 1.95.4 (`--cojo-slct`, then
+`--cojo-cond` on the other signals) and R coloc 5.2.3, run in PWCoCo's flow, before the tool was
+run; the manifest of calls and expected results has SHA-256
+`7268e994317fd889c28b403aa6e93a08e18835aae157fbaf7f260c23021830df`, unchanged from start to end.
+After the reviewer corrected three errors of its own, no posterior was wrong without a Note except
+in finding F1. Findings and what was done:
+
+| | finding | fix |
+|---|---|---|
+| F1 | variants that the stepwise selection set aside as collinear (or eliminated) were missing from the conditioned data sets and so from the conditioned colocalisations; GCTA's `--cojo-cond` on the other signals gives them values (calls s061: 2,808 against 2,809 variants; s063: 2,693 against 2,800) | the default mode conditions every variant except the signals conditioned on, as GCTA's `--cojo-cond` does (GCTA's source conditions all variants not given; a variant collinear with the given ones gets no value); a Note gives the number per data set; `--exact` keeps PWCoCo's flow. Both calls are test cases (`m_collinear_s061`, `m_collinear_s063`, with the review's simulated inputs); their variant counts now match the review's expectation in every row (H4 to a relative 1.5e-4, the precision of GCTA's 6-digit output). On the public campaign it changes rows of 263 of 1,063 pairs and 204 of 600, by up to 1 in H4 in the MHC ("The default mode on the public campaign") |
+| F2 | a data set with exactly one signal is conditioned on that signal and its label carries `*` (as PWCoCo), not documented | documented in the README, AGENTS.md and CORRECTIONS.md, with what the `*` means |
+| F3 | AGENTS.md said `--init_h4` stops at or above the value; the tool stops only above | PWCoCo compares with `>` (`options.cpp:553`), though its log line says "at or above"; both modes keep `>`, the documents and the default mode's log line now say "above" |
+| F4 | `.cojo`: the conditioned signal's own row came last, not in the panel's order of GCTA's `.cma.cojo` | the default mode writes the rows in the panel's order, as GCTA's `--cojo-cond` (the same rows) |
+| F5 | a data set whose N_case exceeds N (call s111) went on without a Note | the default mode stops (exit 4) where the share of cases N_case / N is outside [0, 1), which coloc refuses, with a Note and the row; PWCoCo, and `--exact`, warns and caps it. Test case `m_cases_above_n` |
+| F6 | b = 0 kept, rows coloc refuses: documented differences, confirmed with their Notes | none needed |
+
+Two checks asked for by the review: (a) of the 6 pairs where an original rejects the input and the
+tool went on, 5 carry the Note `default method (rows coloc refuses)` (one also `b = 0 kept`); the
+sixth is call s111, which now stops (F5). (b) No Note for data sets with two or more variants at
+|z| above 37.6 is right: the first signal is chosen by the largest chi-square, not by the p-value,
+so p-values that underflow to 0 cannot tie there; a tie at 0 in a later round of the selection is
+broken by the largest conditional chi-square and announced by correction 6's Note; none was announced in those calls,
+so no such tie occurred.
 
 ## The batch
 

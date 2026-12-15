@@ -771,7 +771,7 @@ pub fn initial_coloc(exposure: &Pheno, outcome: &Pheno, o: &Opts, init_h4: f64, 
         }
     }
     if c.pp_abf[H4] > init_h4 {
-        info(msg!(spell("Stopping algorithm as H4 for initial colocalisation analysis is already at or above threshold (", "Stopping algorthim as H4 for initial colocalisation analysis is already at or above threshold ("), D(init_h4 * 100.0), "%)."));
+        info(msg!(spell("Stopping algorithm as H4 for initial colocalisation analysis is above the threshold (", "Stopping algorthim as H4 for initial colocalisation analysis is already at or above threshold ("), D(init_h4 * 100.0), "%)."));
         return Ok(Initial::Stop);
     }
     Ok(Initial::Go(m1, m2))

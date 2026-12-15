@@ -534,7 +534,7 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
             po.status = e.code;
             po.message = err_text(e);
         };
-        let side = |d: usize, ph: &Pheno| csides[d].get(|| Ok(crate::combined::uncond(ph)));
+        let side = |d: usize, ph: &Pheno| csides[d].get(|| crate::combined::uncond(ph));
         let (ua, ub) = match (side(job_data[i].0, pha), side(job_data[i].1, phb)) {
             (Ok(a), Ok(b)) => (a, b),
             (Err(e), _) | (_, Err(e)) => return fail_with(po, &e),

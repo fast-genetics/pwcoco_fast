@@ -58,7 +58,7 @@ original) does; "default" is what the default mode does differently. Defaults in
 | `--ld_window KB` | integer kb, capped at 10000 (10000) |
 | `--top_snp N` | most signals selected, clamped to 1-10000 (no limit) |
 | `--chr C` | read this chromosome of the panel only. Exact: an integer, clamped to 1-23; panel chromosomes X, Y, XY, MT are skipped. Default: 1-26, `X`, `Y`, `XY`, `MT` (with or without `chr`); panel X/Y/XY/MT read as 23-26 |
-| `--init_h4 H` | stop after the unconditioned colocalisation if its H4 is at or above H percent, clamped to 0-100 (80) |
+| `--init_h4 H` | stop after the unconditioned colocalisation if its H4 is above H percent (strictly: H4 equal to H goes on, as in PWCoCo, whose log line says "at or above"), clamped to 0-100 (80) |
 | `--coloc_pp P1 P2 P3` | coloc priors p1, p2, p12, each clamped to 1e-50-1 (1e-4 1e-4 1e-5) |
 | `--n1 N`, `--n2 N`, `--n1_case N`, `--n2_case N` | sample sizes replacing the files' N and N_case columns (0: from the file). Default: negative is exit 2 |
 | `--pve1 V`, `--pve2 V`, `--pve_file1 F`, `--pve_file2 F` | phenotypic variance given, or estimated from a fuller summary-statistics file of the same format (otherwise estimated from the data set's own file) |
@@ -105,13 +105,18 @@ without `--pairwise`, `<file>.exp` for data set 1 and `<file>.out` for data set 
 
 * `<out>.coloc`: appended to; a header line `Dataset1 Dataset2 SNP1 SNP2 nsnps H0 H1 H2 H3 H4
   log_abf_all` (tab-separated) when the file is new or empty. First the row
-  `unconditioned unconditioned`; if its H4 is at or above `--init_h4` the run ends there. Then one
+  `unconditioned unconditioned`; if its H4 is above `--init_h4` (strictly) the run ends there. Then one
   row per (signal of data set 1, or `unconditioned`) and (signal of data set 2, or
   `unconditioned`), except the first row again. No signal in either data set: the first row only.
+  A signal's conditioned data set is the data set conditioned on the other signals; a data set
+  with exactly one signal is conditioned on that signal itself, and its label is the signal's
+  name followed by `*` (for example `rs123*`), as PWCoCo writes it.
 * `<out>.<name>.included`, per data set, once the pair is past the initial colocalisation: the
   variants matched to the panel.
 * `<out>.<name>.<SNP>.cojo` with `--out_cond` or `--verbose`, for each signal `<SNP>` of a data set
-  with two or more signals: its estimates conditioned on the other signals.
+  with two or more signals: its estimates conditioned on the other signals. Default mode: one row
+  per variant except the other signals, in the panel's order (as GCTA's `.cma.cojo` of
+  `--cojo-cond`), so the signal's own row is in its panel position; `--exact`: PWCoCo's order.
 * `<out>.<name>.badfreq` with `--verbose`, when variants of the data set failed the allele or
   frequency check (`--exact`); in the default mode `<out>.<name>.badsnps` (allele check) and
   `<out>.<name>.freq.badsnps` (frequency check), cojo_fast's files with GCTA's columns.
@@ -128,7 +133,7 @@ Exit status. Exact: as the original, 0 after most fatal errors and 1 when a summ
 file cannot be read; 1 also when a batch pair failed; 2 malformed `--exact-members` or batch
 arguments; 3 where `--exact` stops. Default: 0 finished (also: stopped at `--init_h4`, or no
 signal); 1 a batch or folder-mode pair failed; 2 command line or batch table; 4 summary-statistics
-file; 5 panel; 6 no analysis possible (no variant in common, none left after the MAF filter); 7
+file (also: a share of cases N_case / N outside [0, 1)); 5 panel; 6 no analysis possible (no variant in common, none left after the MAF filter); 7
 cojo_fast's selection or conditioning stops (its message follows). docs/CORRECTIONS.md lists every
 correction with its Note.
 

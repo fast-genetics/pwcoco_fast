@@ -25,6 +25,13 @@ error and to the log, of one of two kinds:
     Note: correction N (name): what was changed, and what the original does
     Note: default method (name): what the default mode's method does, and what PWCoCo does
 
+How a data set is conditioned, in both modes (PWCoCo's flow): with two or more signals, each
+signal's conditioned data set is the data set conditioned on all the other signals, and the
+`.coloc` rows name that signal; with **exactly one signal**, the data set is conditioned on that
+signal itself, and its label in `SNP1` or `SNP2` of `.coloc` is the signal's name followed by `*`
+(for example `rs123*`): the `*` marks "conditioned on this signal, the only one", not "conditioned
+on the others". `unconditioned` is the data set as read.
+
 A **correction** is an error of PWCoCo 1.1.1 (numbered as in [PWCOCO_NOTES.md](PWCOCO_NOTES.md)).
 A **default method** Note is a place where GCTA-COJO's or coloc's method differs from PWCoCo's
 without either being an error: the default mode follows the two tools, `--exact` follows PWCoCo.
@@ -69,7 +76,9 @@ follows them. Each writes `Note: default method (name): ...` where it changes a 
 |---|---|---|
 | prior rule | `--coloc_pp` p1, p2, p12 are used as given | coloc's rule: a prior p with p x nsnps >= 1 is lowered to 1/(nsnps + 1). The Note gives the colocalisation (data sets, SNP1, SNP2), the number of variants, the old and the new value, and says that `--exact` keeps PWCoCo's value. With the default priors (1e-4, 1e-4, 1e-5) this happens from 10,000 variants on |
 | selection above p = 1e-3 | a backward step after every entry, whatever the p cut-off | GCTA-COJO's rule: with `--p_cutoff` above 1e-3, signals are added forward only, with one backward elimination at the end; the signals can differ |
-| .cojo files | PWCoCo's conditional results, with an r2 column for each signal | cojo_fast's (GCTA's `.cma.cojo` columns, `NA` where a variant has no estimate), each data set with its own reference alleles; written once per run |
+| .cojo files | PWCoCo's conditional results, with an r2 column for each signal | cojo_fast's (GCTA's `.cma.cojo` columns, `NA` where a variant has no estimate), one row per variant except the other signals in the panel's order as GCTA's `--cojo-cond` writes it (so the signal's own row is in its panel position), each data set with its own reference alleles; the Note is written once per run |
+| collinear variants conditioned | a signal's conditioned data set holds only the variants left in the selection's list: those the selection set aside (collinear with the signals entered, or eliminated in a backward step) are left out of it and of its colocalisations | every variant except the signals conditioned on is conditioned, as GCTA's `--cojo-cond` does (it conditions all variants not given, `joint_meta.cpp:290-316` with `read_fixed_snp`); a variant collinear with the given signals gets no estimate and is left out. The Note gives, per data set, the number of variants this adds |
+| case share outside 0 to 1 | a share of cases N_case / N below 0 or at or above 1 is warned about and capped (0, or 1 - 1e-8); N_case is otherwise not used | the run stops (exit 4) with the row and the remedy (correct N or N_case): coloc refuses such a share (`s must be between 0 and 1`) |
 | .badfreq files | `<out>.<name>.badfreq`, PWCoCo's columns | `<out>.<name>.badsnps` (allele check) and `<out>.<name>.freq.badsnps` (frequency check), cojo_fast's files with GCTA's columns (Note with `--verbose`) |
 | rows coloc refuses | rows with a frequency of 0 or 1, and a variant named twice, are used | left out of the colocalisations (coloc refuses them; the first of two rows of one name is kept) |
 | b = 0 kept | variants with b = 0 are left out of every colocalisation | kept (coloc keeps them) |

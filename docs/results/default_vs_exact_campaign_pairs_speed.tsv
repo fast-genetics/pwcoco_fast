@@ -1,3 +1,3 @@
 mode	pairs	total_cpu_s	total_wall_s	largest_peak_mb	median_pair_cpu_s
-exact	1063	462.8	471.1	115.3	0.160
-default	1063	323.0	307.6	122.6	0.130
+exact	1063	473.2	482.1	116.5	0.160
+default	1063	347.7	334.0	132.3	0.130

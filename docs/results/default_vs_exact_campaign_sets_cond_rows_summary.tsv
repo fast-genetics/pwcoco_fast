@@ -1,5 +1,5 @@
 quantity	rows	median	p90	p99	max	rows_above_1e-6	rows_above_0.01	rows_crossing_0.8
-|H4 difference|	9931	0	0	0	0	0	0	0
-|H3 difference|	9931	0	0	0	0	0	0	0
+|H4 difference|	9931	0	0.00264	0.18	1	2499	641	40
+|H3 difference|	9931	0	0.0102	0.285	1	2895	997	95
 rows only in exact	0							
 rows only in default	0							

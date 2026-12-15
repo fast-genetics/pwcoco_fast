@@ -12,14 +12,14 @@ al_flip_some_a	differs	4,last digits
 al_flip_some_b	differs	4
 al_flip_some_both	differs	.cojo files,4
 al_indel	differs	.cojo files,4
-al_mismatch	differs	.cojo files,4
+al_mismatch	differs	.cojo files,collinear variants conditioned
 al_mismatch_one	differs	.cojo files,4
 al_missing_a2	differs	.cojo files,4
 al_multi	differs	.cojo files,4
 al_numeric	differs	.cojo files,4
 al_same	differs	.cojo files,4
 al_strand_flip	differs	.cojo files,4
-al_swap_no_beta	differs	.cojo files,4
+al_swap_no_beta	differs	.cojo files,collinear variants conditioned
 coll_no_failure_panel	differs	4
 coll_t0_tcoll_c0.5	differs	4
 coll_t0_tcoll_c0.9	differs	4
@@ -30,13 +30,13 @@ coll_t2a_x_t2b_x_c0.8	differs	4
 coll_t2a_x_t2b_x_c0.9	differs	.cojo files,4
 coll_t2a_x_t2b_x_c0.95	differs	4
 coll_t2a_x_t2b_x_c0.99	differs	4
-coll_t2a_x_tcoll_x_c0.1	differs	4
+coll_t2a_x_tcoll_x_c0.1	differs	collinear variants conditioned
 coll_t2a_x_tcoll_x_c0.5	differs	4
 coll_t2a_x_tcoll_x_c0.8	differs	4,conditional estimates
 coll_t2a_x_tcoll_x_c0.9	differs	.cojo files,4
 coll_t2a_x_tcoll_x_c0.95	differs	4
 coll_t2a_x_tcoll_x_c0.99	differs	4,conditional estimates
-coll_tcoll2_x_tcoll_x_c0.1	differs	4
+coll_tcoll2_x_tcoll_x_c0.1	differs	collinear variants conditioned
 coll_tcoll2_x_tcoll_x_c0.5	differs	4
 coll_tcoll2_x_tcoll_x_c0.8	differs	4
 coll_tcoll2_x_tcoll_x_c0.9	differs	.cojo files,4
@@ -45,13 +45,13 @@ coll_tcoll2_x_tcoll_x_c0.99	differs	4,conditional estimates
 coll_tcoll_t0_c0.5	identical	
 coll_tcoll_t0_c0.9	identical	
 coll_tcoll_t0_c0.99	identical	
-coll_tcoll_x_t2b_x_c0.1	differs	4
+coll_tcoll_x_t2b_x_c0.1	differs	collinear variants conditioned
 coll_tcoll_x_t2b_x_c0.5	differs	4
 coll_tcoll_x_t2b_x_c0.8	differs	4
 coll_tcoll_x_t2b_x_c0.9	differs	.cojo files,4
 coll_tcoll_x_t2b_x_c0.95	differs	4
 coll_tcoll_x_t2b_x_c0.99	differs	4,conditional estimates
-coll_tcoll_x_tcoll_x_c0.1	differs	4
+coll_tcoll_x_tcoll_x_c0.1	differs	collinear variants conditioned
 coll_tcoll_x_tcoll_x_c0.5	differs	4
 coll_tcoll_x_tcoll_x_c0.8	differs	4
 coll_tcoll_x_tcoll_x_c0.9	differs	.cojo files,4
@@ -185,7 +185,7 @@ fq_shift_many_b_thr0.2	differs	.badfreq files,.cojo files,4
 fq_shift_many_b_thr0.3	differs	4
 fq_shift_many_b_thr1	differs	4
 inp_dup_first_wins_b	differs	rows coloc refuses
-inp_dup_lead_dup_a1_b	differs	4
+inp_dup_lead_dup_a1_b	differs	collinear variants conditioned
 inp_dup_rows_other_a	differs	rows coloc refuses
 inp_dup_rows_other_b	differs	rows coloc refuses
 inp_dup_rows_same_b	differs	rows coloc refuses
@@ -222,8 +222,8 @@ inp_fmt_mixed_a	differs	7,8,4
 inp_fmt_mixed_b	differs	7,8,4
 inp_fmt_nine_cols_all_a	differs	4
 inp_fmt_nine_cols_all_b	differs	4
-inp_fmt_nine_cols_gtn_a	differs	4
-inp_fmt_nine_cols_gtn_b	differs	4
+inp_fmt_nine_cols_gtn_a	differs	case share outside 0 to 1
+inp_fmt_nine_cols_gtn_b	differs	case share outside 0 to 1
 inp_fmt_nine_cols_some_a	differs	11
 inp_fmt_nine_cols_some_b	differs	11
 inp_fmt_nine_cols_zero_a	differs	4
@@ -285,7 +285,7 @@ inp_n1_in_file_and_cmd	differs	4
 inp_nine_a_eight_b	differs	4
 inp_nine_both_ncases	differs	4
 inp_nine_both_nn	differs	4
-inp_nine_gtn	differs	4
+inp_nine_gtn	differs	case share outside 0 to 1
 inp_nine_n1_case_zero	differs	4
 inp_nm_a_sub_b	differs	4
 inp_nm_b_sub_a	differs	4
@@ -448,9 +448,9 @@ opt_chr23	differs	11
 opt_chr24	differs	11
 opt_chr_big	differs	11
 opt_chr_neg	differs	11
-opt_coll_-2	differs	4
-opt_coll_0	differs	4
-opt_coll_0.01	differs	4
+opt_coll_-2	differs	collinear variants conditioned
+opt_coll_0	differs	collinear variants conditioned
+opt_coll_0.01	differs	collinear variants conditioned
 opt_coll_0.1	differs	4
 opt_coll_0.3	differs	4
 opt_coll_0.5	differs	4
@@ -486,7 +486,7 @@ opt_ldwin_1e3	differs	11
 opt_ldwin_2.5	differs	11
 opt_ldwin_20	differs	4
 opt_ldwin_20000	differs	4
-opt_ldwin_5	differs	4
+opt_ldwin_5	differs	collinear variants conditioned
 opt_ldwin_50	differs	4
 opt_log_empty	differs	4
 opt_log_exists	differs	4
@@ -627,8 +627,8 @@ panel_dupnames_pair	differs	.cojo files,4
 panel_dupnames_pair_small_sig	differs	4
 panel_famlong_pair	differs	11
 panel_famlong_pair_small_sig	differs	11
-panel_few_maf0	differs	4
-panel_few_pair	differs	.cojo files,4
+panel_few_maf0	differs	collinear variants conditioned
+panel_few_pair	differs	.cojo files,collinear variants conditioned
 panel_few_pair_small_sig	differs	4
 panel_miss_maf0	differs	4
 panel_miss_pair	differs	.cojo files,4
@@ -653,7 +653,7 @@ panelbad_bimnoallele_default_h4	identical
 panelbad_crlf_maf0	differs	4
 panelbad_emptybed	differs	11
 panelbad_emptybed_default_h4	identical	
-panelbad_famshort	differs	4
+panelbad_famshort	differs	collinear variants conditioned
 panelbad_famshort_default_h4	identical	
 panelbad_nobed_default_h4	identical	
 panelbad_nobim	differs	11
@@ -710,7 +710,7 @@ rv_ss_p_inconsistent_a	differs	4
 rv_ss_p_inconsistent_b	differs	4
 rv_ss_short_rows_a	differs	7,stops
 rv_ss_short_rows_b	differs	7,stops
-rv_zp_panel_famshort_maf0_outcond	differs	.cojo files,4
+rv_zp_panel_famshort_maf0_outcond	differs	.cojo files,collinear variants conditioned
 rv_zp_panel_famshort_maf0_t2	differs	4
 rv_zp_panel_trunc_maf0_outcond	differs	11
 rv_zp_panel_trunc_maf0_t2	differs	11
@@ -787,7 +787,7 @@ sig_t6a_t6b_condssize	differs	4
 sig_t6a_t6b_condssize_verbose	differs	.badfreq files,.cojo files,4
 sig_t6a_t6b_default	identical	
 sig_t6a_t6b_outcond	differs	.cojo files,4
-sig_t6a_t6b_pc1e-3	differs	.cojo files,4
+sig_t6a_t6b_pc1e-3	differs	.cojo files,collinear variants conditioned
 sig_t6a_t6b_pc1e12	differs	4
 sig_t6a_t6b_topsnp2	differs	.cojo files,4
 sig_t6a_t6b_topsnp5	differs	4
