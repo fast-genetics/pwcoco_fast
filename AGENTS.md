@@ -17,7 +17,7 @@ many, many against many, or a table of jobs, in one call (see "Batch mode").
 | every option of `options.cpp` (list below), unknown options ignored as the original ignores them | yes |
 | `--out_cond` (`.cojo` files), `--verbose` (`.badfreq` files), appending to an existing `<out>.coloc` | yes |
 | the log (`<log>.txt` and standard output), with fmt 7.0.3's number formats and spdlog's layout | yes; time stamps in UTC (the original uses local time) |
-| OpenMP threads (`--threads`) | two-file `--exact`: echoed in the log, as the original does; batch and folder modes, and the default mode: threads over pairs and data sets (results do not depend on it) |
+| OpenMP threads (`--threads`) | `--exact` in a two-file run (one call with one `--sum_stats1` and one `--sum_stats2` file, that is one pair): echoed in the log, as the original does; batch and folder modes, and the default mode: threads over pairs and data sets (results do not depend on it) |
 | the Python interface of the original (`PYTHON_INC`), Windows builds | no |
 | where the original crashes (exit 134 or 139) or reads undefined memory | `--exact` stops: a message on standard error naming the cause and the source line, exit status 3 (`tests/exact_stops.tsv`) |
 

@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
-"""The charts of docs/BENCHMARKS.md, light and dark, as SVG (matplotlib).
+"""The charts of docs/BENCHMARKS.md and of the README, light and dark, as SVG.
 
     plot.py [DERIVED_DIR] [OUT_DIR] [PNG_DIR]       (defaults: results/derived/ next to this script; ../../docs/img/; PNG copies only if given)
 
-DERIVED_DIR is what summarise.py wrote. Estimates are drawn dashed with open markers, points from simulated cohorts with
-open markers and a label, measured public data with filled markers. CPU time is user plus system seconds.
+DERIVED_DIR is what summarise.py wrote. The README chart (speedup-light.svg, speedup-dark.svg) is laid out by hand, as SVG text, the way the
+other tools' README charts are (horizontal bars, one linear scale, no axis); the scaling charts are matplotlib line charts. A number
+that is an estimate (the data carry estimate = 1; none is left on the page) is drawn dashed with open markers; points from
+simulated cohorts have open markers and a label, measured public data filled markers. CPU time is user plus system seconds.
 """
 import csv
 import os
@@ -18,8 +20,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 D = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "results", "derived")
 OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "..", "docs", "img")
 os.makedirs(OUT, exist_ok=True)
-THEME = {"light": dict(bg="#ffffff", fg="#1f2328", sub="#59636e", grid="#e7e7e4", readme="#b5b2aa", o2="#6e6b64", port="#2a78d6", batch="#0b3d91", b8="#7fb2ee"),
-         "dark": dict(bg="#0d1117", fg="#f0f6fc", sub="#9198a1", grid="#30363d", readme="#6e6b64", o2="#a3a099", port="#3987e5", batch="#9cc4f7", b8="#1f4f8f")}
+THEME = {"light": dict(bg="#ffffff", fg="#1f2328", sub="#59636e", grid="#e7e7e4", readme="#898781", port="#2a78d6", batch="#0b3d91", b8="#7fb2ee"),
+         "dark": dict(bg="#0d1117", fg="#f0f6fc", sub="#9198a1", grid="#30363d", readme="#898781", port="#3987e5", batch="#9cc4f7", b8="#1f4f8f")}
 matplotlib.rcParams["svg.fonttype"] = "none"
 matplotlib.rcParams["font.family"] = ["DejaVu Sans"]
 
@@ -90,28 +92,73 @@ def t_bg(ax):
     return ax.get_facecolor()
 
 
+def fmt_time(v):
+    """as the other tools' charts write times: hours from 2 h, minutes from 2 min, else seconds"""
+    if v >= 7200:
+        return f"{v / 3600:.1f} h"
+    if v >= 120:
+        return f"{v / 60:,.0f} min"
+    return f"{v:,.0f} s"
+
+
+def fmt_times_less(x):
+    return f"{x:,.0f}" if x >= 100 else (f"{x:.0f}" if x >= 9.5 else f"{x:.1f}")
+
+
+def totals(scope, label):
+    for r in read("totals.tsv"):
+        if r["scope"] == scope and r["label"] == label:
+            return float(r["cpu_s"])
+    raise KeyError((scope, label))
+
+
+BAR_THEME = {"light": dict(bg="#ffffff", text="#1f2328", sub="#59636e", stock="#898781", fast="#2a78d6"),
+             "dark": dict(bg="#0d1117", text="#f0f6fc", sub="#9198a1", stock="#898781", fast="#3987e5")}
+
+
+def speedup_rows():
+    h = read("hard_cases.tsv")[0]
+    return [dict(name="One region against 60 traits, batch calls", what="600 runs of PWCoCo against 10 batch calls, CPU time",
+                 stock=totals("sets", "original, README build (build A)"), fast=totals("sets", "port batch exact, 1 thread")),
+            dict(name="One run per pair", what="1,063 pairs, the same command for both, CPU time",
+                 stock=totals("pairs", "original, README build (build A)"), fast=totals("pairs", "port, one run per pair, exact")),
+            dict(name="Hard cases", what=f"{h['runs']} pairs: 42 signals, 13 and 7 signals, the MHC, two whole chromosomes, CPU time",
+                 stock=float(h["orig_readme_cpu"]), fast=float(h["port_exact_cpu"]))]
+
+
+def alt_text(rows):
+    """the chart's aria-label; the README's alt text is the same sentence"""
+    names = ["one region against 60 traits in batch calls", "one run per pair", "hard cases"]
+    parts = [f"{n} {fmt_time(r['stock'])} against {fmt_time(r['fast'])}, {fmt_times_less(r['stock'] / r['fast'])} times less" for n, r in zip(names, rows)]
+    return "CPU time of PWCoCo 1.1.1 (README build) against pwcoco_fast: " + "; ".join(parts)
+
+
 def speedup(mode, t):
-    rows = {r["N"]: r for r in read("batch_n_region.tsv")}
-    r = rows.get("60")
-    if not r:
-        return
-    items = [("original,\nREADME build", num(r["orig_readme_cpu"]), t["readme"], int(r["readme_est"])), ("original,\n-O2", num(r["orig_o2_cpu"]), t["o2"], 0),
-             ("pwcoco_fast,\ntwo-file runs", num(r["port_two_default"]), t["port"], 0), ("pwcoco_fast,\nbatch, 1 thread", num(r["batch_default_1t"]), t["batch"], 0)]
-    fig, (ax,) = setup(t, 6.6, 4.0)
-    for i, (lab, v, c, est) in enumerate(items):
-        if v is None:
-            continue
-        ax.bar(i, v, color=c, hatch="//" if est else None, edgecolor=t["bg"], width=0.62)
-        ax.text(i, v * 1.12, (f"{v:,.0f} s" if v >= 10 else f"{v:.1f} s") + (" (est.)" if est else ""), ha="center", color=t["fg"], fontsize=9)
-    ax.set_yscale("log")
-    ax.set_xticks(range(len(items)))
-    ax.set_xticklabels([i[0] for i in items], color=t["fg"], fontsize=9)
-    ax.set_ylabel("CPU seconds, one thread (log scale)")
-    ax.set_title("One region against 60 data sets (panel cut to the region)", loc="left", fontsize=11, color=t["fg"])
-    ax.set_ylim(top=max(i[1] for i in items if i[1]) * 3)
-    fig.tight_layout()
-    save(fig, f"speedup-{mode}", t)
-    plt.close(fig)
+    """the README chart: sections with a title on the left and what was run on the right; a grey bar for the original, a blue bar for the
+    tool, one linear scale, the ratio at the right. The layout and the colours are those of the other tools' charts"""
+    t = BAR_THEME[mode]
+    rows = speedup_rows()
+    ALT = alt_text(rows)
+    W, H, x0, x1 = 760, 250, 0, 560
+    font = "-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif"
+    s = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}" role="img" aria-label="{ALT}" font-family="{font}">',
+         f'<rect width="{W}" height="{H}" fill="{t["bg"]}"/>']
+    for i, r in enumerate(rows):
+        y = 8 + i * 80
+        w = max(3.0, (x1 - x0) * r["fast"] / r["stock"])
+        s.append(f'<text x="0" y="{y + 12}" font-size="14" font-weight="600" fill="{t["text"]}">{r["name"]}</text>'
+                 f'<text x="{W}" y="{y + 12}" font-size="12" fill="{t["sub"]}" text-anchor="end">{r["what"]}</text>')
+        s.append(f'<rect x="{x0}" y="{y + 20}" width="{x1 - x0}" height="18" rx="3" fill="{t["stock"]}"/>'
+                 f'<text x="{x1 + 8}" y="{y + 33}" font-size="12" fill="{t["sub"]}">PWCoCo 1.1.1 {fmt_time(r["stock"])}</text>')
+        s.append(f'<rect x="{x0}" y="{y + 42}" width="{w:.1f}" height="18" rx="3" fill="{t["fast"]}"/>'
+                 f'<text x="{x0 + w + 8:.1f}" y="{y + 55}" font-size="12" fill="{t["text"]}">pwcoco_fast {fmt_time(r["fast"])}</text>'
+                 f'<text x="{W}" y="{y + 55}" font-size="14" font-weight="600" fill="{t["fast"]}" text-anchor="end">{fmt_times_less(r["stock"] / r["fast"])}× less</text>')
+    with open(os.path.join(OUT, f"speedup-{mode}.svg"), "w") as fh:
+        fh.write("".join(s) + "</svg>\n")
+    if mode == "light":
+        print("alt text:", ALT)
+        for r in rows:
+            print(f"speedup chart: {r['name']}: {r['stock']:.0f} s / {r['fast']:.1f} s = {r['stock'] / r['fast']:.1f} times ({fmt_time(r['stock'])}, {fmt_time(r['fast'])})")
 
 
 def scaling_n(mode, t):
@@ -123,15 +170,16 @@ def scaling_n(mode, t):
         xs = [float(r["N"]) for r in rows]
         e = lambda k: [int(r[k] or 0) for r in rows]
         line(ax, xs, [num(r["orig_readme_cpu"]) for r in rows], e("readme_est"), t["readme"], "original, README build")
-        line(ax, xs, [num(r["orig_o2_cpu"]) for r in rows], e("o2_est"), t["o2"], "original, -O2")
-        line(ax, xs, [num(r["port_two_default"]) for r in rows], e("port_two_est"), t["port"], "pwcoco_fast, two-file runs")
+        line(ax, xs, [num(r["port_two_default"]) for r in rows], e("port_two_est"), t["port"], "pwcoco_fast, one run per pair")
         line(ax, xs, [num(r["batch_default_1t"]) for r in rows], [0] * len(rows), t["batch"], "pwcoco_fast, batch, 1 thread")
         line(ax, xs, [num(r["batch_default_8t"]) for r in rows], [0] * len(rows), t["b8"], "pwcoco_fast, batch, 8 threads (CPU of all)")
         ax.set_xscale("log")
         ax.set_yscale("log")
-        ax.set_xlabel("data sets against one region (N)")
+        ax.set_xlabel("traits against one region (N)")
         ax.set_title(title, loc="left", fontsize=10)
-    axs[0].set_ylabel("CPU seconds (dashed, open markers: estimate)")
+    axs[0].set_ylabel("CPU seconds")
+    if any(int(r["readme_est"] or 0) for r in read("batch_n_chrom.tsv")):
+        axs[1].text(0.98, 0.04, "dashed, open markers: estimate\n(mean of the 60 measured runs times N)", transform=axs[1].transAxes, ha="right", va="bottom", fontsize=7.5, color=t["sub"])
     legend(axs[0], t, loc="upper left")
     fig.tight_layout()
     save(fig, f"scaling_datasets-{mode}", t)
@@ -142,7 +190,7 @@ def scaling_n(mode, t):
         rows = read(f"batch_n_{nm}.tsv")
         line(ax, [float(r["N"]) for r in rows], [num(r["batch_default_1t_mem"]) for r in rows], [0] * len(rows), c, lab)
     ax.set_xscale("log")
-    ax.set_xlabel("data sets against one region (N)")
+    ax.set_xlabel("traits against one region (N)")
     ax.set_ylabel("peak memory of the batch, MB")
     ax.set_title("Memory of one batch call", loc="left", fontsize=11)
     legend(ax, t, loc="center left")
@@ -160,7 +208,6 @@ def scaling_window(mode, t):
         rr = [r for r in rows if r["locus"] == locus]
         xs = [float(r["gwas_rows"]) for r in rr]
         line(ax, xs, [num(r["orig_readme"]) for r in rr], [0] * len(rr), t["readme"], "original, README build")
-        line(ax, xs, [num(r["orig_o2"]) for r in rr], [0] * len(rr), t["o2"], "original, -O2")
         line(ax, xs, [num(r["port_exact"]) for r in rr], [0] * len(rr), t["port"], "pwcoco_fast --exact")
         ax.set_xscale("log")
         ax.set_yscale("log")
@@ -181,11 +228,11 @@ def scaling_signals(mode, t):
         return
     fig, (ax,) = setup(t, 6.4, 4.0)
     xs = [int(r["n1"]) + int(r["n2"]) + 0.15 * ((hash(i) % 7) - 3) / 3 for i, r in enumerate(rows)]
-    for k, c, lab in (("orig_readme_cpu", t["readme"], "original, README build"), ("orig_o2_cpu", t["o2"], "original, -O2"), ("port_exact_cpu", t["port"], "pwcoco_fast --exact")):
+    for k, c, lab in (("orig_readme_cpu", t["readme"], "original, README build"), ("port_exact_cpu", t["port"], "pwcoco_fast --exact")):
         ax.scatter([max(x, 0.5) for x in xs], [num(r[k]) for r in rows], s=7, color=c, alpha=0.6, label=lab, linewidths=0)
     ax.set_xscale("log")
     ax.set_yscale("log")
-    ax.set_xlabel("signals found in the two data sets together (0 drawn at 0.5)")
+    ax.set_xlabel("signals found in the two files together (0 drawn at 0.5)")
     ax.set_ylabel("CPU seconds, one pair")
     ax.set_title("The 1,063 pairs of the campaign", loc="left", fontsize=11)
     legend(ax, t, loc="upper left", markerscale=2)
@@ -199,7 +246,7 @@ def scaling_panel(mode, t):
     if not rows:
         return
     fig, (ax,) = setup(t, 6.4, 4.0)
-    for k, c, lab in (("orig_readme", t["readme"], "original, README build"), ("orig_o2", t["o2"], "original, -O2"), ("port_exact", t["port"], "pwcoco_fast --exact")):
+    for k, c, lab in (("orig_readme", t["readme"], "original, README build"), ("port_exact", t["port"], "pwcoco_fast --exact")):
         for sim, ls in ((0, "-"), (1, ":")):
             rr = [r for r in rows if int(r["simulated"]) == sim and r["case"].startswith("sig1_1" if not sim else "simulated")]
             if not rr:
@@ -238,7 +285,7 @@ def scaling_threads(mode, t):
     ax.set_xticks(xs)
     ax.set_xticklabels([str(int(x)) for x in xs])
     ax.set_xlabel("threads of the batch")
-    ax.set_title("One region against 60 data sets", loc="left", fontsize=11)
+    ax.set_title("One region against 60 traits", loc="left", fontsize=11)
     legend(ax, t, loc="lower left")
     fig.tight_layout()
     save(fig, f"scaling_threads-{mode}", t)
