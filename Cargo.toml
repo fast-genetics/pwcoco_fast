@@ -8,11 +8,11 @@ repository = "https://github.com/fast-genetics/pwcoco_fast"
 rust-version = "1.89"
 
 [dependencies]
-# fast_core 0.25.0
-fast_eigen = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.0" }
-fast_cxx = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.0" }
-fast_dcdflib = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.0" }
-fast_libm = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.25.0" }
+# fast_core 0.26.0
+fast_eigen = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.26.0" }
+fast_cxx = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.26.0" }
+fast_dcdflib = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.26.0" }
+fast_libm = { git = "https://github.com/fast-genetics/fast_core", tag = "v0.26.0" }
 # the default mode's methods (src/combined.rs): cojo_fast's library and coloc_fast, by their release
 # tags; both pin fast_core v0.14.0, so two copies of the shared crates are built (fast_base and
 # fast_libm of v0.14.0 are named here for the values coloc_fast returns and computes with)
