@@ -430,6 +430,13 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
     let data: Vec<Slot<Pheno>> = dkeys.iter().map(|_| Slot::new(&LIVE_DATA)).collect();
     let panels: Vec<Slot<Reference>> = pkeys.iter().map(|_| Slot::new(&LIVE_PANEL)).collect();
     let preps: Vec<Slot<Prep>> = qkeys.iter().map(|_| Slot::new(&LIVE_PREP)).collect();
+    // the combined engine (docs/COMBINED.md): cojo_fast's panel and preparations in their place
+    let comb = crate::combined::on();
+    if comb {
+        crate::combined::init_threads(o.threads);
+    }
+    let cpanels: Vec<Slot<cojo_fast::run::PanelBase>> = pkeys.iter().map(|_| Slot::new(&LIVE_PANEL)).collect();
+    let cpreps: Vec<Slot<crate::combined::CPrep>> = qkeys.iter().map(|_| Slot::new(&LIVE_PREP)).collect();
     let distinct = |a: usize, b: usize| if a == b { vec![a] } else { vec![a, b] };
     let mut panel_data: Vec<Vec<usize>> = vec![Vec::new(); pkeys.len()];
     for i in 0..jobs.len() {
@@ -440,8 +447,10 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
             }
         }
         panels[job_panel[i]].left.fetch_add(1, Ordering::Relaxed);
+        cpanels[job_panel[i]].left.fetch_add(1, Ordering::Relaxed);
         for q in distinct(job_prep[i].0, job_prep[i].1) {
             preps[q].left.fetch_add(1, Ordering::Relaxed);
+            cpreps[q].left.fetch_add(1, Ordering::Relaxed);
         }
     }
     // the order of the work: panel by panel, data set 1 by data set 1 (each in the order of its
@@ -486,16 +495,87 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
         })
     };
 
+    let parts: Parts = Mutex::new(HashMap::new());
+    let cload = |p: usize| -> Res<Arc<cojo_fast::run::PanelBase>> {
+        cpanels[p].get(|| {
+            let files: Vec<&[u8]> = panel_data[p].iter().map(|&d| dkeys[d].file.as_slice()).collect();
+            crate::combined::load_panel(&pkeys[p].bfile, &crate::combined::names_of(&files))
+        })
+    };
+    let cprepare = |q: usize, base: &Arc<cojo_fast::run::PanelBase>, ph: &Pheno| -> Res<Arc<crate::combined::CPrep>> {
+        cpreps[q].get(|| {
+            let k = &qkeys[q];
+            let mut po = o.clone();
+            po.chr = pkeys[k.panel].chr;
+            po.cond_ssize = k.cs;
+            crate::combined::prepare(ph, base, &po, f64::from_bits(k.p_cutoff))
+        })
+    };
+    // one pair with the combined engine, after its data sets are read
+    let cpair = |i: usize, po: &mut PairOut, pha: &Pheno, phb: &Pheno, jo: &Opts| {
+        let j = &jobs[i];
+        let fail_with = |po: &mut PairOut, e: &Stop| {
+            po.status = e.code;
+            po.message = err_text(e);
+        };
+        match crate::combined::initial(pha, phb, jo, &mut po.rows) {
+            Err(e) => {
+                po.rows.clear();
+                fail_with(po, &e);
+                return;
+            }
+            Ok(crate::combined::Init::Stop) => {
+                po.message = "H4 of the initial colocalisation above --init_h4: stopped there".into();
+                return;
+            }
+            Ok(crate::combined::Init::NoCommon) => {
+                po.status = crate::util::EXIT_NO_ANALYSIS;
+                po.message = "no variant common to both data sets".into();
+                return;
+            }
+            Ok(crate::combined::Init::Go) => {}
+        }
+        let base = match cload(job_panel[i]) {
+            Ok(b) => b,
+            Err(e) => return fail_with(po, &e),
+        };
+        let (x, y) = job_prep[i];
+        let (pa, pb) = match (cprepare(x, &base, pha), cprepare(y, &base, phb)) {
+            (Ok(a), Ok(b)) => (a, b),
+            (Err(e), _) | (_, Err(e)) => return fail_with(po, &e),
+        };
+        let mut files: Vec<(B, B)> = Vec::new();
+        for q in [&pa, &pb] {
+            for (suffix, bytes) in q.files(o.out_cond, o.verbose) {
+                let path = msg!(&j.out, &suffix);
+                files.retain(|(p, _)| *p != path);
+                files.push((path, bytes));
+            }
+        }
+        po.prints = files.iter().map(|(p, b)| (p.clone(), hash(b))).collect();
+        for (path, b) in files {
+            emit(&parts, i, path, &b);
+        }
+        po.signals = (Some(pa.n()), Some(pb.n()));
+        if pa.n() == 0 && pb.n() == 0 {
+            warn(msg!("Both conditional analyses failed to run or find any conditionally independent signals, and so no colocalisation will be run."));
+            po.message = "no signal in either data set".into();
+            return;
+        }
+        po.rows.extend(crate::combined::pair_rows(pha, phb, &pa, &pb, jo));
+    };
+
     let exact_refs = !fix::on(Fix::OwnAlleles);
     let kill_after: Option<usize> = std::env::var("PWCOCO_FAST_TEST_ABORT_AFTER").ok().and_then(|v| v.parse().ok());
     let claimed: Mutex<HashSet<(u64, usize, usize, u64)>> = Mutex::new(HashSet::new());
-    let parts: Parts = Mutex::new(HashMap::new());
 
     // one job: everything it uses is released when it is done, whatever way it ends
     struct Done<'a> {
         data: &'a [Slot<Pheno>],
         panels: &'a [Slot<Reference>],
         preps: &'a [Slot<Prep>],
+        cpanels: &'a [Slot<cojo_fast::run::PanelBase>],
+        cpreps: &'a [Slot<crate::combined::CPrep>],
         d: Vec<usize>,
         p: usize,
         q: Vec<usize>,
@@ -504,8 +584,10 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
         fn drop(&mut self) {
             for &q in &self.q {
                 self.preps[q].release();
+                self.cpreps[q].release();
             }
             self.panels[self.p].release();
+            self.cpanels[self.p].release();
             for &d in &self.d {
                 self.data[d].release();
             }
@@ -527,6 +609,10 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
             }
         };
         let jo = j.opts(o);
+        if comb {
+            cpair(i, &mut po, &pha, &phb, &jo);
+            return po;
+        }
         let (m1, m2) = match initial_coloc(&pha, &phb, &jo, jo.init_h4 / 100.0, &mut po.rows) {
             Err(e) => {
                 po.rows.clear();
@@ -653,7 +739,7 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
     };
     let work = |i: usize| -> PairOut {
         let t0 = Instant::now();
-        let _done = Done { data: &data, panels: &panels, preps: &preps, d: distinct(job_data[i].0, job_data[i].1), p: job_panel[i], q: distinct(job_prep[i].0, job_prep[i].1) };
+        let _done = Done { data: &data, panels: &panels, preps: &preps, cpanels: &cpanels, cpreps: &cpreps, d: distinct(job_data[i].0, job_data[i].1), p: job_panel[i], q: distinct(job_prep[i].0, job_prep[i].1) };
         let mut po = pair(i);
         po.seconds = t0.elapsed().as_secs_f64();
         po

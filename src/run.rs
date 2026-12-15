@@ -1083,6 +1083,10 @@ pub fn run(o: &Opts, members_of_pair: &dyn Fn(usize) -> Members, exact: bool) ->
         return crate::batch::folder_mode(o, begin);
     }
 
+    if crate::combined::on() && !data_folder {
+        return crate::combined::run_two_file(o, begin);
+    }
+
     let mut r = Reference::new(o.chr);
     let init_h4 = o.init_h4 / 100.0;
     let mut rows = Vec::new();

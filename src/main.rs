@@ -56,6 +56,7 @@ fn main() {
     let mut no_fix: Vec<fix::Fix> = Vec::new();
     let mut table: Option<Vec<u8>> = None;
     let mut stop_on_error = false;
+    let mut engine: Option<Vec<u8>> = None;
     let (mut s1, mut s2): (Vec<Vec<u8>>, Vec<Vec<u8>>) = (Vec::new(), Vec::new());
     let (mut l1, mut l2): (Vec<Vec<u8>>, Vec<Vec<u8>>) = (Vec::new(), Vec::new());
     // `--sum_stats1 A --sum_stats1 B` is not a batch: the original takes the last value (`--exact`),
@@ -93,6 +94,19 @@ fn main() {
             match raw.get(i + 1) {
                 Some(v) if is_value(v) => table = Some(v.clone()),
                 _ => usage("--batch needs a table"),
+            }
+            i += 1;
+        } else if a == b"--engine" {
+            // the default mode's engine (docs/COMBINED.md): own (this crate's port of PWCoCo's
+            // code) or combined (cojo_fast and coloc_fast)
+            match raw.get(i + 1) {
+                Some(v) if v.as_slice() == b"own" || v.as_slice() == b"combined" => {
+                    if engine.is_some() {
+                        usage("--engine is given more than once: give it once");
+                    }
+                    engine = Some(v.clone())
+                }
+                _ => usage("--engine takes own or combined"),
             }
             i += 1;
         } else if a == b"--batch-stop-on-error" {
@@ -140,6 +154,12 @@ fn main() {
             args.push(raw[i].clone());
         }
         i += 1;
+    }
+    if engine.as_deref() == Some(b"combined".as_slice()) {
+        if exact {
+            usage("--engine combined is a default-mode engine: it cannot be used with --exact");
+        }
+        pwcoco_fast::combined::set(true);
     }
     if exact {
         fix::set_exact();
