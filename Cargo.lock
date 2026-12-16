@@ -134,13 +134,13 @@ source = "git+https://github.com/fast-genetics/fast_core?tag=v0.14.0#e59cd59e18d
 
 [[package]]
 name = "fast_base"
-version = "0.26.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.26.0#12cac7a5c3d13cdc80206bb5bc1507f44e0055bb"
+version = "0.27.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.27.0#076277c382dca60c9cae1e8d76e6776bc5d2d7ff"
 
 [[package]]
 name = "fast_cxx"
-version = "0.26.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.26.0#12cac7a5c3d13cdc80206bb5bc1507f44e0055bb"
+version = "0.27.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.27.0#076277c382dca60c9cae1e8d76e6776bc5d2d7ff"
 
 [[package]]
 name = "fast_dcdflib"
@@ -152,18 +152,18 @@ dependencies = [
 
 [[package]]
 name = "fast_dcdflib"
-version = "0.26.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.26.0#12cac7a5c3d13cdc80206bb5bc1507f44e0055bb"
+version = "0.27.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.27.0#076277c382dca60c9cae1e8d76e6776bc5d2d7ff"
 dependencies = [
- "fast_libm 0.26.0",
+ "fast_libm 0.27.0",
 ]
 
 [[package]]
 name = "fast_eigen"
-version = "0.26.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.26.0#12cac7a5c3d13cdc80206bb5bc1507f44e0055bb"
+version = "0.27.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.27.0#076277c382dca60c9cae1e8d76e6776bc5d2d7ff"
 dependencies = [
- "fast_libm 0.26.0",
+ "fast_libm 0.27.0",
 ]
 
 [[package]]
@@ -173,17 +173,17 @@ source = "git+https://github.com/fast-genetics/fast_core?tag=v0.14.0#e59cd59e18d
 
 [[package]]
 name = "fast_libm"
-version = "0.26.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.26.0#12cac7a5c3d13cdc80206bb5bc1507f44e0055bb"
+version = "0.27.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.27.0#076277c382dca60c9cae1e8d76e6776bc5d2d7ff"
 dependencies = [
- "fast_base 0.26.0",
+ "fast_base 0.27.0",
  "fast_mpfr",
 ]
 
 [[package]]
 name = "fast_mpfr"
-version = "0.26.0"
-source = "git+https://github.com/fast-genetics/fast_core?tag=v0.26.0#12cac7a5c3d13cdc80206bb5bc1507f44e0055bb"
+version = "0.27.0"
+source = "git+https://github.com/fast-genetics/fast_core?tag=v0.27.0#076277c382dca60c9cae1e8d76e6776bc5d2d7ff"
 dependencies = [
  "num-bigint",
  "num-integer",
@@ -304,12 +304,11 @@ version = "0.2.0"
 dependencies = [
  "cojo_fast",
  "coloc_fast",
- "fast_base 0.14.0",
+ "fast_base 0.27.0",
  "fast_cxx",
- "fast_dcdflib 0.26.0",
+ "fast_dcdflib 0.27.0",
  "fast_eigen",
- "fast_libm 0.14.0",
- "fast_libm 0.26.0",
+ "fast_libm 0.27.0",
  "flate2",
  "rayon",
  "sha2",
