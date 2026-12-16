@@ -394,7 +394,7 @@ made there, and the release binary is built there.
   | `x86_64-pc-windows-msvc` | `cargo check --release --tests --target x86_64-pc-windows-msvc` | compiles |
 * **What the results rest on.** The number formatting and parsing, glibc's mathematical functions
   (`exp`, `log`, `pow`), Eigen's reductions and DCDFLIB's chi-square come from
-  [fast_core](https://github.com/fast-genetics/fast_core) 0.26.0, whose routines are tested on
+  [fast_core](https://github.com/fast-genetics/fast_core) 0.27.0, whose routines are tested on
   Linux x86-64 and arm64, macOS arm64 and Windows before each of its releases, each against its own
   answer key. The routines are written to give the same bits on every platform.
 * **Paths on Windows.** The original has no Windows build. The port treats `\` and `/` as
