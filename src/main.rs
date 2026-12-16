@@ -7,7 +7,7 @@ use pwcoco_fast::batch;
 use pwcoco_fast::fix;
 use pwcoco_fast::out;
 use pwcoco_fast::run::{open_log, parse, run, Members};
-use pwcoco_fast::util::{bytes_of_os, Stop, EXIT_STOP, EXIT_USAGE};
+use pwcoco_fast::util::{bytes_of_os, Stop, EXIT_STOP, EXIT_USAGE, EXIT_WRITE};
 mod selftest;
 mod selftest_cases;
 
@@ -204,6 +204,20 @@ fn main() {
                 Err(s) => stopped(s),
             }
         }
+    };
+    // an output file (results, log) that could not be written completely: exit status 8, unless
+    // the run already ends with another error
+    let code = match out::finish_writes() {
+        Some(e) => {
+            let prefix = if exact { "pwcoco_fast --exact: error: " } else { "pwcoco_fast: error: " };
+            eprintln!("{}an output file could not be written completely: {}", prefix, e);
+            if code == 0 {
+                EXIT_WRITE
+            } else {
+                code
+            }
+        }
+        None => code,
     };
     pwcoco_fast::stages::report();
     std::process::exit(code);

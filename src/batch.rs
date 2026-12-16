@@ -101,7 +101,7 @@ impl Job {
 fn s(b: &[u8]) -> String { String::from_utf8_lossy(b).into_owned() }
 
 /// The identity of a file: its canonical path if it exists.
-fn canon(p: &[u8]) -> B { std::fs::canonicalize(path_of(p)).map(|c| bytes_of_os(c.as_os_str())).unwrap_or_else(|_| p.to_vec()) }
+pub(crate) fn canon(p: &[u8]) -> B { std::fs::canonicalize(path_of(p)).map(|c| bytes_of_os(c.as_os_str())).unwrap_or_else(|_| p.to_vec()) }
 
 // ---------------------------------------------------------------- threads
 
@@ -281,13 +281,14 @@ impl<T> Slot<T> {
 /// that would write different contents to one file) leaves no file. A job that writes one name
 /// twice (data set 1 and 2 of the same name) replaces its own first write, as a two-file run does.
 /// path -> (hash of the contents, the first job in the order of the jobs that makes it, the part
-/// file was created, the job that wrote it).
-type Parts = Mutex<HashMap<B, (u64, usize, bool, usize)>>;
+/// file was created, the job that wrote it, the error if it could not be written completely).
+type Parts = Mutex<HashMap<B, (u64, usize, bool, usize, Option<String>)>>;
 
 fn part_name(path: &[u8]) -> B { msg!(path, ".part") }
 
 /// Write a file of job `i` (see `Parts`). A `.cojo` file that cannot be created is warned about as
-/// a two-file run warns; other files are silently not written, as `std::ofstream` does.
+/// a two-file run warns. A file that cannot be written completely is kept as an error: the jobs
+/// that make it fail with exit status 8 (`file_errors`) and its part file is not renamed.
 fn emit(parts: &Parts, i: usize, path: B, bytes: &[u8]) {
     let _t = crate::stages::t(crate::stages::St::Write);
     let h = hash(bytes);
@@ -304,43 +305,57 @@ fn emit(parts: &Parts, i: usize, path: B, bytes: &[u8]) {
             // another job's different contents: the clash check refuses the batch
             Some(_) => return,
             None => {
-                m.insert(path.clone(), (h, i, false, i));
+                m.insert(path.clone(), (h, i, false, i, None));
             }
         }
     }
-    let ok = match std::fs::File::create(path_of(&part_name(&path))) {
+    let part = part_name(&path);
+    let what = |e: &std::io::Error| format!("cannot write {}: {}", s(&part), out::strerror(e));
+    let (ok, err) = match std::fs::File::create(path_of(&part)) {
         Ok(mut f) => {
-            let _ = f.write_all(bytes);
-            true
+            let r = f.write_all(bytes).map_err(|e| what(&e)).and_then(|_| crate::util::close_checked(f).map_err(|e| what(&e)));
+            (true, r.err())
         }
-        Err(_) => {
+        Err(e) => {
             if path.ends_with(b".cojo") {
                 warn(msg!("Cannot open file ", &path, " for writing."));
             }
-            false
+            (false, Some(what(&e)))
         }
     };
     if let Some(e) = parts.lock().unwrap().get_mut(&path) {
         e.2 = ok;
+        e.4 = err;
     }
 }
 
+/// The first file of a job (its `prints`) that could not be written.
+fn file_errors(parts: &Parts, prints: &[(B, u64)]) -> Option<String> {
+    let m = parts.lock().unwrap();
+    prints.iter().find_map(|(p, _)| m.get(p).and_then(|e| e.4.clone()))
+}
+
 /// Rename the part files of the jobs up to `last` (in the order of the jobs) to their names; remove
-/// the others (all of them when `last` is None).
-fn finish_parts(parts: Parts, last: Option<usize>) {
-    for (path, (_, first, ok, _)) in parts.into_inner().unwrap() {
+/// the others (all of them when `last` is None), and those that could not be written completely
+/// (an existing file of that name is left as it was). Returns the files that could not be renamed,
+/// with the error.
+fn finish_parts(parts: Parts, last: Option<usize>) -> HashMap<B, String> {
+    let mut bad = HashMap::new();
+    for (path, (_, first, ok, _, err)) in parts.into_inner().unwrap() {
         if !ok {
             continue;
         }
         let part = path_of(&part_name(&path));
-        if last.is_some_and(|l| first <= l) {
-            if std::fs::rename(&part, path_of(&path)).is_err() {
+        if err.is_none() && last.is_some_and(|l| first <= l) {
+            if let Err(e) = std::fs::rename(&part, path_of(&path)) {
+                bad.insert(path.clone(), format!("cannot rename {} to {}: {}", s(&part_name(&path)), s(&path), out::strerror(&e)));
                 let _ = std::fs::remove_file(&part);
             }
         } else {
             let _ = std::fs::remove_file(&part);
         }
     }
+    bad
 }
 
 /// glibc's allocator gives each further thread an arena of its own, which returns freed memory to
@@ -378,7 +393,7 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
     if jobs.is_empty() {
         return fail(EXIT_USAGE, "the batch has no pair to run");
     }
-    validate(&jobs)?;
+    validate(o, &jobs)?;
     allocator_for_threads();
     info(msg!("Batch of ", jobs.len(), " pairs on ", threads, " threads."));
     let mut outs: Vec<B> = Vec::new();
@@ -788,9 +803,23 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
         out::replay(&held);
         let j = &jobs[i];
         let _t = crate::stages::t(crate::stages::St::Write);
+        let mut po = po;
+        // a file of the pair that could not be written: the pair fails (exit status 8)
+        if let Some(e) = file_errors(&parts, &po.prints) {
+            if po.status == 0 {
+                po.status = crate::util::EXIT_WRITE;
+                po.message = e;
+            }
+        }
         let c = colocs.get_mut(&j.out).unwrap();
         for row in &po.rows {
             c.add(row);
+        }
+        if let Some(e) = &c.err {
+            if po.status == 0 && !po.rows.is_empty() {
+                po.status = crate::util::EXIT_WRITE;
+                po.message = e.clone();
+            }
         }
         if po.status != 0 {
             warn(msg!("Pair ", &j.name1, " / ", &j.name2, " (", j.origin.as_str(), ") failed: ", po.message.as_str()));
@@ -824,12 +853,37 @@ pub fn run_batch(o: &Opts, jobs: Vec<Job>, members: Members, stop_on_error: bool
         }
         return fail(EXIT_USAGE, m);
     }
-    finish_parts(parts, last);
-
+    // files that could not be renamed: their pairs fail (exit status 8)
+    let unrenamed = finish_parts(parts, last);
+    // a .coloc that could not be written: its pairs with rows fail, the batch ends with status 8
+    let mut shared: Option<String> = None;
+    let mut coloc_err: HashMap<B, String> = HashMap::new();
     for out in &outs {
-        colocs.remove(out).unwrap().finish()?;
+        if let Err(e) = colocs.remove(out).unwrap().finish() {
+            shared.get_or_insert_with(|| e.cause.clone());
+            coloc_err.insert(out.clone(), e.cause);
+        }
     }
-    write_summary(&o.out, &jobs, &summary)?;
+    for (i, p) in summary.iter_mut() {
+        if p.status != 0 {
+            continue;
+        }
+        let e = p.prints.iter().find_map(|(f, _)| unrenamed.get(f).cloned()).or_else(|| if p.rows.is_empty() { None } else { coloc_err.get(&jobs[*i].out).cloned() });
+        if let Some(e) = e {
+            warn(msg!("Pair ", &jobs[*i].name1, " / ", &jobs[*i].name2, " (", jobs[*i].origin.as_str(), ") failed: ", e.as_str()));
+            p.status = crate::util::EXIT_WRITE;
+            p.message = e.clone();
+            if first_error.is_none() {
+                first_error = Some((p.status, e));
+            }
+        }
+    }
+    if let Err(e) = write_summary(&o.out, &jobs, &summary) {
+        shared.get_or_insert(e.cause);
+    }
+    if let Some(e) = shared {
+        return fail(crate::util::EXIT_WRITE, e);
+    }
     let secs = begin.elapsed().as_micros() as f64 / 1000000.0;
     info(msg!("Analysis finished. Computational time: ", crate::out::D(secs), " secs"));
     let failed = summary.iter().filter(|(_, p)| p.status != 0).count();
@@ -982,8 +1036,40 @@ fn load_panel(o: &Opts, bfile: &[u8], chr: i32, names: &[B]) -> R<Reference> {
     Ok(r)
 }
 
-/// Checks before anything runs: duplicate pairs, two files under one output name.
-fn validate(jobs: &[Job]) -> R<()> {
+/// The place an output name stands for: the canonical path of its folder and its last part, so
+/// that `res`, `./res` and `sub/../res` are the same place.
+fn out_place(out: &[u8]) -> B {
+    let dir = parent(out);
+    let dir = if dir.is_empty() { b".".to_vec() } else { dir };
+    let base = &out[crate::util::parent_on(out, crate::util::WINDOWS).len()..];
+    msg!(canon(&dir), "/", base)
+}
+
+/// Checks before anything runs: the output folders, two spellings of one output name, duplicate
+/// pairs, two files under one output name.
+fn validate(o: &Opts, jobs: &[Job]) -> R<()> {
+    // every output folder must exist (the batch table's too): nothing is run otherwise
+    let mut places: HashMap<B, &[u8]> = HashMap::new();
+    for out in std::iter::once(o.out.as_slice()).chain(jobs.iter().map(|j| j.out.as_slice())) {
+        if let Some(m) = crate::run::missing_out_folder(out) {
+            return fail(crate::util::EXIT_WRITE, format!("{}: no output file can be written there", m));
+        }
+    }
+    for j in jobs {
+        let p = out_place(&j.out);
+        match places.get(&p) {
+            Some(other) if *other != j.out.as_slice() => {
+                return fail(
+                    EXIT_USAGE,
+                    format!("{}: out {} and out {} of another job are the same place: write it the same way in every job (the rows of both would go to one {}.coloc)", j.origin, s(&j.out), s(other), s(other)),
+                );
+            }
+            Some(_) => {}
+            None => {
+                places.insert(p, &j.out);
+            }
+        }
+    }
     let mut seen: HashMap<(B, B, B), &Job> = HashMap::new();
     let mut names: HashMap<(B, B), (B, &Job)> = HashMap::new();
     for j in jobs {
@@ -991,6 +1077,9 @@ fn validate(jobs: &[Job]) -> R<()> {
             return fail(EXIT_USAGE, format!("{}: no reference panel (--bfile, or a bfile column)", j.origin));
         }
         let (c1, c2) = (canon(&j.s1), canon(&j.s2));
+        if j.name1 == j.name2 && c1 != c2 {
+            crate::run::same_name(&j.s1, &j.s2, &j.out, &j.origin)?;
+        }
         if let Some(k) = seen.get(&(c1.clone(), c2.clone(), j.out.clone())) {
             return fail(EXIT_USAGE, format!("{} and {} are the same pair ({} and {}) with the same out", k.origin, j.origin, s(&j.s1), s(&j.s2)));
         }
@@ -1034,25 +1123,37 @@ struct Coloc {
     part: B,
     f: std::fs::File,
     rows: usize,
+    /// the first write that failed: the part file is not renamed (`<out>.coloc` stays as it was)
+    err: Option<String>,
 }
 
 impl Coloc {
     fn open(out: &[u8]) -> R<Coloc> {
         let target = msg!(out, ".coloc");
         let part = msg!(out, ".coloc.part");
-        let existing = std::fs::read(path_of(&target)).unwrap_or_default();
+        // an existing file is copied in first (appending); only a regular file can be
+        let existing = match std::fs::metadata(path_of(&target)) {
+            Err(_) => Vec::new(),
+            Ok(m) if !m.is_file() => return fail(crate::util::EXIT_WRITE, format!("{} exists and is not a regular file: the batch cannot append to it", s(&target))),
+            Ok(_) => match std::fs::read(path_of(&target)) {
+                Ok(b) => b,
+                Err(e) => return fail(crate::util::EXIT_WRITE, format!("cannot read {} to append to it: {}", s(&target), out::strerror(&e))),
+            },
+        };
         let mut f = match std::fs::File::create(path_of(&part)) {
             Ok(f) => f,
-            Err(e) => return fail(EXIT_USAGE, format!("cannot write {}: {}", s(&part), out::strerror(&e))),
+            Err(e) => return fail(crate::util::EXIT_WRITE, format!("cannot write {}: {}", s(&part), out::strerror(&e))),
         };
         let mut head = existing;
         if head.is_empty() {
             head.extend_from_slice(COLOC_HEADER);
         }
         if let Err(e) = f.write_all(&head) {
-            return fail(EXIT_USAGE, format!("cannot write {}: {}", s(&part), out::strerror(&e)));
+            drop(f);
+            let _ = std::fs::remove_file(path_of(&part));
+            return fail(crate::util::EXIT_WRITE, format!("cannot write {}: {}", s(&part), out::strerror(&e)));
         }
-        Ok(Coloc { target, part, f, rows: 0 })
+        Ok(Coloc { target, part, f, rows: 0, err: None })
     }
 
     /// Remove the part file (an error before any pair ran).
@@ -1062,20 +1163,35 @@ impl Coloc {
     }
 
     fn add(&mut self, row: &[u8]) {
-        let _ = self.f.write_all(row);
+        if self.err.is_none() {
+            if let Err(e) = self.f.write_all(row) {
+                self.err = Some(format!("cannot write {}: {}", s(&self.part), out::strerror(&e)));
+            }
+        }
         self.rows += 1;
     }
 
     fn finish(self) -> R<()> {
-        let _ = self.f.sync_all();
-        drop(self.f);
+        let mut err = self.err;
+        if err.is_none() {
+            if let Err(e) = crate::util::close_checked(self.f) {
+                err = Some(format!("cannot write {}: {}", s(&self.part), out::strerror(&e)));
+            }
+        } else {
+            drop(self.f);
+        }
+        if let Some(e) = err {
+            // incomplete: removed, the existing <out>.coloc is left as it was
+            let _ = std::fs::remove_file(path_of(&self.part));
+            return fail(crate::util::EXIT_WRITE, format!("{} ({} is left as it was)", e, s(&self.target)));
+        }
         if self.rows == 0 {
             // as a two-file run that writes no row: the file is left as it was
             let _ = std::fs::remove_file(path_of(&self.part));
             return Ok(());
         }
         if let Err(e) = std::fs::rename(path_of(&self.part), path_of(&self.target)) {
-            return fail(EXIT_USAGE, format!("cannot rename {} to {}: {}", s(&self.part), s(&self.target), out::strerror(&e)));
+            return fail(crate::util::EXIT_WRITE, format!("cannot rename {} to {}: {}", s(&self.part), s(&self.target), out::strerror(&e)));
         }
         Ok(())
     }
@@ -1118,8 +1234,12 @@ fn write_summary(out: &[u8], jobs: &[Job], summary: &[(usize, PairOut)]) -> R<()
             o.push_str(&format!("{}\t{}\t{}\t{}\t{}\t{}\t{}\tnot_run\t\t\t\t0\t0.000\tnot run: an earlier pair failed (--batch-stop-on-error)\n", i + 1, tsv(&j.origin), tsv(&s(&j.s1)), tsv(&s(&j.s2)), tsv(&s(&j.name1)), tsv(&s(&j.name2)), tsv(&s(&j.out))));
         }
     }
-    if std::fs::write(path_of(&tmp), o.as_bytes()).is_err() || std::fs::rename(path_of(&tmp), path_of(&name)).is_err() {
-        return fail(EXIT_USAGE, format!("cannot write {}", s(&name)));
+    if let Err(e) = crate::util::write_checked(&tmp, o.as_bytes(), false) {
+        let _ = std::fs::remove_file(path_of(&tmp));
+        return fail(crate::util::EXIT_WRITE, e);
+    }
+    if let Err(e) = std::fs::rename(path_of(&tmp), path_of(&name)) {
+        return fail(crate::util::EXIT_WRITE, format!("cannot rename {} to {}: {}", s(&tmp), s(&name), out::strerror(&e)));
     }
     Ok(())
 }
@@ -1203,9 +1323,12 @@ pub fn jobs_of_table(o: &Opts, table: &[u8], s1_cli: &[B], s2_cli: &[B]) -> R<Ve
         None => return fail(EXIT_USAGE, format!("--batch {}: the table is empty (it needs a header line and one row per job)", s(table))),
     };
     let cols: Vec<String> = head.split(|&c| c == b'\t').map(|c| s(trim(c))).collect();
-    for c in &cols {
+    for (k, c) in cols.iter().enumerate() {
         if !TABLE_COLS.contains(&c.as_str()) {
             return fail(EXIT_USAGE, format!("--batch {}: unknown column {:?} (the columns are {})", s(table), c, TABLE_COLS.join(", ")));
+        }
+        if cols[..k].contains(c) {
+            return fail(EXIT_USAGE, format!("--batch {}: the column {} is in the header twice", s(table), c));
         }
     }
     // every column is optional: an absent column, or an empty cell, takes the command line's value
@@ -1214,8 +1337,8 @@ pub fn jobs_of_table(o: &Opts, table: &[u8], s1_cli: &[B], s2_cli: &[B]) -> R<Ve
     for (li, l) in it {
         rows += 1;
         let cells: Vec<&[u8]> = l.split(|&c| c == b'\t').map(trim).collect();
-        if cells.len() > cols.len() {
-            return fail(EXIT_USAGE, format!("--batch {} line {}: {} cells, the header has {}", s(table), li + 1, cells.len(), cols.len()));
+        if cells.len() != cols.len() {
+            return fail(EXIT_USAGE, format!("--batch {} line {}: {} cells, the header has {} (one cell per column, separated by tabs; an empty cell takes the command line's value)", s(table), li + 1, cells.len(), cols.len()));
         }
         let cell = |name: &str| -> Option<&[u8]> { cols.iter().position(|c| c == name).and_then(|k| cells.get(k).copied()).filter(|c| !c.is_empty()) };
         let origin = format!("line {} of {}", li + 1, s(&filename(table)));
@@ -1232,46 +1355,40 @@ pub fn jobs_of_table(o: &Opts, table: &[u8], s1_cli: &[B], s2_cli: &[B]) -> R<Ve
                     if let Some(f) = c.strip_prefix(b"@") {
                         read_list(&rel(&dir, f))
                     } else {
-                        Ok(c.split(|&x| x == b',').map(trim).filter(|x| !x.is_empty()).map(|x| rel(&dir, x)).collect())
+                        let items: Vec<&[u8]> = c.split(|&x| x == b',').map(trim).collect();
+                        if items.iter().any(|x| x.is_empty()) {
+                            return fail(EXIT_USAGE, format!("{}, column {}: {:?} has an empty item (files are separated by single commas)", origin, name, s(c)));
+                        }
+                        Ok(items.into_iter().map(|x| rel(&dir, x)).collect())
                     }
                 }
             }
         };
         let a = paths("sum_stats1", s1_cli)?;
         let b = paths("sum_stats2", s2_cli)?;
-        let num = |name: &str, dflt: f64, ok: &dyn Fn(f64) -> bool| -> R<f64> {
+        // the command line's check of the same option (run::checked_value), in both modes
+        let num = |name: &str, dflt: f64| -> R<f64> {
             match cell(name) {
                 None => Ok(dflt),
-                Some(c) => {
-                    let t = s(c);
-                    match t.parse::<f64>() {
-                        Ok(v) if ok(v) => Ok(v),
-                        _ => fail(EXIT_USAGE, format!("{}: {} {:?} is not a valid value", origin, name, t)),
-                    }
-                }
+                Some(c) => match crate::run::checked_value(name, c) {
+                    Ok(v) => Ok(v),
+                    Err((_, m)) => fail(EXIT_USAGE, format!("{}, column {}: {}", origin, name, m)),
+                },
             }
         };
-        let nonneg = |v: f64| v >= 0.0 && v.is_finite();
-        let pc = |v: f64| v > 0.0 && v <= 1.0;
-        let n1 = num("n1", o.n1, &nonneg)?;
-        let n2 = num("n2", o.n2, &nonneg)?;
-        let n1c = num("n1_case", o.n1_case, &nonneg)?;
-        let n2c = num("n2_case", o.n2_case, &nonneg)?;
-        let pve1 = num("pve1", o.pve1, &|v| v.is_finite())?;
-        let pve2 = num("pve2", o.pve2, &|v| v.is_finite())?;
-        let p1 = num("p_cutoff1", o.p_cutoff1, &pc)?;
-        let p2 = num("p_cutoff2", o.p_cutoff2, &pc)?;
+        let n1 = num("n1", o.n1)?;
+        let n2 = num("n2", o.n2)?;
+        let n1c = num("n1_case", o.n1_case)?;
+        let n2c = num("n2_case", o.n2_case)?;
+        let pve1 = num("pve1", o.pve1)?;
+        let pve2 = num("pve2", o.pve2)?;
+        let p1 = num("p_cutoff1", o.p_cutoff1)?;
+        let p2 = num("p_cutoff2", o.p_cutoff2)?;
         let bfile = cell("bfile").map(|c| rel(&dir, c)).unwrap_or_else(|| o.bfile.clone());
         if bfile.is_empty() {
             return fail(EXIT_USAGE, format!("{}: no bfile (neither in the table nor --bfile)", origin));
         }
-        let chr = match cell("chr") {
-            None => o.chr,
-            Some(c) => match crate::panel::chr_code(c).or_else(|| s(c).parse::<i32>().ok()) {
-                Some(v) if v >= 1 => v,
-                _ => return fail(EXIT_USAGE, format!("{}: chr {:?} is not a chromosome", origin, s(c))),
-            },
-        };
+        let chr = num("chr", o.chr as f64)? as i32;
         let out = cell("out").map(|c| rel(&dir, c)).unwrap_or_else(|| o.out.clone());
         for x in &a {
             for y in &b {

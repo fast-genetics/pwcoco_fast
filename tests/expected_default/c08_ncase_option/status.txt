@@ -1,0 +1,3 @@
+exit 0
+Note: correction 8 (header): gwas_t3a.txt: no case column, and --n1_case/--n2_case gives 1000 cases: the data set is case-control with that number of cases, as PWCoCo's README describes; PWCoCo 1.1.1 (and --exact) ignores the option and treats it as quantitative
+Note: correction 4 (H1/H2 order): 3 rows of res.coloc with SNP1 = unconditioned (gwas_t3a.txt not conditioned, gwas_t3b.txt conditioned): H1 is gwas_t3a.txt's and H2 gwas_t3b.txt's; the original computes these rows with the data sets exchanged (H1 and H2 swapped, other values too if --coloc_pp p1 and p2 differ)

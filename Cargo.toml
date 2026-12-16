@@ -1,6 +1,6 @@
 [package]
 name = "pwcoco_fast"
-version = "0.2.0"
+version = "0.2.1"
 edition = "2021"
 description = "Pair-wise conditional and colocalisation analysis (PWCoCo) with cojo_fast and coloc_fast, and PWCoCo 1.1.1's bytes with --exact"
 license = "GPL-3.0-or-later"

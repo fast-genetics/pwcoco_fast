@@ -310,35 +310,40 @@ impl Coloc {
 
     /// `results_to_file` (`coloc.cpp:202-220`): appends to `<out>.coloc`, with the header if the
     /// file is empty or absent.
-    fn results_to_file(&self, s1: &[u8], s2: &[u8], exp: &[u8], out: &[u8]) { append_row(&self.outfile, &self.row(s1, s2, exp, out)) }
+    fn results_to_file(&self, s1: &[u8], s2: &[u8], exp: &[u8], out: &[u8]) {
+        if let Err(e) = append_row(&self.outfile, &self.row(s1, s2, exp, out)) {
+            crate::out::write_failed(e);
+        }
+    }
 }
 
 pub const COLOC_HEADER: &[u8] = b"Dataset1\tDataset2\tSNP1\tSNP2\tnsnps\tH0\tH1\tH2\tH3\tH4\tlog_abf_all\n";
 
-/// Append a row to `<out>.coloc` as `results_to_file` does.
-pub fn append_row(outfile: &[u8], row: &[u8]) {
-    {
-        let name = msg!(outfile, ".coloc");
-        let path = path_of(&name);
-        let write_header = match std::fs::File::open(&path) {
-            Err(_) => true,
-            Ok(mut f) => {
-                let mut b = [0u8; 1];
-                !matches!(std::io::Read::read(&mut f, &mut b), Ok(1))
-            }
-        };
-        let mut f = match std::fs::OpenOptions::new().append(true).create(true).open(&path) {
-            Ok(f) => f,
-            Err(_) => {
-                warn(msg!("Could not write colocalisation results to file ", &name, ". Please check permissions for this folder."));
-                return;
-            }
-        };
-        let mut o = Vec::new();
-        if write_header {
-            o.extend_from_slice(COLOC_HEADER);
+/// Append a row to `<out>.coloc` as `results_to_file` does. A file that cannot be opened is the
+/// original's warning; the error (open, write or close) is returned for the caller to report.
+pub fn append_row(outfile: &[u8], row: &[u8]) -> Result<(), String> {
+    let name = msg!(outfile, ".coloc");
+    let path = path_of(&name);
+    let write_header = match std::fs::File::open(&path) {
+        Err(_) => true,
+        Ok(mut f) => {
+            let mut b = [0u8; 1];
+            !matches!(std::io::Read::read(&mut f, &mut b), Ok(1))
         }
-        o.extend_from_slice(row);
-        let _ = f.write_all(&o);
+    };
+    let what = |e: &std::io::Error| format!("cannot write {}: {}", String::from_utf8_lossy(&name), crate::out::strerror(e));
+    let mut f = match std::fs::OpenOptions::new().append(true).create(true).open(&path) {
+        Ok(f) => f,
+        Err(e) => {
+            warn(msg!("Could not write colocalisation results to file ", &name, ". Please check permissions for this folder."));
+            return Err(what(&e));
+        }
+    };
+    let mut o = Vec::new();
+    if write_header {
+        o.extend_from_slice(COLOC_HEADER);
     }
+    o.extend_from_slice(row);
+    f.write_all(&o).map_err(|e| what(&e))?;
+    crate::util::close_checked(f).map_err(|e| what(&e))
 }

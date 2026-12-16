@@ -214,13 +214,13 @@ differ (what is compared: [CORRECTIONS.md](CORRECTIONS.md), "What the tests comp
 
 | What explains a difference | Cases |
 |---|---:|
-| correction 4, H1 and H2 of the rows with `unconditioned` in data set 1 | 524 |
-| correction 11, failures reported with a message and a status | 131 |
+| correction 4, H1 and H2 of the rows with `unconditioned` in data set 1 | 521 |
+| correction 11, failures reported with a message and a status (from 0.2.1 also a sample size of 0 or less, and two files of one name in a pair) | 138 |
 | default method: `.cojo` files are cojo_fast's | 82 |
-| correction 7, values of exactly 1 kept as values | 59 |
+| correction 7, values of exactly 1 kept as values (from 0.2.1 also rows with a negative se dropped) | 61 |
 | default method: `.badfreq` files are cojo_fast's `.badsnps` | 34 |
 | both modes stop (with different messages or statuses) | 29 |
-| default method: the run stops where GCTA-COJO's method stops (`stops`) | 21 |
+| default method: the run stops where GCTA-COJO's method stops (`stops`) | 16 |
 | default method: rows coloc refuses | 18 |
 | the last digits of a posterior (relative difference below 1e-5) | 11 |
 | conditional estimates (rows conditioned on a signal; GCTA-COJO's and PWCoCo's sums) | 9 |
@@ -230,13 +230,14 @@ differ (what is compared: [CORRECTIONS.md](CORRECTIONS.md), "What the tests comp
 | default method: non-finite values | 6 |
 | default method: b = 0 kept | 4 |
 | default method: coloc's prior rule | 4 |
-| correction 8, header | 2 |
+| correction 8, header (from 0.2.1 also `--n1_case`/`--n2_case` without a case column) | 8 |
 | correction 9, folder mode | 2 |
 | default method: colocalisation refused | 1 |
 | default method: panel columns | 1 |
+| default method: posteriors lost precision | 1 |
 
 One case can have several reasons. **Each correction and each default method on its own:**
-[`tests/default_cases.tsv`](../tests/default_cases.tsv) has 60 cases: for each correction one in which it changes a
+[`tests/default_cases.tsv`](../tests/default_cases.tsv) has 65 cases: for each correction one in which it changes a
 result and one in which it does not, and for each difference of the default method a case in which it acts (`m_*`),
 against files that were reviewed by hand (`tests/expected_default/`; `PWCOCO_DEFAULT_BLESS=1` rewrites them, to be
 reviewed again). `tests/default.rs` also checks which files differ from `--exact` and which Notes are written.
@@ -316,6 +317,46 @@ sixth is call s111, which now stops (F5). (b) No Note for data sets with two or 
 so p-values that underflow to 0 cannot tie there; a tie at 0 in a later round of the selection is
 broken by the largest conditional chi-square and announced by correction 6's Note; none was announced in those calls,
 so no such tie occurred.
+
+## External review, 0.2.0 (fixed in 0.2.1)
+
+An external review with another model ran 0.2.0 against build A of the original on 2,599 calls:
+4 simulated loci and 5 public loci (a 1000 Genomes European panel of 633 people, GWAS Catalog and
+eQTL Catalogue files), 253 calls aimed at particular options and inputs, 1,800 drawn at random and
+546 with deeper selections. **`--exact`** gave build A's files, standard output, log, standard
+error and exit status byte for byte in 2,592 calls; the 7 others are the documented stops (exit 3):
+six where build A crashes, and one folder-mode call where the original reads the panel subset of
+the previous pair (correction 9, "What `--exact` stops on"). **The default mode** was compared with
+GCTA 1.95.4 and R's coloc run in PWCoCo's flow; every result that differed from `--exact`'s carried
+a Note. The review's findings, and what 0.2.1 does:
+
+| | finding | 0.2.1 |
+|---|---|---|
+| F1 | `--top_snp 1` selects two signals | as PWCoCo and GCTA: the limit is tested after each entry after the first. GCTA 1.95.4's `--cojo-top-SNPs 1` and `2` both select two signals on the bundled `gwas_t3a`/`gwas_t3b` (snp54 and snp90; snp54 and snp141), as PWCoCo and cojo_fast do. The documents said "most signals"; corrected (AGENTS.md, README, `tests/cases.tsv`) |
+| F2 | `--n1_case`/`--n2_case` for a file without a case column is ignored | the default mode makes the data set case-control with that number of cases, as PWCoCo's README describes, with a Note (correction 8); `--exact` keeps the original's result and warns on standard error that the option has no effect |
+| F3 | a full disk, a file-size limit or a missing output folder ended with exit status 0 and files cut short or missing | every write and close is checked in both modes: exit status 8 with the file and the system's error; the default mode stops at the first and checks the folder before any work; `--exact` writes what the original writes and warns (CORRECTIONS.md, "Output files that cannot be written") |
+| F4 | two different files of one name in a pair write one set of files; `res` and `./res` in a batch table were two outputs | the default mode stops before any work (exit 2); `--exact` keeps the original's files and warns; a batch refuses two spellings of one place (exit 2) |
+| F5 | H3 lost by cancellation at a prior p12 far below any used value | coloc's arithmetic, kept (CORRECTIONS.md) |
+| F6 | `default_vs_exact` accepted any conditioned row | every differing row must be a valid result, and each class of difference has a bound (CORRECTIONS.md, "What the tests compare") |
+| F7 | the batch table accepted a duplicated column, rows with too few or too many cells, empty list items and values the command line refuses | each is exit 2 with the line and the column, by the command line's own check of the value; a truly empty cell keeps the command line's value, as documented |
+| F8 | where conditional p-values tie at 0, the default mode's selection differs from GCTA's | cojo_fast's default (the largest chi-square), its own correction of GCTA; on one public data set GCTA selected 24 signals, cojo_fast with `--zero-p-ties first` the same 24 (byte for byte GCTA's `.jma.cojo`), the default mode 23. The Note and documents now say so (correction 6); behaviour unchanged |
+| F9 | a negative standard error was used | no original refuses it (PWCoCo, GCTA and coloc use its square); the default mode drops such rows with a Note (correction 7). A sample size N of 0 or less now stops it (exit 4: GCTA and coloc stop too). se 0 was already dropped; non-finite values, frequencies outside 0 to 1 and p-values outside 0 to 1 were checked: handled and said |
+| F10 | the documents gave the wrong `--chr` range and said that Notes before the log opens go to the log | the range is corrected, and those Notes are now written at the top of the log |
+
+Also found while fixing: at a standard error near 0 (case `inp_val_sensmall_a`, se 1e-30) coloc's
+posteriors lose their precision and need not sum to 1 (R's coloc gives the same); the default
+mode now says so in a Note ("posteriors lost precision"). Each finding has a test in
+`tests/review_021.rs`, in both modes; with 0.2.0's binary these tests fail. No result changes for
+valid input that was written completely, in either mode.
+
+**The largest gap against GCTA, 1.2e-4 in H4.** The review recomputed the conditioned
+colocalisations from GCTA's `.cma.cojo` and found the default mode within 1.2e-4 of it in H4 (call
+`plain_g2cd`, signal chr8:19754163:G:C against chr8:19789582:A:G, 328 variants: 0.45419 against
+0.454069). GCTA prints 6 significant digits. Rounding cojo_fast's conditional b and se to 6
+significant digits before the colocalisation, in an otherwise unchanged run, gives 0.454069 in that
+row, GCTA's value to every printed digit (and 0.795911 for the next largest gap, 0.795965
+unrounded, again GCTA's value), so the gap is the rounding of GCTA's output, not a difference of
+method. Rounding the frequencies too changes nothing further.
 
 ## The batch
 

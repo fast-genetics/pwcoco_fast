@@ -49,18 +49,18 @@ original) does; "default" is what the default mode does differently. Defaults in
 |---|---|
 | `--bfile P` | PLINK 1 panel `P.bim`, `P.fam`, `P.bed` (required). Exact: a value shorter than 5 characters crashes the original (exit 3); a missing file ends the run as the original does (mostly exit 0). Default: a missing or malformed file is exit 5 |
 | `--sum_stats1 F`, `--sum_stats2 F` (or `--phen1_file`, `--phen2_file`) | data set 1 and data set 2: two files, two folders (folder mode), or several files after one option (batch mode, below). The option given twice is not a batch: exact keeps the last value, as the original; default is exit 2 |
-| `--out X` | prefix of every output (`pwcoco_out`); its folder must exist |
+| `--out X` | prefix of every output (`pwcoco_out`); its folder must exist. Default: a missing folder is exit 8 before any work. Exact: a warning on standard error, the original's run (whose writes fail), exit 8 |
 | `--log X` | log `X.txt`, appended to; folders in its path are created (`pwcoco_log`); if it cannot be opened, `pwcoco_log.txt`. The log's lines also go to standard output |
 | `--p_cutoff P`, `--p_cutoff1 P`, `--p_cutoff2 P` | stepwise selection threshold for both, data set 1, data set 2 (5e-8). Default: must be in (0, 1], else exit 2 |
 | `--collinear R` | collinearity threshold, clamped to 0.01-0.99 (0.9) |
 | `--maf M` | panel MAF filter, clamped to 0-0.5; 0 turns it off (0.1) |
 | `--freq_threshold F` | largest allele-frequency difference to the panel, clamped to 0-1 (0.2) |
 | `--ld_window KB` | integer kb, capped at 10000 (10000) |
-| `--top_snp N` | most signals selected, clamped to 1-10000 (no limit) |
-| `--chr C` | read this chromosome of the panel only. Exact: an integer, clamped to 1-23; panel chromosomes X, Y, XY, MT are skipped. Default: 1-26, `X`, `Y`, `XY`, `MT` (with or without `chr`); panel X/Y/XY/MT read as 23-26 |
+| `--top_snp N` | limit on the signals selected, clamped to 1-10000 (no limit). The limit is tested after each entry after the first, so 1 and 2 both give up to two signals, as in PWCoCo and in GCTA's `--cojo-top-SNPs` (GCTA 1.95.4 run on `gwas_t3a`/`gwas_t3b`: two each with 1 and with 2) |
+| `--chr C` | read this chromosome of the panel only. Exact: an integer, clamped to 1-23; panel chromosomes X, Y, XY, MT are skipped. Default: any integer from 1, or `X`, `Y`, `XY`, `MT` (23 to 26; with or without `chr`); 0, negative or other text is exit 2. The panel's chromosome column is read as GCTA reads it, integers only: a panel coded `X`, `Y`, `XY` or `MT` stops the run with exit 5 when variants the data sets name come after the first such line (recode it, `plink --bfile P --make-bed --output-chr 26`); a value the panel does not have leaves no variant (exit 6) |
 | `--init_h4 H` | stop after the unconditioned colocalisation if its H4 is above H percent (strictly: H4 equal to H goes on, as in PWCoCo, whose log line says "at or above"), clamped to 0-100 (80) |
 | `--coloc_pp P1 P2 P3` | coloc priors p1, p2, p12, each clamped to 1e-50-1 (1e-4 1e-4 1e-5) |
-| `--n1 N`, `--n2 N`, `--n1_case N`, `--n2_case N` | sample sizes replacing the files' N and N_case columns (0: from the file). Default: negative is exit 2 |
+| `--n1 N`, `--n2 N`, `--n1_case N`, `--n2_case N` | sample sizes replacing the files' N and N_case columns (0: from the file). Default: negative is exit 2; `--n1_case`/`--n2_case` for a file without a case column makes the data set case-control with that number of cases, as PWCoCo's README describes (Note, correction 8). Exact: as the original, the option is then ignored (the data set stays quantitative), with a warning on standard error |
 | `--pve1 V`, `--pve2 V`, `--pve_file1 F`, `--pve_file2 F` | phenotypic variance given, or estimated from a fuller summary-statistics file of the same format (otherwise estimated from the data set's own file) |
 | `--out_cond` | write `.cojo` files (below) |
 | `--cond_ssize` | coloc uses the conditional effective sample size |
@@ -127,14 +127,24 @@ without `--pairwise`, `<file>.exp` for data set 1 and `<file>.out` for data set 
 Standard error: Notes (default mode: `Note: correction N (name): ...` for an error of the original
 that is corrected, `Note: default method (name): ...` where GCTA-COJO's or coloc's method gives
 another value than PWCoCo's, for example coloc's prior rule), warnings, and errors
-(`pwcoco_fast: error: ...`; in `--exact`, the stop message).
+(`pwcoco_fast: error: ...`; in `--exact`, the stop message). In the default mode the Notes said
+before the log file is open (option values clamped, `--no-fix` numbers ignored) are written at
+the top of the log too. `--exact` adds lines of its own only where the original is silent about
+something the user must know: `pwcoco_fast --exact: warning: ...` (an output file that cannot be
+written, two different files of one name in a pair, `--n1_case`/`--n2_case` without effect) and
+`pwcoco_fast --exact: error: an output file could not be written completely: ...`.
 
 Exit status. Exact: as the original, 0 after most fatal errors and 1 when a summary-statistics
 file cannot be read; 1 also when a batch pair failed; 2 malformed `--exact-members` or batch
-arguments; 3 where `--exact` stops. Default: 0 finished (also: stopped at `--init_h4`, or no
+arguments; 3 where `--exact` stops; 8 an output file could not be written (the original's files,
+standard output and log are otherwise those of its run). Default: 0 finished (also: stopped at `--init_h4`, or no
 signal); 1 a batch or folder-mode pair failed; 2 command line or batch table; 4 summary-statistics
-file (also: a share of cases N_case / N outside [0, 1)); 5 panel; 6 no analysis possible (no variant in common, none left after the MAF filter); 7
-cojo_fast's selection or conditioning stops (its message follows). docs/CORRECTIONS.md lists every
+file (also: a share of cases N_case / N outside [0, 1), a sample size N of 0 or less); 5 panel; 6 no analysis possible (no variant in common, none left after the MAF filter); 7
+cojo_fast's selection or conditioning stops (its message follows); 8 an output file (a result
+file, the log, `<out>.batch.tsv`) could not be written completely: the message names the file and
+the system's error (`No space left on device`, `File too large`, ...); the default mode stops at
+the first such write, and before any work if the folder of `--out` does not exist. A run that
+ends with another error keeps that status and reports the failed write too. docs/CORRECTIONS.md lists every
 correction with its Note.
 
 ## Batch mode
@@ -153,17 +163,26 @@ A run is a batch when either side has more than one file, a list option is given
   Jobs: every data set 1 with every data set 2, data set 1 outer, in the order given.
 * `--batch TABLE`: tab-separated, a header line, one row per job (blank lines ignored, CR and BOM
   removed). Columns, any order: `sum_stats1`, `sum_stats2`, `bfile`, `chr`, `out`, `n1`, `n2`,
-  `n1_case`, `n2_case`, `pve1`, `pve2`, `p_cutoff1`, `p_cutoff2`; any other column name is exit 2. An
-  absent column or empty cell takes the command line's value (`sum_stats1`/`sum_stats2`: the
-  command line's files; none there either: exit 2). A `sum_stats1` or `sum_stats2` cell may be a
-  comma-separated list or `@file` (a list file): the row gives one job per combination. Relative
+  `n1_case`, `n2_case`, `pve1`, `pve2`, `p_cutoff1`, `p_cutoff2`; any other column name, or a
+  column named twice, is exit 2. Every row has one cell per column (a row with more or fewer cells
+  is exit 2, naming the line). An absent column or empty cell takes the command line's value
+  (`sum_stats1`/`sum_stats2`: the command line's files; none there either: exit 2). The values are
+  checked in both modes by the default mode's check of the same option (`run::checked_value`): a
+  value the command line refuses (`pve1` -3, `n1` text, `p_cutoff2` 2, `chr` 0) is exit 2, naming
+  the line and the column. A `sum_stats1` or `sum_stats2` cell may be a
+  comma-separated list (no empty item: `a.txt,,b.txt` is exit 2) or `@file` (a list file): the row gives one job per combination. Relative
   paths (`sum_stats*`, `@file`, `bfile`, `out`) are relative to the table's folder. Every other
   option comes from the command line and holds for every job.
 * Files: one `<out>.coloc` per distinct `out`, rows in job order whatever `--threads`; `.included`,
   `.cojo`, `.badfreq` named as a run of one pair names them (a file several jobs write holds the same
   bytes for all). Each pair's files are those of its own run (one run per pair) in the same mode. Exit 2 before
-  anything runs for duplicate jobs (same two files, same `out`) and for the same `<name>` from two
-  different files under one `out`. Two jobs that would write different contents to one file name
+  anything runs for duplicate jobs (same two files, same `out`), for the same `<name>` from two
+  different files under one `out`, and for two spellings of one place in `out` (`res` and
+  `./res`, `sub/../res`: an `out` is compared by its folder's canonical path and its last part).
+  Two different files of one name in one pair: exit 2 in the default mode; in `--exact` a warning
+  and the original's result (data set 2's files replace data set 1's). Exit 8 before anything runs
+  if the folder of an `out` (or of the command line's `--out`) does not exist, or if an existing
+  `<out>.coloc` is not a regular file. Two jobs that would write different contents to one file name
   (in `--exact`, data set 1's `.cojo` files, which depend on the partner, bug 2) are found when the
   later of them has run: exit 2, and no file of the batch is written: give them different `out`.
 * `<out>.coloc` is written to `<out>.coloc.part` (an existing `<out>.coloc` copied in first, so
@@ -175,7 +194,12 @@ A run is a batch when either side has more than one file, a list option is given
   `dataset2`, `out`, `status` (`ok`, `failed`, `not_run`), `exit` (the status of that pair's
   failure), `signals1`, `signals2`, `rows` (written to `.coloc`), `seconds`, `message`.
 * A failing pair does not stop the others; exit 1 if any failed. `--batch-stop-on-error`: stop at
-  the first failure (later jobs `not_run`) and exit with its status.
+  the first failure (later jobs `not_run`) and exit with its status. A file of a pair that cannot
+  be written completely (every write and the close are checked) fails that pair with status 8
+  (its part file is removed; an existing file of that name is left as it was). A `<out>.coloc` or
+  `<out>.batch.tsv` that cannot be written ends the batch with exit 8 (the existing `<out>.coloc`
+  is left as it was; the pairs whose rows were lost are marked failed, status 8, in the batch
+  table when it can be written).
 * Shared, each once: the panel per (`bfile`, `chr`), loaded with the variants of all its data
   sets (every per-variant value is the same whatever subset is loaded, see "The structure of a
   run"); a data set's reading per (file, its role's `n`, `n_case`, `pve`, `pve_file`); its
@@ -273,13 +297,19 @@ cargo test --release      # a few minutes on 8 cores
   `tests/make_golden.py` makes it; every file, both streams (after the key's normalisation of
   time stamps, run time and thread count) and the exit status against `tests/expected` (build A
   of the original; `tests/expected_members` for the member cases). A case listed in
-  `tests/exact_stops.tsv` passes when `--exact` stops (exit 3); the table says why for each. It
-  needs no original. `PWCOCO_GOLDEN_ONLY` (part of the case ids) runs a subset,
+  `tests/exact_stops.tsv` passes when `--exact` stops (exit 3); the table says why for each.
+  Lines of pwcoco_fast's own on standard error (`pwcoco_fast --exact: warning: ...`) are compared
+  apart: a case listed in `tests/exact_warnings.tsv` must have the line it names and the exit
+  status it gives (8 where an output file cannot be written), everything else as in the key; any
+  other case must have none. It needs no original. `PWCOCO_GOLDEN_ONLY` (part of the case ids) runs a subset,
   `PWCOCO_GOLDEN_REPORT` (a file) writes the per-case table.
 * `tests/golden.rs`, test `default_vs_exact`: every key case in the default mode too: the files
   of `--exact`, or a difference explained by the Notes of the run (corrections, found by
   turning switches off with `--no-fix`, and the default method's differences, checked on the rows
-  and files they name); nothing unexplained. `default_vs_previous` (with `PWCOCO_PREVIOUS_BIN`)
+  and files they name); nothing unexplained. Every row that differs must be a colocalisation's
+  result (H0 to H4 in 0 to 1, summing to 1; nsnps at least 1), and the class "conditional
+  estimates" has a bound (on the same variants each posterior within 1e-6 of `--exact`'s; on other
+  variants, a share of them; docs/CORRECTIONS.md, "What the tests compare"). `default_vs_previous` (with `PWCOCO_PREVIOUS_BIN`)
   compares the default mode with an earlier release's.
 * `tests/default.rs`: `tests/default_cases.tsv`, a changing and a non-changing case per correction
   and a case per difference of the default method (`m_*`),
@@ -288,6 +318,10 @@ cargo test --release      # a few minutes on 8 cores
   `tests/data_default/`.
 * `tests/batch.rs`: batch runs against one run per pair of the same pairs (both modes, 1, 2 and 8
   threads), the failure paths, a killed batch.
+* `tests/review_021.rs`: the findings of the external review of 0.2.0 (docs/releases/v0.2.1.md)
+  in both modes: output files that cannot be written (`/dev/full`, a file-size limit, a missing
+  folder; a pair and a batch), name collisions, batch-table checks, invalid values, `--n1_case`
+  without a case column, Notes before the log. `PWCOCO_FAST_BIN` runs them with another binary.
 * `tests/examples.rs`: `selftest`, and the commands of `examples/README.md` against
   `examples/expected`.
 * `pwcoco_fast selftest`: six bundled runs compiled into the binary: four with `--exact` (three
@@ -319,6 +353,7 @@ cargo test --release      # a few minutes on 8 cores
 | `tests/cases_members.tsv`, `tests/expected_members/`, `tests/members_base.tsv` | the per-object member cases (`--exact-members`), made by `tests/make_golden_members.py` |
 | `tests/readme_build.tsv`, `tests/unstable.tsv` | what the README build gives against build A per case; what varies between runs of build A |
 | `tests/exact_stops.tsv` | the cases where `--exact` stops, with the original's crash or undefined state and its source line |
+| `tests/exact_warnings.tsv` | the key cases where `--exact` adds a warning of its own on standard error, and the exit status it ends with |
 | `tests/data/` | the synthetic inputs (`MAKE.txt` lists them with their checksums; `validation/synthetic/` makes them) |
 | `tests/make_selftest.py` | writes the cases of `selftest` and `examples/expected` from the answer key |
 | `validation/` | the original against itself (`self_check.sh`), its cost (`cost.sh`, `phases.py`), the public inputs (`make_inputs.py`, `make_example.py`), profiling (`profile.sh`); `validation/public/` the public campaign (case lists, runner of the original, comparison of the port, batch sets, member settings of README runs); `validation/bench/` the benchmarks |

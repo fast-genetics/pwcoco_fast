@@ -247,9 +247,21 @@ fn prior_note(n1: &[u8], n2: &[u8], s1: &[u8], s2: &[u8], a: &Abf, o: &Opts) {
     );
 }
 
-/// A row of `<out>.coloc`.
+/// A row of `<out>.coloc`. Posteriors that do not sum to 1 (beyond the printed digits) are said:
+/// at Bayes factors as large as a standard error near 0 gives, coloc's arithmetic (in R, and so in
+/// coloc_fast) loses their precision; the row is written as coloc gives it.
 fn row(n1: &[u8], n2: &[u8], s1: &[u8], s2: &[u8], a: &Abf) -> B {
     let r = &a.r;
+    let sum: f64 = r[1..6].iter().sum();
+    if !((sum - 1.0).abs() <= 1e-4) {
+        fix::method_note(
+            "posteriors lost precision",
+            msg!(
+                n1, " and ", n2, ", SNP1 ", s1, ", SNP2 ", s2, " (", r[0] as usize, " variants): H0 to H4 sum to ", G(sum), ", not 1: at Bayes factors this large (log_abf_all ", G(a.log_abf_all),
+                ") coloc's arithmetic loses the posteriors' precision, as R's coloc does; a standard error near 0 can cause it; the row is written as coloc gives it"
+            ),
+        );
+    }
     msg!(n1, "\t", n2, "\t", s1, "\t", s2, "\t", r[0] as usize, "\t", G(r[1]), "\t", G(r[2]), "\t", G(r[3]), "\t", G(r[4]), "\t", G(r[5]), "\t", G(a.log_abf_all), "\n")
 }
 
@@ -533,7 +545,7 @@ fn select<'a>(d: &'a cojo_fast::Data, par: impl Fn() -> Params, top: u64, name: 
     if eng.zero_ties > 0 {
         fix::note(
             Fix::ZeroPTies,
-            msg!("[", name, "] ", eng.zero_ties, " round(s) of the selection with conditional p-values tied at 0: the candidate with the largest conditional chi-square is taken (cojo_fast); the original takes the first in name order"),
+            msg!("[", name, "] ", eng.zero_ties, " round(s) of the selection with conditional p-values tied at 0: the candidate with the largest conditional chi-square is taken (cojo_fast's default; GCTA 1.95.4 takes the first in panel order); the original takes the first in name order"),
         );
     }
     Ok((sel, eng))
@@ -770,11 +782,13 @@ pub fn names_of(files: &[&[u8]]) -> HashSet<B> {
     h
 }
 
-fn append(out: &[u8], rows: &[B]) {
+/// The default mode stops at the first output file that cannot be written (exit status 8).
+fn append(out: &[u8], rows: &[B]) -> R<()> {
     let _t = crate::stages::t(crate::stages::St::Write);
     for r in rows {
-        crate::coloc::append_row(out, r);
+        crate::coloc::append_row(out, r).or_else(|e| crate::util::fail(crate::util::EXIT_WRITE, e))?;
     }
+    Ok(())
 }
 
 /// A two-file run with the combined engine (after the log is open and the files are checked).
@@ -794,7 +808,7 @@ pub fn run_two_file(o: &Opts, begin: std::time::Instant) -> R<i32> {
     let mut rows = Vec::new();
     match initial(&ph1, &ph2, &u1, &u2, o, &mut rows)? {
         Init::Stop => {
-            append(&o.out, &rows);
+            append(&o.out, &rows)?;
             return Ok(0);
         }
         Init::NoCommon => {
@@ -805,13 +819,13 @@ pub fn run_two_file(o: &Opts, begin: std::time::Instant) -> R<i32> {
     let tp = crate::stages::t(crate::stages::St::Panel);
     let base = load_panel(&o.bfile, &names_of(&[&o.phen1_file, &o.phen2_file]))?;
     drop(tp);
-    append(&o.out, &rows);
+    append(&o.out, &rows)?;
     let p1 = prepare(&ph1, &base, o, o.p_cutoff1)?;
     let p2 = prepare(&ph2, &base, o, o.p_cutoff2)?;
     for p in [&p1, &p2] {
         for (suffix, bytes) in p.files(o.out_cond, o.verbose) {
             let _t = crate::stages::t(crate::stages::St::Write);
-            crate::cond::write_file_or_warn(&msg!(&o.out, &suffix), &bytes);
+            crate::cond::write_file_or_warn(&msg!(&o.out, &suffix), &bytes).or_else(|e| crate::util::fail(crate::util::EXIT_WRITE, e))?;
         }
     }
     if p1.n() == 0 && p2.n() == 0 {
@@ -819,7 +833,7 @@ pub fn run_two_file(o: &Opts, begin: std::time::Instant) -> R<i32> {
         return Ok(0);
     }
     let rows = pair_rows(&ph1, &ph2, &u1, &u2, &p1, &p2, o);
-    append(&o.out, &rows);
+    append(&o.out, &rows)?;
     let secs = begin.elapsed().as_micros() as f64 / 1000000.0;
     info(msg!("Analysis finished. Computational time: ", crate::out::D(secs), " secs"));
     Ok(0)

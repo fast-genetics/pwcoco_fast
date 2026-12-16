@@ -162,7 +162,7 @@ f_no_ss2	cases.tsv		identical
 f_nothing_common_between	cases.tsv		identical	
 f_out_is_dir	cases.tsv		identical	
 f_out_last	cases.tsv		stop	the original crashes (exit 139): an option without its value: std::string is assigned from argv[argc], a null pointer (segmentation fault)
-f_out_unwritable	cases.tsv		identical	
+f_out_unwritable	cases.tsv		identical_warned	
 f_p_cutoff1_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
 f_p_cutoff1_text	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "abc", uncaught
 f_p_cutoff2_empty	cases.tsv		stop	the original crashes (exit 134): std::stod throws InvalidArgument on "", uncaught
@@ -205,7 +205,7 @@ f_version	cases.tsv		identical
 f_version_run	cases.tsv		identical	
 fold_1x1	cases.tsv		identical	
 fold_1x1_outcond	cases.tsv		identical	
-fold_1x1_pairwise	cases.tsv		identical	
+fold_1x1_pairwise	cases.tsv		identical_warned	
 fold_2x3	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
 fold_2x3_condssize	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
 fold_2x3_maf	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
@@ -224,7 +224,7 @@ fold_panel_trunc	cases.tsv		identical
 fold_same_folder	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
 fold_same_folder_pairwise	cases.tsv		stop	undefined in the original (it exits 0; see AGENTS.md, folder mode): folder mode, a second pair that reaches the panel: the original reads bim_og_pos (the previous pair's subset) with indices of the whole panel
 fold_same_names	cases.tsv		identical	
-fold_same_names_pairwise	cases.tsv		identical	
+fold_same_names_pairwise	cases.tsv		identical_warned	
 fold_ss1_dir_ss2_file	cases.tsv		identical	
 fold_ss1_file_ss2_dir	cases.tsv		identical	
 fold_sub	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
@@ -1342,9 +1342,9 @@ opt_n1_3000	cases.tsv		identical
 opt_n1_5	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
 opt_n1_n2	cases.tsv		identical	
 opt_n1case_0	cases.tsv		identical	
-opt_n1case_100	cases.tsv		identical	
+opt_n1case_100	cases.tsv		identical_warned	
 opt_n1case_big	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
-opt_n1case_n1	cases.tsv		identical	
+opt_n1case_n1	cases.tsv		identical_warned	
 opt_n1case_neg	cases.tsv		identical	
 opt_n2_-1	cases.tsv		identical	
 opt_n2_0	cases.tsv		identical	
@@ -1356,9 +1356,9 @@ opt_n2_2	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 
 opt_n2_30.5	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
 opt_n2_3000	cases.tsv		identical	
 opt_n2_5	cases.tsv		stop	the original crashes (exit 139): SimplicialLDLT of a 0 x 0 matrix (the backward step erased the last selected SNP): the original's AMD ordering of an empty matrix faults
-opt_n2case_100	cases.tsv		identical	
-opt_n2case_n2	cases.tsv		identical	
-opt_ncase_all	cases.tsv		identical	
+opt_n2case_100	cases.tsv		identical_warned	
+opt_n2case_n2	cases.tsv		identical_warned	
+opt_ncase_all	cases.tsv		identical_warned	
 opt_out_append	cases.tsv		identical	
 opt_out_append_early_stop	cases.tsv		identical	
 opt_out_append_empty	cases.tsv		identical	
@@ -1367,7 +1367,7 @@ opt_out_empty	cases.tsv		identical
 opt_out_included_exists	cases.tsv		identical	
 opt_out_named	cases.tsv		identical	
 opt_out_named_log_named	cases.tsv		identical	
-opt_out_nested	cases.tsv		identical	
+opt_out_nested	cases.tsv		identical_warned	
 opt_outcond	cases.tsv		identical	
 opt_pairwise	cases.tsv		identical	
 opt_pcut1_0.01	cases.tsv		identical	
@@ -1427,7 +1427,7 @@ opt_pve_both	cases.tsv		identical
 opt_pvefile1	cases.tsv		identical	
 opt_pvefile2	cases.tsv		identical	
 opt_pvefile_both	cases.tsv		identical	
-opt_pvefile_cc	cases.tsv		identical	
+opt_pvefile_cc	cases.tsv		identical_warned	
 opt_pvefile_empty	cases.tsv		stop	the original crashes (exit 139): the median of no values (v_calc_median reads element 0 of an empty vector)
 opt_pvefile_missing	cases.tsv		identical	
 opt_pvefile_nan	cases.tsv		identical	
@@ -1527,7 +1527,7 @@ rv_rep_maf	cases.tsv		identical
 rv_rep_n1	cases.tsv		identical	
 rv_rep_n1_case	cases.tsv		identical	
 rv_rep_n2	cases.tsv		identical	
-rv_rep_n2_case	cases.tsv		identical	
+rv_rep_n2_case	cases.tsv		identical_warned	
 rv_rep_out	cases.tsv		identical	
 rv_rep_p_cutoff	cases.tsv		identical	
 rv_rep_p_cutoff1	cases.tsv		identical	

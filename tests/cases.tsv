@@ -84,7 +84,7 @@ sig_thuge_thuge2_outcond	signal	--bfile panel --sum_stats1 gwas_thuge.txt --sum_
 sig_thuge_thuge2_verbose	signal	--bfile panel --sum_stats1 gwas_thuge.txt --sum_stats2 gwas_thuge2.txt --init_h4 100 --verbose		
 sig_thuge_thuge2_condssize_verbose	signal	--bfile panel --sum_stats1 gwas_thuge.txt --sum_stats2 gwas_thuge2.txt --init_h4 100 --cond_ssize --verbose		
 sig_t6a_t6b_topsnp2	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 2 --out_cond		--top_snp reached
-sig_t3a_t3b_topsnp1	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 1 --out_cond		--top_snp 1: one signal each
+sig_t3a_t3b_topsnp1	signal	--bfile panel --sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt --init_h4 100 --top_snp 1 --out_cond		--top_snp 1: two signals each, as GCTA's --cojo-top-SNPs 1
 sig_t6a_t6b_topsnp5	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --top_snp 5		
 sig_t6a_t6b_pc1e12	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --p_cutoff 1e-12		
 sig_t6a_t6b_pc1e-3	signal	--bfile panel --sum_stats1 gwas_t6a.txt --sum_stats2 gwas_t6b.txt --init_h4 100 --p_cutoff 1e-3 --out_cond		
