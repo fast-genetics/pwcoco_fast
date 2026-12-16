@@ -425,6 +425,51 @@ pub const VALUE_OPTIONS: [&[u8]; 25] = [
     b"--maf", b"--freq_threshold", b"--init_h4", b"--coloc_pp", b"--threads", b"--pve1", b"--pve2",
 ];
 
+/// A number as the default mode's command line reads it (`stod`, and the whole text a number that
+/// is not NaN).
+fn number(v: &[u8]) -> Option<f64> {
+    let s = String::from_utf8_lossy(v);
+    let ok = s.trim().parse::<f64>().map(|x| !x.is_nan()).unwrap_or(false);
+    match fast_cxx::libstdcxx::stod(v) {
+        Ok(x) if ok && !x.is_nan() => Some(x),
+        _ => None,
+    }
+}
+
+/// The default mode's check of a value of `--n1`, `--n2`, `--n1_case`, `--n2_case`, `--pve1`,
+/// `--pve2`, `--p_cutoff`, `--p_cutoff1`, `--p_cutoff2` or `--chr` (`opt` without the dashes):
+/// the one check of the command line and of the batch table's cells. The value (for `--chr` its
+/// code), or the correction whose rule refuses it and the message.
+pub fn checked_value(opt: &str, v: &[u8]) -> Result<f64, (Fix, String)> {
+    let text = String::from_utf8_lossy(v);
+    if opt == "chr" {
+        return match crate::panel::chr_code(v).or_else(|| text.trim().parse::<i32>().ok()) {
+            Some(c) if c >= 1 => Ok(c as f64),
+            _ => Err((Fix::Ranges, format!("--chr: {:?} is not a chromosome (a number from 1, or X, Y, XY, MT)", text))),
+        };
+    }
+    let x = match number(v) {
+        Some(x) => x,
+        None => return Err((Fix::Errors, format!("--{}: {:?} is not a number", opt, text))),
+    };
+    let ok = match opt {
+        "n1" | "n2" | "n1_case" | "n2_case" => x >= 0.0 && x.is_finite(),
+        "pve1" | "pve2" => x >= 0.0 && x.is_finite(),
+        _ => x > 0.0 && x <= 1.0,
+    };
+    if ok {
+        return Ok(x);
+    }
+    Err((
+        Fix::Ranges,
+        match opt {
+            "n1" | "n2" | "n1_case" | "n2_case" => format!("--{} must be a number of 0 or more (0: from the file)", opt),
+            "pve1" | "pve2" => format!("--{} must be a number of 0 or more (0: estimated)", opt),
+            _ => format!("--{} must be above 0 and at most 1", opt),
+        },
+    ))
+}
+
 /// The option loop of the default mode (corrections 11 to 16): the same options, messages and
 /// defaults; an option without its value, a value that is not a number, an unknown option and a
 /// value no analysis can use are errors (exit status 2); a value outside an option's range that the
@@ -447,11 +492,17 @@ pub fn parse_checked(args: &[B]) -> R<Opts> {
     }
     fn num(args: &[B], i: &mut usize, opt: &[u8]) -> R<f64> {
         let v = val(args, i, opt)?;
-        let s = String::from_utf8_lossy(v);
-        let ok = s.trim().parse::<f64>().map(|x| !x.is_nan()).unwrap_or(false);
-        match fast_cxx::libstdcxx::stod(v) {
-            Ok(x) if ok && !x.is_nan() => Ok(x),
-            _ => fix::fail(Fix::Errors, EXIT_USAGE, format!("{}: {:?} is not a number", name(opt), s)),
+        match number(v) {
+            Some(x) => Ok(x),
+            None => fix::fail(Fix::Errors, EXIT_USAGE, format!("{}: {:?} is not a number", name(opt), String::from_utf8_lossy(v))),
+        }
+    }
+    // the value of a checked option (`checked_value`)
+    fn checked(args: &[B], i: &mut usize, opt: &[u8]) -> R<f64> {
+        let v = val(args, i, opt)?;
+        match checked_value(&name(opt)[2..], v) {
+            Ok(x) => Ok(x),
+            Err((f, m)) => fix::fail(f, EXIT_USAGE, m),
         }
     }
     fn int(args: &[B], i: &mut usize, opt: &[u8]) -> R<i64> {
@@ -540,15 +591,17 @@ pub fn parse_checked(args: &[B]) -> R<Opts> {
                 info(msg!("Calculating phenotypic variance from ", &o.pve_file2, "."));
             }
             b"--n1" | b"--n2" | b"--n1_case" | b"--n2_case" => {
-                let mut v = num(args, &mut i, opt)?;
-                if !ranges {
+                let v = if ranges {
+                    checked(args, &mut i, opt)?
+                } else {
                     // the original's rule
+                    let v = num(args, &mut i, opt)?;
                     if v <= 0.0 {
-                        v = 0.0;
+                        0.0
+                    } else {
+                        v
                     }
-                } else if v < 0.0 || !v.is_finite() {
-                    return fix::fail(Fix::Ranges, EXIT_USAGE, format!("{} must be a number of 0 or more (0: from the file)", name(opt)));
-                }
+                };
                 match opt {
                     b"--n1" => o.n1 = v,
                     b"--n2" => o.n2 = v,
@@ -562,10 +615,7 @@ pub fn parse_checked(args: &[B]) -> R<Opts> {
                 info(msg!("--log ", &o.log, "."));
             }
             b"--p_cutoff" | b"--p_cutoff1" | b"--p_cutoff2" => {
-                let v = num(args, &mut i, opt)?;
-                if ranges && !(v > 0.0 && v <= 1.0) {
-                    return fix::fail(Fix::Ranges, EXIT_USAGE, format!("{} must be above 0 and at most 1", name(opt)));
-                }
+                let v = if ranges { checked(args, &mut i, opt)? } else { num(args, &mut i, opt)? };
                 if opt != b"--p_cutoff2" {
                     o.p_cutoff1 = v;
                 }
@@ -596,9 +646,9 @@ pub fn parse_checked(args: &[B]) -> R<Opts> {
                         Err(_) => return fix::fail(Fix::Errors, EXIT_USAGE, format!("--chr: {:?} is not a number", String::from_utf8_lossy(&v))),
                     }
                 } else {
-                    match crate::panel::chr_code(&v).or_else(|| String::from_utf8_lossy(&v).trim().parse::<i32>().ok()) {
-                        Some(c) if c >= 1 => c,
-                        _ => return fix::fail(Fix::Ranges, EXIT_USAGE, format!("--chr: {:?} is not a chromosome (a number from 1, or X, Y, XY, MT)", String::from_utf8_lossy(&v))),
+                    match checked_value("chr", &v) {
+                        Ok(c) => c as i32,
+                        Err((f, m)) => return fix::fail(f, EXIT_USAGE, m),
                     }
                 };
                 o.chr = c;
@@ -671,10 +721,7 @@ pub fn parse_checked(args: &[B]) -> R<Opts> {
                 info(msg!("--verbose."));
             }
             b"--pve1" | b"--pve2" => {
-                let v = num(args, &mut i, opt)?;
-                if ranges && (v < 0.0 || !v.is_finite()) {
-                    return fix::fail(Fix::Ranges, EXIT_USAGE, format!("{} must be above 0 (0: estimated)", name(opt)));
-                }
+                let v = if ranges { checked(args, &mut i, opt)? } else { num(args, &mut i, opt)? };
                 if opt == b"--pve1" {
                     o.pve1 = v;
                 } else {
@@ -820,10 +867,10 @@ fn prepare_classic(p: &mut Prepared, ph: &Pheno, r: &mut Reference) -> R<()> {
     if let Some(name) = p.an.badfreq_name() {
         let ra = &r.ref_a;
         let b = p.an.badfreq_bytes(r, &|t| ra[t].clone());
-        write_file(&name, &b);
+        wrote(write_file(&name, &b));
     }
     if let Some(inc) = &p.an.included {
-        write_file(&p.an.included_name(), inc);
+        wrote(write_file(&p.an.included_name(), inc));
     }
     let _t = crate::stages::t(crate::stages::St::Select);
     p.an.find_independent_snps(&mut p.cdat, r)
@@ -853,10 +900,10 @@ pub fn pwcoco_sub(exposure: &Pheno, outcome: &Pheno, m1: &[usize], m2: &[usize],
     let exp_refs = cojo_refs(&exp.an, &|t| r.ref_a[t].clone());
     let out_refs = cojo_refs(&out.an, &|t| r.ref_a[t].clone());
     let mut sink = |w: Write| match w {
-        Write::Cojo(name, bytes) => write_cojo(&name, &bytes),
+        Write::Cojo(name, bytes) => wrote(write_cojo(&name, &bytes)),
         Write::Row(row) => {
             let _t = crate::stages::t(crate::stages::St::Write);
-            append_row(&o.out, &row)
+            wrote(append_row(&o.out, &row))
         }
     };
     pair_work(exposure, outcome, m1, m2, r, o, &exp, &exp_res, &exp_refs, &out, &out_res, &out_refs, &mut sink)?;
@@ -955,11 +1002,11 @@ pub fn pair_work(
 pub fn open_log(o: &Opts) -> R<()> {
     let logname = msg!(&o.log, ".txt");
     match out::open_log_file(&logname) {
-        Ok(f) => out::setup(f),
+        Ok(f) => out::setup(f, &logname),
         Err(what) => {
             out::cout(&msg!("Log setup failed: ", what, " - attempting to create default log \"pwcoco_log.txt\".\n"));
             match out::open_log_file(b"pwcoco_log.txt") {
-                Ok(f) => out::setup(f),
+                Ok(f) => out::setup(f, b"pwcoco_log.txt"),
                 Err(_) => {
                     if fix::on(Fix::Errors) {
                         return fix::fail(Fix::Errors, EXIT_USAGE, "no log file can be opened");
@@ -976,6 +1023,15 @@ pub fn run(o: &Opts, members_of_pair: &dyn Fn(usize) -> Members, exact: bool) ->
     open_log(o)?;
     let begin = std::time::Instant::now();
     let errors = fix::on(Fix::Errors);
+    // an output folder that does not exist: an error before any work in the default mode; with
+    // --exact the run goes on as the original's (whose writes then fail) and ends with status 8
+    if let Some(m) = missing_out_folder(&o.out) {
+        if crate::fix::exact() {
+            eprintln!("pwcoco_fast --exact: warning: {}: the output files cannot be written; the run goes on as PWCoCo 1.1.1's does and ends with exit status 8", m);
+        } else {
+            return crate::util::fail(crate::util::EXIT_WRITE, format!("{}: no output file can be written there", m));
+        }
+    }
 
     if o.bim_file.is_empty() {
         critical(msg!("No .bim file found; a .bim file MUST be supplied!"));
@@ -1006,6 +1062,9 @@ pub fn run(o: &Opts, members_of_pair: &dyn Fn(usize) -> Members, exact: bool) ->
     }
     info(msg!("OpenMP will attempt to use up to ", o.threads, " threads."));
 
+    if !data_folder && filename(&o.phen1_file) == filename(&o.phen2_file) && crate::batch::canon(&o.phen1_file) != crate::batch::canon(&o.phen2_file) {
+        same_name(&o.phen1_file, &o.phen2_file, &o.out, "")?;
+    }
     if data_folder && fix::on(Fix::FolderMode) {
         return crate::batch::folder_mode(o, begin);
     }
@@ -1031,6 +1090,9 @@ pub fn run(o: &Opts, members_of_pair: &dyn Fn(usize) -> Members, exact: bool) ->
                 pair += 1;
                 let n1 = if o.pairwise { name1.clone() } else { msg!(&name1, ".exp") };
                 let n2 = if o.pairwise { name2.clone() } else { msg!(&name2, ".out") };
+                if n1 == n2 && crate::batch::canon(&path1) != crate::batch::canon(&path2) {
+                    same_name(&path1, &path2, &o.out, "")?;
+                }
                 let exposure = init_pheno(&path1, &n1, o.n1, o.n1_case, o.pve1, &o.pve_file1)?;
                 let outcome = init_pheno(&path2, &n2, o.n2, o.n2_case, o.pve2, &o.pve_file2)?;
                 if exposure.failed || outcome.failed {
@@ -1136,6 +1198,43 @@ pub fn run(o: &Opts, members_of_pair: &dyn Fn(usize) -> Members, exact: bool) ->
 
 fn flush_rows(o: &Opts, rows: &mut Vec<B>) {
     for row in rows.drain(..) {
-        append_row(&o.out, &row);
+        wrote(append_row(&o.out, &row));
+    }
+}
+
+/// A write of the path that goes on as the original does: a failure is said now and ends the run
+/// with exit status 8 (`out::write_failed`).
+fn wrote(r: Result<(), String>) {
+    if let Err(e) = r {
+        out::write_failed(e);
+    }
+}
+
+/// Two different files of the same name in one pair: every file named after the data set
+/// (`<out>.<name>.included`, `.badfreq`, `.cojo`) is the same for both, and data set 2's replaces
+/// data set 1's (the original does it without a word). Correction 11: an error before any work;
+/// `--exact` reproduces the replacement with a warning on standard error.
+pub fn same_name(s1: &[u8], s2: &[u8], out: &[u8], origin: &str) -> R<()> {
+    let n = filename(s1);
+    let lead = if origin.is_empty() { String::new() } else { format!("{}: ", origin) };
+    let (a, b, nn, o) = (String::from_utf8_lossy(s1), String::from_utf8_lossy(s2), String::from_utf8_lossy(&n), String::from_utf8_lossy(out));
+    if fix::on(Fix::Errors) {
+        return fix::fail(Fix::Errors, EXIT_USAGE, format!("{}two different files have the same name {} ({} and {}): their output files ({}.{}.included and the like) would be the same, data set 2's replacing data set 1's; rename one", lead, nn, a, b, o, nn));
+    }
+    let prefix = if fix::exact() { "pwcoco_fast --exact" } else { "pwcoco_fast" };
+    eprintln!("{}: warning: {}two different files have the same name {} ({} and {}): data set 2's {}.{}.* files replace data set 1's, as in PWCoCo 1.1.1", prefix, lead, nn, a, b, o, nn);
+    Ok(())
+}
+
+/// The folder of an output name (`--out`), if it does not exist or is not a folder.
+pub fn missing_out_folder(out: &[u8]) -> Option<String> {
+    let dir = crate::util::parent_on(out, crate::util::WINDOWS);
+    if dir.is_empty() {
+        return None;
+    }
+    match std::fs::metadata(path_of(&dir)) {
+        Ok(m) if m.is_dir() => None,
+        Ok(_) => Some(format!("the folder {} of the output name {} is not a folder", String::from_utf8_lossy(&dir), String::from_utf8_lossy(out))),
+        Err(e) => Some(format!("the folder {} of the output name {} cannot be used: {}", String::from_utf8_lossy(&dir), String::from_utf8_lossy(out), out::strerror(&e))),
     }
 }

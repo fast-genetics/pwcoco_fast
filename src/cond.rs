@@ -1051,26 +1051,28 @@ pub struct CojoRows {
     rows: Vec<(B, B)>,
 }
 
-/// Write a `.cojo` file as `sanitise_output` does: a file that cannot be opened is a warning.
-pub fn write_cojo(name: &[u8], data: &[u8]) {
-    match std::fs::File::create(crate::util::path_of(name)) {
-        Ok(mut f) => {
-            let _ = f.write_all(data);
+/// Write a `.cojo` file as `sanitise_output` does: a file that cannot be opened is a warning. The
+/// error (open, write or close) is returned for the caller to report.
+pub fn write_cojo(name: &[u8], data: &[u8]) -> Result<(), String> {
+    let what = |e: &std::io::Error| format!("cannot write {}: {}", String::from_utf8_lossy(name), crate::out::strerror(e));
+    let mut f = match std::fs::File::create(crate::util::path_of(name)) {
+        Ok(f) => f,
+        Err(e) => {
+            warn(msg!("Cannot open file ", name, " for writing."));
+            return Err(what(&e));
         }
-        Err(_) => warn(msg!("Cannot open file ", name, " for writing.")),
-    }
+    };
+    f.write_all(data).map_err(|e| what(&e))?;
+    crate::util::close_checked(f).map_err(|e| what(&e))
 }
 
-/// `std::ofstream f(name); f << ...`: a file that cannot be opened is silently not written.
-pub fn write_file(name: &[u8], data: &[u8]) {
-    if let Ok(mut f) = std::fs::File::create(crate::util::path_of(name)) {
-        let _ = f.write_all(data);
-    }
-}
+/// `std::ofstream f(name); f << ...`: a file that cannot be opened is silently not written by the
+/// original; the error (open, write or close) is returned for the caller to report.
+pub fn write_file(name: &[u8], data: &[u8]) -> Result<(), String> { crate::util::write_checked(name, data, false) }
 
 /// A file of the batch: `.cojo` files as `sanitise_output` writes them (a warning if they cannot be
-/// opened), the others as `std::ofstream` does (silently not written).
-pub fn write_file_or_warn(name: &[u8], data: &[u8]) {
+/// opened), the others as `std::ofstream` does.
+pub fn write_file_or_warn(name: &[u8], data: &[u8]) -> Result<(), String> {
     if name.ends_with(b".cojo") {
         write_cojo(name, data)
     } else {

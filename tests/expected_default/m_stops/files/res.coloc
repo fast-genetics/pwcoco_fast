@@ -1,2 +1,2 @@
 Dataset1	Dataset2	SNP1	SNP2	nsnps	H0	H1	H2	H3	H4	log_abf_all
-val_n0.txt	gwas_t3b.txt	unconditioned	unconditioned	240	4.83109e-44	1.66582e-26	2.90012e-18	1	8.73798e-18	99.7387
+val_n5.txt	gwas_t3b.txt	unconditioned	unconditioned	240	4.83092e-44	1.66582e-26	2.90002e-18	1	8.73761e-18	99.7387

@@ -1,0 +1,3 @@
+exit 2
+Note: correction 11 (errors): the run ends with the error that follows; the original goes on here, or crashes
+pwcoco_fast: error: two different files have the same name x.txt (sn_a/x.txt and sn_b/x.txt): their output files (res.x.txt.included and the like) would be the same, data set 2's replacing data set 1's; rename one

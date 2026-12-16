@@ -145,14 +145,14 @@ f_version	differs	11
 f_version_run	differs	4
 fold_1x1	differs	4
 fold_1x1_outcond	differs	.cojo files,4
-fold_1x1_pairwise	differs	4
+fold_1x1_pairwise	differs	11
 fold_append	differs	4
 fold_empty_a	differs	9
 fold_empty_b	differs	9
 fold_panel_missing_files	differs	11
 fold_panel_trunc	differs	11
 fold_same_names	differs	4
-fold_same_names_pairwise	differs	4
+fold_same_names_pairwise	differs	11
 fold_ss1_dir_ss2_file	differs	11
 fold_ss1_file_ss2_dir	differs	11
 fq_all_half	differs	4
@@ -340,15 +340,15 @@ inp_num_freq_sp_b	differs	4
 inp_num_freq_trail_b	differs	7,4
 inp_num_n_big400_b	differs	7,both stop
 inp_num_n_d_b	differs	7,stops
-inp_num_n_dotonly_a	differs	stops
-inp_num_n_dotonly_b	differs	stops
+inp_num_n_dotonly_a	differs	11
+inp_num_n_dotonly_b	differs	11
 inp_num_n_e400_a	differs	7,both stop
 inp_num_n_e400_b	differs	7,both stop
 inp_num_n_hex_b	differs	7,stops
 inp_num_n_inf_b	differs	7,stops
 inp_num_n_minus_b	differs	7,both stop
 inp_num_n_nan_b	differs	7,non-finite values
-inp_num_n_neg0_b	differs	stops
+inp_num_n_neg0_b	differs	11
 inp_num_n_ok_b	differs	4
 inp_num_n_plus_b	differs	both stop
 inp_num_n_sp_b	differs	both stop
@@ -406,8 +406,8 @@ inp_val_hugez_a	differs	4
 inp_val_hugez_b	differs	4
 inp_val_lower_a	differs	4
 inp_val_lower_b	differs	4
-inp_val_n0_a	differs	stops
-inp_val_n0_b	differs	stops
+inp_val_n0_a	differs	11
+inp_val_n0_b	differs	11
 inp_val_n1_a	differs	stops
 inp_val_n1_b	differs	stops
 inp_val_n2_a	differs	stops
@@ -426,9 +426,9 @@ inp_val_se0_a	differs	4
 inp_val_se0_b	differs	4
 inp_val_se1_a	differs	7,4
 inp_val_se1_b	differs	7,4
-inp_val_senegative_a	differs	4
-inp_val_senegative_b	differs	4
-inp_val_sensmall_a	differs	4,conditional estimates
+inp_val_senegative_a	differs	7,4
+inp_val_senegative_b	differs	7,4
+inp_val_sensmall_a	differs	conditional estimates,posteriors lost precision
 inp_val_sensmall_b	differs	conditional estimates
 inp_val_tinyz_a	differs	4
 inp_val_tinyz_b	identical	
@@ -514,8 +514,8 @@ opt_n1_10000	differs	4
 opt_n1_3000	differs	4
 opt_n1_n2	differs	4
 opt_n1case_0	differs	4
-opt_n1case_100	differs	4
-opt_n1case_n1	differs	4
+opt_n1case_100	differs	8,4
+opt_n1case_n1	differs	8,4
 opt_n1case_neg	differs	11
 opt_n2_-1	differs	11
 opt_n2_0	differs	4
@@ -523,9 +523,9 @@ opt_n2_1	differs	stops
 opt_n2_1000	differs	4
 opt_n2_10000	differs	4
 opt_n2_3000	differs	4
-opt_n2case_100	differs	4
-opt_n2case_n2	differs	4
-opt_ncase_all	differs	4
+opt_n2case_100	differs	8,4
+opt_n2case_n2	differs	8,4
+opt_ncase_all	differs	8,4
 opt_out_append	differs	4
 opt_out_append_early_stop	identical	
 opt_out_append_empty	differs	4
@@ -589,7 +589,7 @@ opt_pve_both	differs	4,last digits
 opt_pvefile1	differs	4
 opt_pvefile2	differs	4
 opt_pvefile_both	differs	4
-opt_pvefile_cc	differs	4
+opt_pvefile_cc	differs	8,4
 opt_pvefile_missing	differs	both stop
 opt_pvefile_nan	differs	4,conditional estimates
 opt_pvefile_odd	differs	4

@@ -360,7 +360,7 @@ fn batch_failure_paths() {
             pairs: Some(vec![leak(pair("gwas_t3a.txt", "gwas_t3b.txt")), leak(pair("gwas_t3b.txt", "gwas_t3a.txt"))]),
             env: vec![],
         },
-        Fail { name: "unwritable_out", extra: vec![], args: "--sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt gwas_t0.txt --out no_such_dir/res", exit: 2, message: "cannot write", pairs: None, env: vec![] },
+        Fail { name: "unwritable_out", extra: vec![], args: "--sum_stats1 gwas_t3a.txt --sum_stats2 gwas_t3b.txt gwas_t0.txt --out no_such_dir/res", exit: 8, message: "no output file can be written there", pairs: None, env: vec![] },
         Fail {
             name: "list_blank_crlf",
             extra: vec![("l.txt", b"\r\ngwas_t3b.txt\r\n\r\n  \ngwas_t0.txt\r\n".to_vec())],

@@ -151,7 +151,10 @@ errors included, for reproducing an existing analysis.
 | Runs of the original as its README builds it, each against the 16 member settings | 328 | all 328 match one setting |
 | Batch against the runs per pair of its pairs, both modes, 1, 2 and 8 threads | 186 | **0** |
 
-In another 136 bundled cases the original crashes (116) or reads memory it never wrote (20).
+In 11 of the 818 `--exact` adds a warning of its own on standard error where the original is
+silent (an output file it cannot write, in 2 of them, which then end with exit status 8 instead of
+the original's 0; two different files of one name; `--n1_case` without effect); the files, standard
+output and log are the original's. In another 136 bundled cases the original crashes (116) or reads memory it never wrote (20).
 `--exact` stops there with a message that names the cause and the source line (exit status 3);
 they are not compared.
 
@@ -201,14 +204,19 @@ often:
 
 - **H1 and H2 swapped** (correction 4). In the rows of `.coloc` with `unconditioned` for data set 1
   and a conditioned signal of data set 2, PWCoCo passes the data sets in the other order, so H1 is
-  data set 2's and H2 is data set 1's. Changed 524 cases.
+  data set 2's and H2 is data set 1's. Changed 521 cases.
 - **Values of exactly 1 dropped** (correction 7). PWCoCo drops a row whose b or se is exactly 1,
   meant as a test for a missing value, and reads `NA`, `.` and empty fields as -1 and keeps the
-  row. The default mode keeps 1 as a value and drops rows with a missing value. Changed 59 cases.
+  row. The default mode keeps 1 as a value and drops rows with a missing value. Changed 61 cases.
 - **Failures** (correction 11). Crashes, out-of-bounds reads and exit status 0 after a fatal error
-  become a message and a documented exit status. Changed 131 cases.
+  become a message and a documented exit status. Changed 138 cases.
 - **Option ranges** (correction 16) and **header** (correction 8): a value outside the range that
-  PWCoCo clamps silently is clamped as before and said; the header is the first line only.
+  PWCoCo clamps silently is clamped as before and said; the header is the first line only;
+  `--n1_case`/`--n2_case` for a file without a case column makes the data set case-control, as
+  PWCoCo's README says (PWCoCo ignores it).
+- **Output files that cannot be written** (both modes): PWCoCo, and pwcoco_fast up to 0.2.0, ended
+  with exit status 0 when a disk was full or a file too large; every write is now checked and the
+  run ends with exit status 8 and a message naming the file.
 
 One case can need several corrections, so these counts do not add up to the cases that differ.
 The others are in [docs/CORRECTIONS.md](docs/CORRECTIONS.md), among them folder mode, which in the
@@ -394,8 +402,8 @@ A sentence to copy if you have used pwcoco_fast:
 
 **With `--exact`:**
 
-> Pair-wise conditional and colocalisation analysis was performed with PWCoCo ([Robinson et al., 2022](https://doi.org/10.1101/2022.08.08.503158)) using pwcoco_fast v0.2.0, a reimplementation of PWCoCo 1.1.1 that, run with `--exact` as here, reproduces its results exactly.
+> Pair-wise conditional and colocalisation analysis was performed with PWCoCo ([Robinson et al., 2022](https://doi.org/10.1101/2022.08.08.503158)) using pwcoco_fast v0.2.1, a reimplementation of PWCoCo 1.1.1 that, run with `--exact` as here, reproduces its results exactly.
 
 **Without `--exact` (the default mode):**
 
-> Pair-wise conditional and colocalisation analysis was performed with PWCoCo ([Robinson et al., 2022](https://doi.org/10.1101/2022.08.08.503158)) using pwcoco_fast v0.2.0 in its default mode, which runs PWCoCo 1.1.1's analysis with GCTA-COJO's stepwise selection and conditional analysis (cojo_fast 2.3.0) and coloc's approximate Bayes factors (coloc_fast 0.1.3, including coloc's adjustment of priors), with documented corrections of PWCoCo's errors.
+> Pair-wise conditional and colocalisation analysis was performed with PWCoCo ([Robinson et al., 2022](https://doi.org/10.1101/2022.08.08.503158)) using pwcoco_fast v0.2.1 in its default mode, which runs PWCoCo 1.1.1's analysis with GCTA-COJO's stepwise selection and conditional analysis (cojo_fast 2.3.0) and coloc's approximate Bayes factors (coloc_fast 0.1.3, including coloc's adjustment of priors), with documented corrections of PWCoCo's errors.

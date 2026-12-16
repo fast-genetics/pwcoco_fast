@@ -1,0 +1,3 @@
+exit 0
+Note: correction 7 (missing values): neg_se.txt: 3 rows dropped because se is negative (a standard error cannot be; often a sign of a wrong column); PWCoCo, GCTA-COJO and coloc use only its square and keep them
+Note: correction 4 (H1/H2 order): 3 rows of res.coloc with SNP1 = unconditioned (neg_se.txt not conditioned, gwas_t3b.txt conditioned): H1 is neg_se.txt's and H2 gwas_t3b.txt's; the original computes these rows with the data sets exchanged (H1 and H2 swapped, other values too if --coloc_pp p1 and p2 differ)

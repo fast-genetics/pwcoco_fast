@@ -1,0 +1,14 @@
+# Key cases where pwcoco_fast --exact adds a line of its own on standard error (lines starting "pwcoco_fast --exact: warning:" or "pwcoco_fast --exact: error: an output file could not be written"), and the exit status it ends with. Everything else (the files, standard output, the log, the rest of standard error) is compared with the original's stored output as for every case; the exit status is this one instead of the original's 0 where an output file could not be written (8).
+case	exit	line
+opt_out_nested	8	cannot write
+f_out_unwritable	8	cannot write
+fold_1x1_pairwise	0	the same name
+fold_same_names_pairwise	0	the same name
+opt_n1case_100	0	has no effect
+opt_n2case_100	0	has no effect
+opt_n1case_n1	0	has no effect
+opt_n2case_n2	0	has no effect
+opt_ncase_all	0	has no effect
+opt_n1case_big	0	has no effect
+opt_pvefile_cc	0	has no effect
+rv_rep_n2_case	0	has no effect

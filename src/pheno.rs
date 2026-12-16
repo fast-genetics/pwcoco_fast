@@ -285,6 +285,9 @@ fn parse_default(data: &[u8], what: &[u8], n_cmd: f64, nc_cmd: f64, pve_only: bo
     let mut rows = Vec::new();
     let (mut missing, mut kept_one) = ([0usize; 9], 0usize);
     let (mut dropped, mut other_delim, mut runs) = (0usize, 0usize, 0usize);
+    // values no data set can have (correction 7): a negative se, N of 0 or less; and the counts
+    // the default mode says (se 0, p outside 0 to 1)
+    let (mut neg_se, mut zero_se, mut bad_p) = (0usize, 0usize, 0usize);
     let mut delim_found = false;
     for (li, raw) in lines.iter().enumerate().skip(start) {
         let line = strip_cr(raw, f8);
@@ -391,7 +394,31 @@ fn parse_default(data: &[u8], what: &[u8], n_cmd: f64, nc_cmd: f64, pve_only: bo
         let (freq, beta, se) = (freq.unwrap_or(-1.0), beta.unwrap_or(-1.0), se.unwrap_or(-1.0));
         // QUIRK(bug 7, data.cpp:194-196): se 0 or 1, freq missing, beta exactly 1 drop the row
         if se == 0.0 {
+            zero_se += 1;
             continue;
+        }
+        if f7 {
+            if se < 0.0 {
+                // PWCoCo, GCTA and coloc use only se squared and keep the row
+                neg_se += 1;
+                continue;
+            }
+            if n_needed {
+                if let Some(n) = n_field {
+                    if n <= 0.0 {
+                        return fix::fail(
+                            Fix::MissingValues,
+                            EXIT_INPUT,
+                            format!("{} line {}: N is {}: a sample size must be above 0 (GCTA-COJO stops on a sample size below 10; coloc on one of 0 or less)", fname, li + 1, n),
+                        );
+                    }
+                }
+            }
+            if let Some(p) = val(6) {
+                if !(0.0..=1.0).contains(&p) {
+                    bad_p += 1;
+                }
+            }
         }
         if f7 {
             if se == 1.0 || beta == 1.0 {
@@ -424,6 +451,18 @@ fn parse_default(data: &[u8], what: &[u8], n_cmd: f64, nc_cmd: f64, pve_only: bo
     }
     if kept_one > 0 {
         fix::note(Fix::MissingValues, format!("{}: {} rows with b or se exactly 1 kept as values (the original drops them)", fname, kept_one));
+    }
+    if neg_se > 0 {
+        fix::note(
+            Fix::MissingValues,
+            format!("{}: {} rows dropped because se is negative (a standard error cannot be; often a sign of a wrong column); PWCoCo, GCTA-COJO and coloc use only its square and keep them", fname, neg_se),
+        );
+    }
+    if f7 && zero_se > 0 {
+        crate::out::note_line(format!("Note: {}: {} rows with se 0 dropped (no test is possible with them; PWCoCo drops them too)", fname, zero_se).as_bytes());
+    }
+    if bad_p > 0 {
+        crate::out::note_line(format!("Note: {}: {} rows with a p-value outside 0 to 1: the p column is not used (the default mode, like GCTA-COJO and coloc, works from b and se)", fname, bad_p).as_bytes());
     }
     if other_delim > 0 {
         fix::note(Fix::Header, format!("{}: {} lines read with the header's delimiter (the original takes each line's own)", fname, other_delim));
@@ -546,6 +585,14 @@ impl Pheno {
         }
         if self.ctype == CType::None {
             self.ctype = CType::Quant;
+            if self.nc_cmd > 0.0 {
+                // QUIRK: the original takes the trait type from a 9th column only (data.cpp:183-190)
+                eprintln!(
+                    "pwcoco_fast --exact: warning: --n1_case/--n2_case ({}) has no effect on {}: the file has no case column, so PWCoCo 1.1.1 treats the data set as quantitative (the default mode treats it as case-control)",
+                    self.nc_cmd,
+                    String::from_utf8_lossy(filename)
+                );
+            }
         }
         if self.variance < 0.0 {
             self.variance = v_calc_median(&self.vp_v)?;
@@ -573,6 +620,18 @@ impl Pheno {
         }
         if parsed.cc {
             self.ctype = CType::Cc;
+        } else if self.nc_cmd > 0.0 && fix::on(Fix::Header) {
+            // PWCoCo's README: the number of cases "may also be provided through the command line";
+            // its code makes the data set case-control only for a 9th column
+            self.ctype = CType::Cc;
+            fix::note(
+                Fix::Header,
+                format!(
+                    "{}: no case column, and --n1_case/--n2_case gives {} cases: the data set is case-control with that number of cases, as PWCoCo's README describes; PWCoCo 1.1.1 (and --exact) ignores the option and treats it as quantitative",
+                    String::from_utf8_lossy(filename),
+                    self.nc_cmd
+                ),
+            );
         }
         let (mut n_warning, mut pve_warning) = (false, false);
         for (count, row) in parsed.rows.into_iter().enumerate() {

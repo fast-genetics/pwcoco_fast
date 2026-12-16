@@ -322,7 +322,24 @@ fn run_mode(exe: &Path, data: &Path, folders: &BTreeSet<String>, work: &Path, c:
     let mut res = Outputs::new();
     res.insert("exit".into(), status.into_bytes());
     res.insert("stdout".into(), normalise(&o.stdout, thr));
-    res.insert("stderr".into(), normalise(&o.stderr, thr));
+    let err = normalise(&o.stderr, thr);
+    if exact {
+        // pwcoco_fast's own lines (an output that cannot be written, two files of one name, an
+        // option without effect) are not the original's: kept apart, checked against
+        // tests/exact_warnings.tsv
+        let (mut keep, mut ours) = (Vec::new(), Vec::new());
+        for l in err.split_inclusive(|&c| c == b'\n') {
+            if l.starts_with(b"pwcoco_fast --exact: warning: ") || l.starts_with(b"pwcoco_fast --exact: error: an output file could not be written") {
+                ours.extend_from_slice(l);
+            } else {
+                keep.extend_from_slice(l);
+            }
+        }
+        res.insert("stderr".into(), keep);
+        res.insert("ours".into(), ours);
+    } else {
+        res.insert("stderr".into(), err);
+    }
     let mut stack = vec![run.clone()];
     while let Some(d) = stack.pop() {
         for e in fs::read_dir(&d).unwrap() {
@@ -506,6 +523,9 @@ fn golden() {
         }
     };
 
+    // cases where pwcoco_fast --exact adds its own warning to the original's output, and the exit
+    // status it ends with (8: an output file could not be written)
+    let warned: BTreeMap<String, (String, String)> = read_cases(&t.join("exact_warnings.tsv")).into_iter().skip(1).map(|f| (f[0].clone(), (f[1].clone(), f[2].clone()))).collect();
     let work = std::env::temp_dir().join(format!("pwcoco_golden_{}", std::process::id()));
     fs::create_dir_all(&work).unwrap();
     // cases whose runs of the original differ from run to run have no key entry (make_golden.py)
@@ -516,13 +536,31 @@ fn golden() {
     let n = std::thread::available_parallelism().map(|x| x.get()).unwrap_or(2);
     let mut hs = Vec::new();
     for _ in 0..n {
-        let (q, r, k, exe, data, folders, work, stops, unstable) = (queue.clone(), results.clone(), keys.clone(), exe.clone(), data.clone(), folders.clone(), work.clone(), stops.clone(), unstable.clone());
+        let (q, r, k, exe, data, folders, work, stops, unstable, warned) = (queue.clone(), results.clone(), keys.clone(), exe.clone(), data.clone(), folders.clone(), work.clone(), stops.clone(), unstable.clone(), warned.clone());
         hs.push(std::thread::spawn(move || loop {
             let c = match q.lock().unwrap().pop() {
                 Some(c) => c,
                 None => break,
             };
-            let got = run_case(&exe, &data, &folders, &work, &c, &c.extra);
+            let mut got = run_case(&exe, &data, &folders, &work, &c, &c.extra);
+            let ours = String::from_utf8_lossy(&got.remove("ours").unwrap_or_default()).into_owned();
+            // a member case (mem_<base case>_<members>) is listed by its base case
+            let base_id = c.id.strip_prefix("mem_").and_then(|r| r.rsplit_once('_')).map(|(b, _)| b.to_string()).unwrap_or_default();
+            let listed = warned.get(&c.id).or_else(|| warned.get(&base_id));
+            let warn_bad = match listed {
+                Some((exit, text)) => {
+                    let st = String::from_utf8_lossy(&got["exit"]).into_owned();
+                    if !ours.contains(text.as_str()) || st != *exit {
+                        Some(format!("exact_warnings.tsv: want exit {} and a line with {:?}, got exit {} and {:?}", exit, text, st, ours.trim()))
+                    } else {
+                        // compared with the original's status from here on
+                        got.insert("exit".into(), b"ORIGINAL".to_vec());
+                        None
+                    }
+                }
+                None if !ours.is_empty() => Some(format!("pwcoco_fast's own lines, not listed in exact_warnings.tsv: {:?}", ours.trim())),
+                None => None,
+            };
             let want: BTreeMap<String, String> = match &c.expect {
                 Expect::Key(i, id) => match k[*i].rows.get(id) {
                     Some(w) => w.clone(),
@@ -545,14 +583,26 @@ fn golden() {
                 Expect::SameAsPort(extra) => {
                     let mut c2 = c.clone();
                     c2.id = format!("{}__ref", c.id);
-                    let o = run_case(&exe, &data, &folders, &work, &c2, extra);
+                    let mut o = run_case(&exe, &data, &folders, &work, &c2, extra);
+                    o.remove("ours");
                     o.iter().map(|(n, b)| (n.clone(), if n == "exit" { String::from_utf8_lossy(b).into_owned() } else { sha(b) })).collect()
                 }
             };
-            let bad = compare(&k, &want, &got);
+            if got.get("exit").map(|e| e.as_slice()) == Some(b"ORIGINAL".as_slice()) {
+                let w = want.get("exit").cloned().unwrap_or_default();
+                got.insert("exit".into(), w.into_bytes());
+            }
+            let mut bad = compare(&k, &want, &got);
+            bad.extend(warn_bad);
             let status = String::from_utf8_lossy(&got["exit"]).into_owned();
             let line = if bad.is_empty() {
-                let kind = if matches!(c.expect, Expect::SameAsPort(_)) { "same_as_port" } else { "identical" };
+                let kind = if matches!(c.expect, Expect::SameAsPort(_)) {
+                    "same_as_port"
+                } else if listed.is_some() {
+                    "identical_warned"
+                } else {
+                    "identical"
+                };
                 (kind.to_string(), String::new())
             } else if stops.contains_key(&c.id) && status == STOP_STATUS {
                 // what the original wrote before it crashed is compared too, for the report only:
@@ -596,9 +646,10 @@ fn golden() {
     }
     let unused: Vec<&String> = stops.keys().filter(|k| res.iter().any(|r| &r.0 == *k && r.1 == "identical")).collect();
     eprintln!(
-        "{} cases: {} identical to the original's stored output, {} identical to the port's run of a build A setting (member rows not stored), {} stopped as listed in exact_stops.tsv, {} failing, {} without key",
+        "{} cases: {} identical to the original's stored output, {} identical with a warning of pwcoco_fast's own (tests/exact_warnings.tsv), {} identical to the port's run of a build A setting (member rows not stored), {} stopped as listed in exact_stops.tsv, {} failing, {} without key",
         res.len(),
         count("identical"),
+        count("identical_warned"),
         count("same_as_port"),
         count("stop"),
         count("FAIL"),
@@ -697,6 +748,42 @@ fn close(a: &str, b: &str) -> bool {
     }
 }
 
+/// A row of `.coloc` that is a colocalisation's result: nsnps a whole number of 1 or more, H0 to H4
+/// each between 0 and 1 and summing to 1 (up to the 6 printed digits), log_abf_all a finite number.
+/// Every row the default mode writes differently from `--exact` must be one (whatever the class
+/// that explains the difference).
+fn valid_row(y: &[String]) -> bool {
+    if y.len() != 11 || !y[4].parse::<u64>().map(|n| n >= 1).unwrap_or(false) {
+        return false;
+    }
+    let h: Vec<f64> = (5..10).filter_map(|i| y[i].parse::<f64>().ok()).collect();
+    h.len() == 5 && h.iter().all(|v| v.is_finite() && (-1e-12..=1.0 + 1e-12).contains(v)) && (h.iter().sum::<f64>() - 1.0).abs() <= 1e-4 && y[10].parse::<f64>().map(|v| v.is_finite()).unwrap_or(false)
+}
+
+/// The bound of the class "conditional estimates": on the same rows and variants, cojo_fast's
+/// conditional estimates (GCTA's computation) against PWCoCo's may move each posterior H0 to H4 by
+/// at most this much (the largest difference over the key's cases is printed by default_vs_exact,
+/// and documented in docs/CORRECTIONS.md, "What the tests compare").
+const CONDITIONAL_BOUND: f64 = 1e-6;
+
+/// The bound of the class "conditional estimates" where the variants differ: cojo_fast gives no
+/// estimate for a variant collinear with the signals conditioned on (and PWCoCo one for every
+/// variant of its list), so the conditioned data sets may differ by at most this share of the
+/// variants; the posteriors may then differ by any amount (a valid row). The largest share over
+/// the key's cases is 0.0146 (3 of 206 variants; the default mode never has more variants).
+const OTHER_NSNPS_BOUND: f64 = 0.02;
+
+/// The largest difference of a posterior seen per class (default_vs_exact prints it).
+static LARGEST: Mutex<BTreeMap<String, f64>> = Mutex::new(BTreeMap::new());
+
+fn largest_h(x: &[String], y: &[String]) -> f64 { (5..10).map(|i| (x[i].parse::<f64>().unwrap_or(f64::NAN) - y[i].parse::<f64>().unwrap_or(f64::NAN)).abs()).fold(0.0, |a: f64, b| if b.is_nan() { f64::INFINITY } else { a.max(b) }) }
+
+fn record(class: &str, d: f64) {
+    let mut m = LARGEST.lock().unwrap();
+    let e = m.entry(class.to_string()).or_insert(0.0);
+    *e = e.max(d);
+}
+
 /// The default mode against `--exact` on one case, with the rules that make them comparable: the
 /// default mode's methods are cojo_fast's and coloc_fast's. Same exit status; the same `.coloc`
 /// rows (names, nsnps) with the same numbers up to the last printed digits, except: rows with
@@ -737,6 +824,11 @@ fn same_result(ex: &Outputs, de: &Outputs) -> Result<BTreeSet<String>, String> {
     let prior_rows: Vec<String> = err
         .lines()
         .filter_map(|l| l.strip_prefix("Note: default method (prior rule): "))
+        .map(|r| r.split(" (").next().unwrap_or("").to_string())
+        .collect();
+    let lost_rows: Vec<String> = err
+        .lines()
+        .filter_map(|l| l.strip_prefix("Note: default method (posteriors lost precision): "))
         .map(|r| r.split(" (").next().unwrap_or("").to_string())
         .collect();
     let input_changed = ["missing allele", "panel columns", "non-finite values", "colocalisation refused"].iter().any(|x| mnotes.contains(*x));
@@ -810,6 +902,9 @@ fn same_result(ex: &Outputs, de: &Outputs) -> Result<BTreeSet<String>, String> {
         let keys = |r: &Vec<Vec<String>>| -> Vec<String> { r.iter().map(|x| x.iter().take(4).cloned().collect::<Vec<_>>().join(" ")).collect() };
         if ra.len() != rb.len() || keys(&ra) != keys(&rb) {
             if selection_changed_ok {
+                if let Some(bad) = rb.iter().skip(1).find(|y| !valid_row(y)) {
+                    return Err(format!("{}: a row that is not a colocalisation's result: {:?}", k, bad));
+                }
                 used.insert("selection".to_string());
                 continue;
             }
@@ -823,6 +918,14 @@ fn same_result(ex: &Outputs, de: &Outputs) -> Result<BTreeSet<String>, String> {
                 return Err(format!("{}: a row of {} against {} fields", k, x.len(), y.len()));
             }
             let row = format!("{} and {}, SNP1 {}, SNP2 {}", x[0], x[1], x[2], x[3]);
+            if x[0] != "Dataset1" && !valid_row(y) {
+                if lost_rows.contains(&row) {
+                    // coloc's arithmetic at Bayes factors near the largest double: said by its Note
+                    used.insert("posteriors lost precision".to_string());
+                    continue;
+                }
+                return Err(format!("{}: {}: not a colocalisation's result: {:?}", k, row, &y[4..]));
+            }
             if prior_rows.contains(&row) {
                 used.insert("prior rule".to_string());
                 continue;
@@ -848,6 +951,16 @@ fn same_result(ex: &Outputs, de: &Outputs) -> Result<BTreeSet<String>, String> {
                 }
                 if conditioned {
                     // the variants of a conditioned data set: those cojo_fast gives an estimate for
+                    // (a variant collinear with the signals gets none); the posteriors within the bound
+                    let d = largest_h(x, y);
+                    record("conditional estimates (other nsnps)", d);
+                    let (nx, ny) = (x[4].parse::<f64>().unwrap_or(0.0), y[4].parse::<f64>().unwrap_or(0.0));
+                    record("conditional estimates (other nsnps): default minus exact nsnps, most", ny - nx);
+                    record("conditional estimates (other nsnps): exact minus default nsnps, most", nx - ny);
+                    record("conditional estimates (other nsnps): share of the variants that differ, most", (nx - ny).abs() / nx.max(1.0));
+                    if (nx - ny).abs() > OTHER_NSNPS_BOUND * nx.max(1.0) {
+                        return Err(format!("{}: {}: conditional estimates on {} variants against {} (bound: a share of {})", k, row, ny, nx, OTHER_NSNPS_BOUND));
+                    }
                     used.insert("conditional estimates".to_string());
                     continue;
                 }
@@ -868,7 +981,13 @@ fn same_result(ex: &Outputs, de: &Outputs) -> Result<BTreeSet<String>, String> {
                 continue;
             }
             if conditioned {
-                // cojo_fast's conditional estimates (GCTA's computation) against PWCoCo's
+                // cojo_fast's conditional estimates (GCTA's computation) against PWCoCo's: the same
+                // variants, the posteriors within the bound
+                let d = largest_h(x, y);
+                record("conditional estimates", d);
+                if d > CONDITIONAL_BOUND {
+                    return Err(format!("{}: {}: conditional estimates move a posterior by {} (bound {})", k, row, d, CONDITIONAL_BOUND));
+                }
                 used.insert("conditional estimates".to_string());
                 continue;
             }
@@ -1023,6 +1142,7 @@ fn default_vs_exact() {
         *counts.entry(r.1.clone()).or_default() += 1;
     }
     eprintln!("default mode on {} key cases: {:?}", res.len(), counts);
+    eprintln!("largest difference of a posterior (H0 to H4) per class: {:?}", LARGEST.lock().unwrap());
     let bad: Vec<&(String, String, String, String)> = res.iter().filter(|r| r.1 == "UNEXPLAINED").collect();
     for b in bad.iter().take(60) {
         eprintln!("UNEXPLAINED {}: {}", b.0, b.3);

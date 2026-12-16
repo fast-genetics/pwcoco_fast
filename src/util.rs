@@ -11,7 +11,7 @@ pub type B = Vec<u8>;
 /// In the default mode the same type carries an error: `code` is the exit status (`fail`), `at` is
 /// empty. Exit statuses: 2 command line or batch table, 3 `--exact` stops, 4 a summary-statistics
 /// file, 5 the reference panel, 6 no analysis possible for the pair, 7 a numerical failure that no
-/// correction covers (AGENTS.md, "Exit status").
+/// correction covers, 8 an output file could not be written (AGENTS.md, "Exit status").
 #[derive(Debug, Clone)]
 pub struct Stop {
     pub cause: String,
@@ -27,6 +27,50 @@ pub const EXIT_INPUT: i32 = 4;
 pub const EXIT_PANEL: i32 = 5;
 pub const EXIT_NO_ANALYSIS: i32 = 6;
 pub const EXIT_NUMERIC: i32 = 7;
+/// An output file (result, log, batch table) could not be written completely, in both modes.
+pub const EXIT_WRITE: i32 = 8;
+
+/// Close a file and report the error of the close (a full disk or a network file system can
+/// report it only there); `drop` would ignore it.
+pub fn close_checked(f: std::fs::File) -> std::io::Result<()> {
+    #[cfg(unix)]
+    {
+        use std::os::unix::io::IntoRawFd;
+        extern "C" {
+            fn close(fd: i32) -> i32;
+        }
+        let fd = f.into_raw_fd();
+        // SAFETY: the descriptor is owned and closed once
+        if unsafe { close(fd) } != 0 {
+            let e = std::io::Error::last_os_error();
+            // EINTR: the descriptor is closed all the same on Linux
+            if e.raw_os_error() != Some(4) {
+                return Err(e);
+            }
+        }
+        Ok(())
+    }
+    #[cfg(not(unix))]
+    {
+        f.sync_all()
+    }
+}
+
+/// Write `data` to the file `name` (created, or emptied if it exists; appended to with `append`),
+/// checking the open, every write and the close. The error names the file and the system's reason.
+pub fn write_checked(name: &[u8], data: &[u8], append: bool) -> Result<(), String> {
+    use std::io::Write;
+    let what = |e: &std::io::Error| format!("cannot write {}: {}", String::from_utf8_lossy(name), crate::out::strerror(e));
+    let mut oo = std::fs::OpenOptions::new();
+    if append {
+        oo.append(true).create(true);
+    } else {
+        oo.write(true).create(true).truncate(true);
+    }
+    let mut f = oo.open(path_of(name)).map_err(|e| what(&e))?;
+    f.write_all(data).map_err(|e| what(&e))?;
+    close_checked(f).map_err(|e| what(&e))
+}
 
 /// Where `--exact` stops. In the default mode a place that no correction covers ends the same way,
 /// with status 7.
